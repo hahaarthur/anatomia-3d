@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Juntar traduções</title></head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento: junta as traduções (lm-pt-*.js) em models/landmarks-info.json
+// e confere se toda chave usada em landmarks.json tem tradução.
+const out = document.getElementById('out'); const log = (s) => { out.textContent += s + '\n'; };
+const info = {};
+for (const n of [1, 2, 3, 4]) {
+  try { const m = await import(`./lm-pt-${n}.js?t=${Date.now()}`); Object.assign(info, m.default); log(`lm-pt-${n}.js: ${Object.keys(m.default).length}`); }
+  catch (e) { log(`lm-pt-${n}.js: ERRO ${e.message}`); }
+}
+// Fora: marcas de inserção muscular e nomes de grupo (virariam etiquetas soltas no osso)
+const MUSCLE_MARK = /muscle|^(flexor|extensor|abductor|adductor|levator|scalenus|splenius|transverse_head|oblique_head)/i;
+const GROUP = /^(bones_of|skeleton|cranium$|teeth$|ribs?$|true_ribs|false_ribs|floating_ribs|costal_cartilages|costal_arch|vertebral_column|(cervical|thoracic|lumbar)_vertebrae|carpal_bones|metacarpal_bones|phalanges_of|tarsal_bones|metatarsal_bones|ilium$|ischium$|pubis$|pelvic_girdle|auditory_ossicles|mandibular_dental_arch|maxillary_dental_arch)|_skeleton$/i;
+let dropped = 0;
+for (const [k, v] of Object.entries(info)) if (v[0] && (MUSCLE_MARK.test(k) || GROUP.test(k))) { info[k] = [null, ...v.slice(1)]; dropped++; }
+log(`descartados (inserção muscular / grupo): ${dropped}`);
+const pos = await (await fetch('../models/landmarks.json')).json();
+const used = new Set(Object.values(pos).flat().map((x) => x.key));
+const missing = [...used].filter((k) => !info[k]);
+const perBone = {};
+for (const list of Object.values(pos)) for (const lm of list) { const i = info[lm.key]; if (i && i[0]) perBone[i[0]] = (perBone[i[0]] || 0) + 1; }
+log(`total traduzido: ${Object.keys(info).length} | usados: ${used.size} | sem tradução: ${missing.length} ${missing.slice(0, 20).join(', ')}`);
+log('marcações por osso: ' + JSON.stringify(perBone));
+await fetch('../models/landmarks-info.json', { method: 'PUT', body: JSON.stringify(info) });
+log('landmarks-info.json salvo');
+window.done = true;
+</script>
+</body>
+</html>

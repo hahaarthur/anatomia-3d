@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Converter Z-Anatomy</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento (não vai para o app publicado).
+// Converte os FBX do Z-Anatomy (CC BY-SA 4.0, https://github.com/LluisV/Z-Anatomy) em um GLB por camada.
+// Todos os modelos vêm do MESMO corpo, então nada precisa ser encaixado: só escala (cm -> m) e centralização.
+// Uso: convert.html?jobs=esqueleto,musculos  (padrão: todas as camadas)
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import * as G from './z-groups.js';
+
+const out = document.getElementById('out');
+const log = (s) => { out.textContent += s + '\n'; console.log(s); };
+window.done = false;
+
+const cache = new Map();
+async function load(file) {
+  if (!cache.has(file)) { const f = await new FBXLoader().loadAsync('z-anatomy/' + file); f.updateMatrixWorld(true); cache.set(file, f); }
+  return cache.get(file);
+}
+const trisOf = (o) => (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+// Linhas de rótulo do Z-Anatomy: finas em duas direções (< 2 mm), mesmo quando têm muitos triângulos
+function isLabelLine(o) {
+  if (trisOf(o) <= 12) return true;
+  o.geometry.computeBoundingBox();
+  const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld), s = b.getSize(new THREE.Vector3());
+  const e = [s.x, s.y, s.z].sort((p, q) => p - q);
+  return e[1] < 0.2;
+}
+
+// ---------- Referencial: pés em y=0, esqueleto centralizado em x/z, metros ----------
+const skel = await load('SkeletalSystem100.fbx');
+const box = new THREE.Box3(); const v = new THREE.Vector3();
+skel.traverse((o) => {
+  if (!o.isMesh || trisOf(o) <= 12 || !G.BONE_GROUPS.some((g) => g.re.test(o.name))) return;
+  const P = o.geometry.attributes.position;
+  for (let i = 0; i < P.count; i++) box.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld));
+});
+const c = box.getCenter(new THREE.Vector3());
+const M = new THREE.Matrix4().makeScale(0.01, 0.01, 0.01).multiply(new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z));
+log(`esqueleto: altura ${(box.max.y - box.min.y).toFixed(1)} cm`);
+await fetch('z-to-app.json', { method: 'PUT', body: JSON.stringify({ matrix: M.elements, note: 'Z-Anatomy (cm) -> app (m)' }) });
+
+// ---------- Escrita do GLB (posições int16 quantizadas, índices) ----------
+const PRECISION = 20000;
+function writeGlb(parts) {
+  const chunks = []; let offset = 0; const views = [], accs = [], meshes = [], nodes = [];
+  const push = (buf) => { const pad = (4 - (offset % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); offset += pad; } chunks.push(new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength)); const o = offset; offset += buf.byteLength; return o; };
+  for (const p of parts) {
+    const n = p.pos.length / 3; if (!n) continue;
+    const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < p.pos.length; i++) { const k = i % 3; mn[k] = Math.min(mn[k], p.pos[i]); mx[k] = Math.max(mx[k], p.pos[i]); }
+    const ctr = mn.map((a, k) => (a + mx[k]) / 2);
+    const q = new Int16Array(n * 4); const qmn = [32767, 32767, 32767], qmx = [-32767, -32767, -32767];
+    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { const a = Math.max(-32767, Math.min(32767, Math.round((p.pos[i * 3 + k] - ctr[k]) * PRECISION))); q[i * 4 + k] = a; qmn[k] = Math.min(qmn[k], a); qmx[k] = Math.max(qmx[k], a); }
+    const small = n <= 65535; const ib = small ? Uint16Array.from(p.idx) : p.idx;
+    const pOff = push(q), iOff = push(ib);
+    const vi = views.length, ai = accs.length;
+    views.push({ buffer: 0, byteOffset: pOff, byteLength: q.byteLength, byteStride: 8, target: 34962 }, { buffer: 0, byteOffset: iOff, byteLength: ib.byteLength, target: 34963 });
+    accs.push({ bufferView: vi, componentType: 5122, count: n, type: 'VEC3', min: qmn, max: qmx }, { bufferView: vi + 1, componentType: small ? 5123 : 5125, count: p.idx.length, type: 'SCALAR' });
+    meshes.push({ name: p.id, primitives: [{ attributes: { POSITION: ai }, indices: ai + 1 }] });
+    nodes.push({ name: p.id, mesh: meshes.length - 1, translation: ctr, scale: [1 / PRECISION, 1 / PRECISION, 1 / PRECISION] });
+  }
+  const pad = (4 - (offset % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); offset += pad; }
+  const json = { asset: { version: '2.0', generator: 'anatomia-3d convert', copyright: 'Z-Anatomy (CC BY-SA 4.0), derived from BodyParts3D (c) DBCLS (CC BY 4.0)' },
+    extensionsUsed: ['KHR_mesh_quantization'], extensionsRequired: ['KHR_mesh_quantization'], scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }],
+    nodes, meshes, accessors: accs, bufferViews: views, buffers: [{ byteLength: offset }] };
+  let jb = new TextEncoder().encode(JSON.stringify(json)); const jpad = (4 - (jb.length % 4)) % 4;
+  if (jpad) { const t = new Uint8Array(jb.length + jpad).fill(0x20); t.set(jb); jb = t; }
+  const head = new DataView(new ArrayBuffer(20));
+  head.setUint32(0, 0x46546c67, true); head.setUint32(4, 2, true); head.setUint32(8, 12 + 8 + jb.length + 8 + offset, true); head.setUint32(12, jb.length, true); head.setUint32(16, 0x4e4f534a, true);
+  const binHead = new DataView(new ArrayBuffer(8)); binHead.setUint32(0, offset, true); binHead.setUint32(4, 0x004e4942, true);
+  return new Blob([head, jb, binHead, ...chunks]);
+}
+
+// Remove triângulos de "trim" que ficam na frente (+z) de "keep", dentro da área dele (grade x/y de 3 mm)
+function trimCover(keep, trim) {
+  if (!keep || !trim) return;
+  const cell = 0.003, ix = (v) => Math.floor(v / cell), key = (a, b) => `${a},${b}`;
+  const raw = new Map();
+  for (let i = 0; i < keep.pos.length; i += 3) { const k = key(ix(keep.pos[i]), ix(keep.pos[i + 1])); const z = keep.pos[i + 2]; if (!(raw.get(k) > z)) raw.set(k, z); }
+  // fecha os furos do mapa (células entre os vértices do reto): dilata 1 célula
+  const front = new Map();
+  for (const [k, z] of raw) {
+    const [a, b] = k.split(',').map(Number);
+    for (let da = -1; da <= 1; da++) for (let db = -1; db <= 1; db++) { const kk = key(a + da, b + db); if (!(front.get(kk) > z)) front.set(kk, z); }
+  }
+  // Em vez de apagar, EMPURRA a lâmina para logo atrás da superfície do reto: o reto fica visível,
+  // e o oblíquo continua inteiro e ligado (sem buracos nas bordas); isolado, mostra a lâmina passando por baixo.
+  // transição suave perto da borda do reto (sem serrilhado): peso = fração de células do reto ao redor
+  const P = trim.pos; let moved = 0;
+  for (let i = 0; i < P.length; i += 3) {
+    const a = ix(P[i]), b = ix(P[i + 1]); let sum = 0, cnt = 0;
+    for (let da = -2; da <= 2; da++) for (let db = -2; db <= 2; db++) { const z = front.get(key(a + da, b + db)); if (z !== undefined) { sum += z; cnt++; } }
+    if (!cnt) continue;
+    const target = sum / cnt - 0.004, w = THREE.MathUtils.smoothstep(cnt / 25, 0.15, 0.7);
+    if (P[i + 2] > target) { P[i + 2] = P[i + 2] + (target - P[i + 2]) * w; moved++; }
+  }
+  log(`  ${trim.id}: ${moved} vértices empurrados para trás de ${keep.id}`);
+}
+
+// ---------- Conversão: várias fontes -> um GLB por camada ----------
+async function convert(layer, sources) {
+  const acc = new Map();
+  for (const { file, groups, accept = () => true } of sources) {
+    const fbx = await load(file);
+    const unmatched = new Set(); const W = new THREE.Matrix4();
+    fbx.traverse((o) => {
+      if (!o.isMesh || isLabelLine(o) || !accept(o.name)) return;
+      const gr = groups.find((g) => g.re.test(o.name));
+      if (!gr) { unmatched.add(o.name.replace(/[rl]$/, '')); return; }
+      let A = acc.get(gr.id); if (!A) acc.set(gr.id, (A = { id: gr.id, pos: [], idx: [], weld: new Map(), n: 0 }));
+      W.multiplyMatrices(M, o.matrixWorld);
+      const g = o.geometry, P = g.attributes.position, local = new Uint32Array(P.count);
+      for (let i = 0; i < P.count; i++) { // junta vértices repetidos (o FBX repete o ponto em cada triângulo)
+        v.fromBufferAttribute(P, i).applyMatrix4(W);
+        const key = `${Math.round(v.x * PRECISION)},${Math.round(v.y * PRECISION)},${Math.round(v.z * PRECISION)}`;
+        let id = A.weld.get(key);
+        if (id === undefined) { id = A.pos.length / 3; A.weld.set(key, id); A.pos.push(v.x, v.y, v.z); }
+        local[i] = id;
+      }
+      const count = g.index ? g.index.count : P.count;
+      for (let t = 0; t < count; t += 3) {
+        const a = local[g.index ? g.index.getX(t) : t], b = local[g.index ? g.index.getX(t + 1) : t + 1], d = local[g.index ? g.index.getX(t + 2) : t + 2];
+        if (a !== b && b !== d && a !== d) A.idx.push(a, b, d);
+      }
+      A.n++;
+    });
+    if (unmatched.size) log(`  [${file}] fora dos grupos: ${[...unmatched].slice(0, 40).join(', ')}${unmatched.size > 40 ? '…' : ''}`);
+  }
+  if (layer === 'musculos') { // bainha do reto "aberta": a lâmina dos oblíquos não cobre o reto do abdome
+    trimCover(acc.get('reto-abdome'), acc.get('obliquo-externo'));
+    trimCover(acc.get('reto-abdome'), acc.get('obliquo-interno'));
+  }
+  const parts = [...acc.values()].map((a) => ({ id: a.id, pos: Float32Array.from(a.pos), idx: Uint32Array.from(a.idx), n: a.n }));
+  parts.forEach((p) => log(`  ${p.id.padEnd(28)} malhas=${String(p.n).padStart(4)} triangulos=${p.idx.length / 3}`));
+  const blob = writeGlb(parts);
+  await fetch(`../models/${layer}.glb`, { method: 'PUT', body: blob });
+  log(`${layer}.glb: ${(blob.size / 1048576).toFixed(1)} MB, ${parts.length} estruturas`);
+}
+
+const isNerve = (n) => G.NERVE_GROUPS.some((g) => g.re.test(n));
+const JOBS = {
+  pele: [{ file: 'Regions_of_human_body100.fbx', groups: [{ id: 'pele', re: /./ }], accept: (n) => !/hair|eyelash/i.test(n) }],
+  esqueleto: [{ file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS }],
+  musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], accept: (n) => !/bursa|fascia|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
+  orgaos: [
+    { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS },
+    { file: 'NervousSystem100.fbx', groups: [...G.EYE_GROUPS, { id: 'encefalo', re: /./ }], accept: (n) => !isNerve(n) && !/falx|tentorium|dura/i.test(n) },
+    { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n) },
+  ],
+  nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS }],
+  articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS }],
+  arterias: [{ file: 'CardioVascular41.fbx', groups: G.ARTERY_GROUPS, accept: (n) => !G.IS_VEIN.test(n) }],
+  veias: [{ file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n) }],
+};
+// ---------- Acidentes ósseos: linhas de rótulo do Z-Anatomy ----------
+// Cada rótulo é uma linha fina com sufixo de lado (j = direito, i = esquerdo). A ponta mais próxima
+// da superfície do osso é o ponto do acidente (anchor); a outra ponta é onde fica o nome (tip).
+const LANDMARK_BONES = {
+  umero: { meshes: { r: 'Humerusr', l: 'Humerusl' }, keys: ['Head_of_humerus', 'Anatomical_neck_of_humerus', 'Surgical_neck_of_humerus', 'Greater_tubercle', 'Lesser_tubercle', 'Intertubercular_sulcus', 'Crest_of_greater_tubercle', 'Crest_of_lesser_tubercle', 'Deltoid_tuberosity', 'Body_of_humerus', 'Anteromedial_surface_of_humerus', 'Anterolateral_surface_of_humerus', 'Posterior_surface_of_humerus', 'Anterior_border_of_humerus', 'Medial_border_of_humerus', 'Lateral_border_of_humerus', 'Medial_epicondyle_of_humerus', 'Lateral_epicondyle_of_humerus', 'Condyle_of_humerus', 'Capitulum_of_humerus', 'Trochlea_of_humerus', 'Olecranon_fossa', 'Coronoid_fossa', 'Radial_fossa', 'Groove_for_ulnar_nerve'] },
+};
+// Todos os ossos: cada linha de rótulo é ligada ao osso cuja superfície fica mais perto de uma das pontas.
+async function landmarksAll() {
+  const CELL = 1.0; // cm
+  const grid = new Map(); const ck = (x, y, z) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)},${Math.floor(z / CELL)}`;
+  const labels = [];
+  skel.traverse((o) => {
+    if (!o.isMesh) return;
+    const bi = G.BONE_GROUPS.findIndex((g) => g.re.test(o.name));
+    if (bi >= 0 && !isLabelLine(o)) {
+      const P = o.geometry.attributes.position, p = new THREE.Vector3();
+      for (let i = 0; i < P.count; i += 2) {
+        p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld);
+        const k = ck(p.x, p.y, p.z); let c = grid.get(k); if (!c) grid.set(k, (c = [])); c.push(bi, p.x, p.y, p.z);
+      }
+    } else if (bi < 0 && isLabelLine(o)) labels.push(o);
+  });
+  const nearest = (p) => { // osso mais perto de p (busca nas células vizinhas)
+    let best = Infinity, bone = -1; const cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL), cz = Math.floor(p.z / CELL);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+      const c = grid.get(`${cx + dx},${cy + dy},${cz + dz}`); if (!c) continue;
+      for (let i = 0; i < c.length; i += 4) { const d = (c[i + 1] - p.x) ** 2 + (c[i + 2] - p.y) ** 2 + (c[i + 3] - p.z) ** 2; if (d < best) { best = d; bone = c[i]; } }
+    }
+    return { bone, d: Math.sqrt(best) };
+  };
+  const isBoneName = (base) => G.BONE_GROUPS.some((g) => g.re.test(base)); // rótulo com o nome do próprio osso
+  const result = {}, keys = {}; let skipped = 0;
+  for (const line of labels) {
+    const base = line.name.replace(/[ji]$/, '');
+    if (isBoneName(base) || isBoneName(base + 'r')) continue;
+    const P = line.geometry.attributes.position, pts = [];
+    for (let i = 0; i < P.count; i++) pts.push(new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(line.matrixWorld));
+    let a = pts[0], b = pts[0], far = -1;
+    for (const p of pts) for (const q of pts) { const d = p.distanceToSquared(q); if (d > far) { far = d; a = p; b = q; } }
+    const ea = new THREE.Vector3(), eb = new THREE.Vector3(); let na = 0, nb = 0;
+    for (const p of pts) { if (p.distanceToSquared(a) < p.distanceToSquared(b)) { ea.add(p); na++; } else { eb.add(p); nb++; } }
+    ea.divideScalar(na); eb.divideScalar(nb);
+    const A = nearest(ea), B = nearest(eb);
+    const [hit, anchor, tip] = A.d <= B.d ? [A, ea, eb] : [B, eb, ea];
+    if (hit.bone < 0 || hit.d > 1.2) { skipped++; continue; }
+    const id = G.BONE_GROUPS[hit.bone].id;
+    const side = Math.abs(anchor.x) < 0.5 ? 'm' : anchor.x < 0 ? 'r' : 'l';
+    (result[id] ??= []).push({ key: base, side, anchor: anchor.clone().applyMatrix4(M).toArray().map((x) => +x.toFixed(4)), tip: tip.clone().applyMatrix4(M).toArray().map((x) => +x.toFixed(4)) });
+    (keys[id] ??= new Set()).add(base);
+  }
+  const keyList = Object.fromEntries(Object.entries(keys).map(([k, s]) => [k, [...s].sort()]));
+  for (const [id, l] of Object.entries(result)) log(`  ${id.padEnd(14)} ${String(l.length).padStart(4)} marcações, ${keyList[id].length} nomes`);
+  log(`  descartados (longe de qualquer osso): ${skipped}`);
+  await fetch('../models/landmarks.json', { method: 'PUT', body: JSON.stringify(result) });
+  await fetch('landmark-keys.json', { method: 'PUT', body: JSON.stringify(keyList, null, 1) });
+  log('landmarks.json e landmark-keys.json salvos');
+}
+
+async function landmarks() {
+  const byName = new Map(); skel.traverse((o) => { if (o.isMesh) byName.set(o.name, o); });
+  const result = {};
+  for (const [bone, cfg] of Object.entries(LANDMARK_BONES)) {
+    result[bone] = [];
+    for (const [side, suf] of [['r', 'j'], ['l', 'i']]) {
+      const boneMesh = byName.get(cfg.meshes[side]);
+      const BP = boneMesh.geometry.attributes.position, bv = [];
+      for (let i = 0; i < BP.count; i += 2) bv.push(new THREE.Vector3().fromBufferAttribute(BP, i).applyMatrix4(boneMesh.matrixWorld));
+      const distToBone = (p) => bv.reduce((m, q) => Math.min(m, q.distanceToSquared(p)), Infinity);
+      for (const key of cfg.keys) {
+        const line = byName.get(key + suf);
+        if (!line) { log(`  faltando ${key}${suf}`); continue; }
+        const P = line.geometry.attributes.position, pts = [];
+        for (let i = 0; i < P.count; i++) pts.push(new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(line.matrixWorld));
+        let a = pts[0], b = pts[0], best = -1; // par de vértices mais distantes = as duas pontas
+        for (const p of pts) for (const q of pts) { const d = p.distanceToSquared(q); if (d > best) { best = d; a = p; b = q; } }
+        const endA = new THREE.Vector3(), endB = new THREE.Vector3(); let na = 0, nb = 0;
+        for (const p of pts) { if (p.distanceToSquared(a) < p.distanceToSquared(b)) { endA.add(p); na++; } else { endB.add(p); nb++; } }
+        endA.divideScalar(na); endB.divideScalar(nb);
+        const [anchor, tip] = distToBone(endA) <= distToBone(endB) ? [endA, endB] : [endB, endA];
+        const gap = Math.sqrt(distToBone(anchor));
+        result[bone].push({ key, side, anchor: anchor.applyMatrix4(M).toArray().map((x) => +x.toFixed(4)), tip: tip.applyMatrix4(M).toArray().map((x) => +x.toFixed(4)), gapMm: +(gap * 10).toFixed(1) });
+      }
+    }
+    const gaps = result[bone].map((x) => x.gapMm);
+    log(`  ${bone}: ${result[bone].length} marcações | distância da ponta ao osso: média ${(gaps.reduce((s, x) => s + x, 0) / gaps.length).toFixed(1)} mm, máx ${Math.max(...gaps)} mm`);
+  }
+  await fetch('../models/landmarks.json', { method: 'PUT', body: JSON.stringify(result) });
+  log('landmarks.json salvo');
+}
+
+const want = (new URLSearchParams(location.search).get('jobs') || [...Object.keys(JOBS), 'landmarks'].join(',')).split(',');
+for (const layer of want) { log(`== ${layer}`); if (layer === 'landmarks') await landmarksAll(); else await convert(layer, JOBS[layer]); }
+log('pronto');
+window.done = true;
+</script>
+</body>
+</html>

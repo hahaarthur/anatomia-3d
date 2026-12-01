@@ -1,0 +1,29 @@
+# Anatomia 3D
+
+Atlas de anatomia humana em 3D para estudo, feito para o navegador (funciona como app no celular — PWA).
+
+Camadas: pele, esqueleto, músculos, órgãos, artérias, veias, nervos e articulações/ligamentos, com fichas em português, quiz e acidentes ósseos.
+
+## Rodar localmente
+
+```powershell
+powershell -ExecutionPolicy Bypass -File serve.ps1
+```
+
+Depois abra http://localhost:8080
+
+## Créditos e licenças
+
+- **Modelos 3D** (`models/*.glb`): [Z-Anatomy](https://github.com/LluisV/Z-Anatomy), licença
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), baseados no
+  [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) © The Database Center for Life Science
+  (CC BY 4.0). Os arquivos convertidos e adaptados neste repositório seguem a mesma licença **CC BY-SA 4.0**.
+- **Texturas** (`textures/`): CC0 —
+  [ambientCG Sponge001](https://ambientcg.com/view?id=Sponge001),
+  [TextureCan Others 0001](https://www.texturecan.com/details/137/),
+  [TextureCan Food 0012](https://www.texturecan.com/details/233/),
+  [TextureCan Plants 0007](https://www.texturecan.com/details/272/).
+- **Bibliotecas**: [three.js](https://threejs.org) (MIT), [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (MIT).
+- Textos das fichas e dos acidentes ósseos escritos para este projeto.
+
+As ferramentas de conversão ficam em `_dev/` (os arquivos brutos do Z-Anatomy não estão no repositório).

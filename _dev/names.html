@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nomes Z-Anatomy</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out">carregando…</pre>
+<script type="module">
+// Ferramenta de desenvolvimento: lista as malhas "de verdade" (mais de 12 triângulos) de vários FBX.
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+const files = (new URLSearchParams(location.search).get('f') || '').split(',');
+window.names = {};
+for (const f of files) {
+  const fbx = await new FBXLoader().loadAsync('z-anatomy/' + f);
+  fbx.updateMatrixWorld(true);
+  const list = [];
+  fbx.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, P = g.attributes.position;
+    const tris = (g.index ? g.index.count : P.count) / 3;
+    if (tris <= 12) return;
+    const b = new THREE.Box3(), v = new THREE.Vector3();
+    for (let i = 0; i < P.count; i += 7) b.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld));
+    list.push({ name: o.name, tris: Math.round(tris), c: b.getCenter(v).toArray().map((x) => +x.toFixed(1)) });
+  });
+  window.names[f] = list;
+  document.getElementById('out').textContent += `\n${f}: ${list.length}`;
+}
+window.done = true;
+</script>
+</body>
+</html>

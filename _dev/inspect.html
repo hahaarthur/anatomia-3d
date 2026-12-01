@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Inspecionar FBX</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out">carregando…</pre>
+<script type="module">
+// Ferramenta de desenvolvimento: lê um FBX do Z-Anatomy e lista as malhas (nome, triângulos, caixa).
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+const file = new URLSearchParams(location.search).get('f');
+const fbx = await new FBXLoader().loadAsync('z-anatomy/' + file);
+fbx.updateMatrixWorld(true);
+const meshes = [];
+fbx.traverse((o) => {
+  if (!o.isMesh) return;
+  const b = new THREE.Box3().setFromObject(o);
+  const tris = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+  meshes.push({ name: o.name, tris: Math.round(tris), min: b.min.toArray().map((v) => +v.toFixed(3)), max: b.max.toArray().map((v) => +v.toFixed(3)) });
+});
+const all = new THREE.Box3().setFromObject(fbx);
+window.result = { file, count: meshes.length, root: { scale: fbx.scale.toArray(), rot: fbx.rotation.toArray().slice(0, 3) }, box: [all.min.toArray(), all.max.toArray()], meshes };
+document.getElementById('out').textContent = `${file}: ${meshes.length} malhas\n` + meshes.slice(0, 40).map((m) => `${m.name}  ${m.tris}`).join('\n');
+</script>
+</body>
+</html>
