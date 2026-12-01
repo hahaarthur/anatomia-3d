@@ -65,6 +65,10 @@ const extraParts = await fetch('models/parts-extra.json').then((r) => (r.ok ? r.
 const parts = buildParts(extraParts);
 parts.forEach((p) => scene.add(p.group));
 const sysById = Object.fromEntries(SYSTEMS.map((s) => [s.id, s]));
+// profundidade de cada músculo (1 = mais superficial), calculada descascando o modelo de fora para dentro
+const CAMADAS = await fetch('models/camadas.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+for (const p of parts) if (p.system === 'musculos') p.camada = CAMADAS[p.id] || 1;
+const MAX_CAMADA = Math.max(1, ...Object.values(CAMADAS));
 if (new URLSearchParams(location.search).has('debug')) window.__dbg = { THREE, scene, camera, controls, parts, renderer };
 
 const state = {
@@ -73,6 +77,7 @@ const state = {
   hovered: null,
   isolated: null,
   ghost: false, // modo foco: a estrutura escolhida inteira e o resto translúcido em volta
+  tirar: 0, // camadas de músculos retiradas (0 = todas à mostra; 1 = sem a mais superficial...)
   mode: 'explore',
   quiz: { target: null, hits: 0, total: 0, misses: 0, locked: false },
   anim: null,
@@ -160,7 +165,8 @@ function applyLayers() {
   for (const p of parts) {
     const L = state.layers[p.system];
     const isSel = p === state.selected;
-    p.group.visible = state.isolated ? p === state.isolated : L.visible || (focus && isSel);
+    const descascado = p.system === 'musculos' && p.camada <= state.tirar; // camada de fora retirada
+    p.group.visible = state.isolated ? p === state.isolated : (L.visible && !descascado) || (focus && isSel);
     let op = state.isolated ? 1 : L.opacity;
     if (focus) op = isSel ? 1 : Math.min(op, GHOST_OPACITY);
     const changed = p.material.opacity !== op || p.material.transparent !== op < 1;
@@ -411,7 +417,36 @@ function renderLayers() {
       applyLayers();
     });
     wrap.appendChild(row);
+    if (s.id === 'musculos' && MAX_CAMADA > 1) wrap.appendChild(camadasRow(cb));
   }
+}
+
+// Camadas dos músculos: tira as de fora, uma por vez, para ver as de baixo
+const TXT_CAMADA = (k) => (k === 0 ? 'Todas as camadas' : k >= MAX_CAMADA - 1 ? 'Só os mais profundos' : `Sem ${k === 1 ? 'a camada de fora' : `as ${k} camadas de fora`}`);
+function camadasRow(cbMusculos) {
+  const row = document.createElement('div');
+  row.className = 'layer-sub';
+  row.innerHTML = `
+    <div class="ls-head"><span>Camadas dos músculos</span><span class="ls-txt"></span></div>
+    <div class="ls-ctrl">
+      <button type="button" class="ls-btn" data-d="-1" aria-label="Voltar uma camada (mais externa)">−</button>
+      <input type="range" min="0" max="${MAX_CAMADA - 1}" step="1" value="${state.tirar}" aria-label="Camadas de músculos retiradas">
+      <button type="button" class="ls-btn" data-d="1" aria-label="Tirar a camada de fora (mais interna)">+</button>
+    </div>`;
+  const range = row.querySelector('input'), txt = row.querySelector('.ls-txt');
+  const set = (k) => {
+    state.tirar = Math.max(0, Math.min(MAX_CAMADA - 1, k));
+    range.value = state.tirar; txt.textContent = TXT_CAMADA(state.tirar);
+    for (const b of row.querySelectorAll('.ls-btn')) b.disabled = (+b.dataset.d < 0 && state.tirar === 0) || (+b.dataset.d > 0 && state.tirar === MAX_CAMADA - 1);
+    if (state.tirar && !state.layers.musculos.visible) { state.layers.musculos.visible = true; cbMusculos.checked = true; }
+    state.isolated = null;
+    applyLayers(); renderInfo();
+  };
+  range.addEventListener('input', () => set(+range.value));
+  for (const b of row.querySelectorAll('.ls-btn')) b.addEventListener('click', () => set(state.tirar + +b.dataset.d));
+  txt.textContent = TXT_CAMADA(state.tirar);
+  row.querySelector('[data-d="-1"]').disabled = state.tirar === 0;
+  return row;
 }
 
 // ---------- Painel: lista e busca ----------

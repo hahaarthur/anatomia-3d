@@ -161,6 +161,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .layer-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .layer-toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
 .layer input[type=range] { width: 100%; accent-color: var(--accent); }
+/* camadas dos músculos (de fora para dentro) */
+.layer-sub { margin: -2px 0 2px 18px; padding: 6px 8px 8px; border-radius: 8px; background: var(--panel-2); border-left: 2px solid #c0453b; }
+.ls-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.ls-txt { color: var(--text); font-weight: 600; text-align: right; }
+.ls-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.ls-ctrl input { flex: 1; accent-color: var(--accent); }
+.ls-btn { width: 30px; height: 30px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-size: 18px; line-height: 1; }
+.ls-btn:disabled { opacity: 0.35; cursor: default; }
 .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--swatch); flex: none; }
 
 /* List */
