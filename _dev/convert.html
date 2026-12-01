@@ -209,7 +209,11 @@ const JOBS = {
     { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n), perItem: 'o', keepSide: true },
     { file: 'modelos/Extras.fbx', groups: G.EXTRA_ORGAN_GROUPS, accept: (n) => !/^controle/i.test(n) && G.EXTRA_ORGAN_GROUPS.some((g) => g.re.test(n)), perItem: 'o', keepSide: true },
   ],
-  nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS, perItem: 'n' }],
+  nervos: [
+    // mediano e ulnar vêm do nosso Extras.fbx: o início deles virou os fascículos lateral e medial
+    { file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS, perItem: 'n', accept: (n) => !/^(median|ulnar)_nerve[rl]$/i.test(n) },
+    { file: 'modelos/Extras.fbx', groups: G.NERVE_GROUPS, perItem: 'n', accept: (n) => isNerve(n) },
+  ],
   articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS, perItem: 'j' }],
   arterias: [{ file: 'CardioVascular41.fbx', groups: G.ARTERY_GROUPS, accept: (n) => !G.IS_VEIN.test(n), perItem: 'a' }],
   veias: [{ file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n), perItem: 'v' }],

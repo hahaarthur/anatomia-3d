@@ -592,9 +592,11 @@ Object.assign(REGION_LABELS, {
 // nervos do tronco agrupados por região
 Object.assign(REGION_LABELS, {
   'nervo-espinal': 'Medula espinal e nervo espinal (raízes, gânglio, cauda equina)',
-  'plexo-braquial': 'Plexo braquial: raízes, troncos, divisões e fascículo',
+  'plexo-cervical': 'Plexo cervical: alças, ramos cutâneos e alça cervical',
+  'nervo-frenico': 'Nervo frênico (C3–C5)',
+  'plexo-braquial': 'Plexo braquial: raízes, troncos, divisões e fascículos',
   'plexo-braquial-ramos': 'Plexo braquial: ramos supraclaviculares e infraclaviculares',
-  'nervos-intercostais': 'Nervos intercostais (ramos anteriores dos nervos torácicos)',
+  'nervos-intercostais': 'Nervos intercostais e subcostal (ramos anteriores dos nervos torácicos)',
   'plexo-lombar': 'Plexo lombar: ramos da parede do abdome e da virilha',
   'plexo-sacral': 'Plexo sacral: nervos glúteos, pudendo e cutâneo femoral posterior',
   'tronco-simpatico': 'Parte simpática do sistema nervoso autônomo (tronco e gânglios)',

@@ -21,9 +21,7 @@ Atualizado em 01/12/2026.
 - Abaixador do supercílio
 
 ## Nervos do tronco
-- Fascículos lateral e medial do plexo braquial (só o fascículo posterior existe)
-- Nervo frênico e plexo cervical (occipital menor, auricular magno, cervical transverso, supraclaviculares, alça cervical)
-- Nervo subcostal, nervos esplâncnicos e plexos autônomos (cardíaco, celíaco, hipogástrico)
+- Nervos esplâncnicos e plexos autônomos (cardíaco, celíaco, hipogástrico)
 - Tronco lombossacral, nervo glúteo inferior, nervo coccígeo
 - Ramos posteriores dos nervos espinais e nervos espinais cervicais, torácicos, lombares e sacrais separados
   (só os intercostais existem, como uma peça só)
@@ -89,3 +87,11 @@ Atualizado em 01/12/2026.
 Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos órgãos vizinhos
 (arquivo `_dev/modelos/Extras.fbx`, ligado no conversor como mais uma fonte).
 - Baço (01/12/2026): moldado como um balão no espaço livre entre estômago, rim, cólon e diafragma, até ~160 ml
+- Fascículos lateral e medial do plexo braquial (01/12/2026): o medial é o trecho inicial do ulnar do Z-Anatomy,
+  e o lateral é um tubo novo das divisões anteriores até o mediano (mediano e ulnar foram encurtados para não sobrepor)
+- Nervo frênico (01/12/2026): da ponta livre do ramo de C4 (com raízes de C3 e C5), sobre o escaleno anterior,
+  pelo pericárdio até o diafragma; o direito ao lado da veia cava superior, o esquerdo sobre o ventrículo esquerdo
+- Plexo cervical (01/12/2026): alças C2–C4, occipital menor, auricular magno, cervical transverso,
+  supraclaviculares (medial, intermédio e lateral) e alça cervical (raiz superior saindo do hipoglosso)
+- Nervo subcostal (01/12/2026): da raiz de T12, sob a 12ª costela, entre rim e quadrado do lombo,
+  e entre o transverso e o oblíquo interno do abdome

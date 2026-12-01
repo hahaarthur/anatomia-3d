@@ -300,11 +300,6 @@
   "group": "plexo-braquial-ramos"
  },
  {
-  "id": "n-median-nerve",
-  "key": "Median_nerve",
-  "group": "nervo-mediano"
- },
- {
   "id": "n-anterior-interosseous-nerve-of-forearm",
   "key": "Anterior_interosseous_nerve_of_forearm",
   "group": "nervo-mediano"
@@ -358,11 +353,6 @@
   "id": "n-medial-brachial-cutaneous-nerve",
   "key": "Medial_brachial_cutaneous_nerve",
   "group": "nervos-cutaneos-mediais"
- },
- {
-  "id": "n-ulnar-nerve",
-  "key": "Ulnar_nerve",
-  "group": "nervo-ulnar"
  },
  {
   "id": "n-deep-branch-of-ulnar-nerve",
@@ -718,5 +708,65 @@
   "id": "n-cauda-equina",
   "key": "Cauda_equina",
   "group": "nervo-espinal"
+ },
+ {
+  "id": "n-median-nerve",
+  "key": "Median_nerve",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-medial-cord-of-brachial-plexus",
+  "key": "Medial_cord_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-lesser-occipital-nerve",
+  "key": "Lesser_occipital_nerve",
+  "group": "plexo-cervical"
+ },
+ {
+  "id": "n-transverse-cervical-nerve",
+  "key": "Transverse_cervical_nerve",
+  "group": "plexo-cervical"
+ },
+ {
+  "id": "n-lateral-cord-of-brachial-plexus",
+  "key": "Lateral_cord_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-great-auricular-nerve",
+  "key": "Great_auricular_nerve",
+  "group": "plexo-cervical"
+ },
+ {
+  "id": "n-subcostal-nerve",
+  "key": "Subcostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-ansa-cervicalis",
+  "key": "Ansa_cervicalis",
+  "group": "plexo-cervical"
+ },
+ {
+  "id": "n-phrenic-nerve",
+  "key": "Phrenic_nerve",
+  "group": "nervo-frenico"
+ },
+ {
+  "id": "n-supraclavicular-nerves",
+  "key": "Supraclavicular_nerves",
+  "group": "plexo-cervical"
+ },
+ {
+  "id": "n-cervical-plexus",
+  "key": "Cervical_plexus",
+  "group": "plexo-cervical"
+ },
+ {
+  "id": "n-ulnar-nerve",
+  "key": "Ulnar_nerve",
+  "group": "nervo-ulnar"
  }
 ]
