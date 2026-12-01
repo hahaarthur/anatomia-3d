@@ -18,6 +18,8 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as G from './z-groups.js';
+import { MeshoptEncoder } from 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.21.0/meshopt_encoder.module.js';
+await MeshoptEncoder.ready;
 
 const out = document.getElementById('out');
 const log = (s) => { out.textContent += s + '\n'; console.log(s); };
@@ -53,28 +55,45 @@ await fetch('z-to-app.json', { method: 'PUT', body: JSON.stringify({ matrix: M.e
 
 // ---------- Escrita do GLB (posições int16 quantizadas, índices) ----------
 const PRECISION = 20000;
+// GLB com posições int16 quantizadas + compressão meshopt (EXT_meshopt_compression): arquivos bem menores,
+// decodificados no navegador pelo MeshoptDecoder do three.js. O buffer 1 é só o "espaço" descomprimido (fallback).
 function writeGlb(parts) {
-  const chunks = []; let offset = 0; const views = [], accs = [], meshes = [], nodes = [];
-  const push = (buf) => { const pad = (4 - (offset % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); offset += pad; } chunks.push(new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength)); const o = offset; offset += buf.byteLength; return o; };
+  const chunks = []; let offset = 0, fallback = 0; const views = [], accs = [], meshes = [], nodes = [];
+  const push = (bytes) => { const pad = (4 - (offset % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); offset += pad; } chunks.push(bytes); const o = offset; offset += bytes.byteLength; return o; };
+  const reserve = (len) => { fallback += (4 - (fallback % 4)) % 4; const o = fallback; fallback += len; return o; };
   for (const p of parts) {
-    const n = p.pos.length / 3; if (!n) continue;
+    const n0 = p.pos.length / 3; if (!n0) continue;
     const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < p.pos.length; i++) { const k = i % 3; mn[k] = Math.min(mn[k], p.pos[i]); mx[k] = Math.max(mx[k], p.pos[i]); }
     const ctr = mn.map((a, k) => (a + mx[k]) / 2);
+    // reordena triângulos e vértices para comprimir melhor (e desenhar mais rápido)
+    const idx = Uint32Array.from(p.idx);
+    const [remap, n] = MeshoptEncoder.reorderMesh(idx, true, true);
     const q = new Int16Array(n * 4); const qmn = [32767, 32767, 32767], qmx = [-32767, -32767, -32767];
-    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { const a = Math.max(-32767, Math.min(32767, Math.round((p.pos[i * 3 + k] - ctr[k]) * PRECISION))); q[i * 4 + k] = a; qmn[k] = Math.min(qmn[k], a); qmx[k] = Math.max(qmx[k], a); }
-    const small = n <= 65535; const ib = small ? Uint16Array.from(p.idx) : p.idx;
-    const pOff = push(q), iOff = push(ib);
+    for (let i = 0; i < n0; i++) {
+      const r = remap[i]; if (r === 0xffffffff) continue;
+      for (let k = 0; k < 3; k++) { const a = Math.max(-32767, Math.min(32767, Math.round((p.pos[i * 3 + k] - ctr[k]) * PRECISION))); q[r * 4 + k] = a; qmn[k] = Math.min(qmn[k], a); qmx[k] = Math.max(qmx[k], a); }
+    }
+    const small = n <= 65535; const ib = small ? Uint16Array.from(idx) : idx; const isz = small ? 2 : 4;
+    const vEnc = MeshoptEncoder.encodeVertexBuffer(new Uint8Array(q.buffer), n, 8);
+    const iEnc = MeshoptEncoder.encodeIndexBuffer(new Uint8Array(ib.buffer), ib.length, isz);
+    const vOff = push(vEnc), iOff = push(iEnc);
     const vi = views.length, ai = accs.length;
-    views.push({ buffer: 0, byteOffset: pOff, byteLength: q.byteLength, byteStride: 8, target: 34962 }, { buffer: 0, byteOffset: iOff, byteLength: ib.byteLength, target: 34963 });
-    accs.push({ bufferView: vi, componentType: 5122, count: n, type: 'VEC3', min: qmn, max: qmx }, { bufferView: vi + 1, componentType: small ? 5123 : 5125, count: p.idx.length, type: 'SCALAR' });
+    views.push(
+      { buffer: 1, byteOffset: reserve(q.byteLength), byteLength: q.byteLength, byteStride: 8, target: 34962,
+        extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: vOff, byteLength: vEnc.byteLength, byteStride: 8, mode: 'ATTRIBUTES', count: n } } },
+      { buffer: 1, byteOffset: reserve(ib.byteLength), byteLength: ib.byteLength, target: 34963,
+        extensions: { EXT_meshopt_compression: { buffer: 0, byteOffset: iOff, byteLength: iEnc.byteLength, byteStride: isz, mode: 'TRIANGLES', count: ib.length } } });
+    accs.push({ bufferView: vi, componentType: 5122, count: n, type: 'VEC3', min: qmn, max: qmx }, { bufferView: vi + 1, componentType: small ? 5123 : 5125, count: ib.length, type: 'SCALAR' });
     meshes.push({ name: p.id, primitives: [{ attributes: { POSITION: ai }, indices: ai + 1 }] });
     nodes.push({ name: p.id, mesh: meshes.length - 1, translation: ctr, scale: [1 / PRECISION, 1 / PRECISION, 1 / PRECISION] });
   }
   const pad = (4 - (offset % 4)) % 4; if (pad) { chunks.push(new Uint8Array(pad)); offset += pad; }
+  const EXT = ['KHR_mesh_quantization', 'EXT_meshopt_compression'];
   const json = { asset: { version: '2.0', generator: 'anatomia-3d convert', copyright: 'Z-Anatomy (CC BY-SA 4.0), derived from BodyParts3D (c) DBCLS (CC BY 4.0)' },
-    extensionsUsed: ['KHR_mesh_quantization'], extensionsRequired: ['KHR_mesh_quantization'], scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }],
-    nodes, meshes, accessors: accs, bufferViews: views, buffers: [{ byteLength: offset }] };
+    extensionsUsed: EXT, extensionsRequired: EXT, scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }],
+    nodes, meshes, accessors: accs, bufferViews: views,
+    buffers: [{ byteLength: offset }, { byteLength: fallback, extensions: { EXT_meshopt_compression: { fallback: true } } }] };
   let jb = new TextEncoder().encode(JSON.stringify(json)); const jpad = (4 - (jb.length % 4)) % 4;
   if (jpad) { const t = new Uint8Array(jb.length + jpad).fill(0x20); t.set(jb); jb = t; }
   const head = new DataView(new ArrayBuffer(20));

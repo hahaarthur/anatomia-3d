@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { SYSTEMS, buildParts } from './anatomy.js';
 import { prepareMuscleGeometry, applyMuscleMaterial } from './muscle-look.js';
@@ -76,7 +77,7 @@ const state = {
 // ---------- Modelos reais (BodyParts3D), um arquivo por camada ----------
 // Cada camada só é baixada quando fica visível. As malhas substituem as formas provisórias,
 // casando pelo nome (id da estrutura).
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // modelos comprimidos (meshopt)
 // camadas formadas por mais de um arquivo
 const LAYER_FILES = {};
 const layerLoads = {};
