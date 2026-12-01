@@ -75,11 +75,6 @@
   "group": "pancreas"
  },
  {
-  "id": "o-jejunum",
-  "key": "Jejunum",
-  "group": "intestinos"
- },
- {
   "id": "o-duodenum",
   "key": "Duodenum",
   "group": "intestinos"
@@ -88,16 +83,6 @@
   "id": "o-stomach",
   "key": "Stomach",
   "group": "estomago"
- },
- {
-  "id": "o-ascending-colon",
-  "key": "Ascending_colon",
-  "group": "intestinos"
- },
- {
-  "id": "o-sigmoid-colon",
-  "key": "Sigmoid_colon",
-  "group": "intestinos"
  },
  {
   "id": "o-descending-colon",
@@ -1460,8 +1445,63 @@
   "group": "coracao"
  },
  {
+  "id": "o-thoracic-duct",
+  "key": "Thoracic_duct",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-pericardium",
+  "key": "Pericardium",
+  "group": "coracao"
+ },
+ {
+  "id": "o-rectum",
+  "key": "Rectum",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-anal-canal",
+  "key": "Anal_cana",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-ascending-colon",
+  "key": "Ascending_colon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-jejunum",
+  "key": "Jejunum",
+  "group": "intestinos"
+ },
+ {
   "id": "o-spleen",
   "key": "Spleen",
   "group": "baco"
+ },
+ {
+  "id": "o-sigmoid-colon",
+  "key": "Sigmoid_colon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-ileum",
+  "key": "Ileum",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-caecum",
+  "key": "Caecum",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-cisterna-chyli",
+  "key": "Cisterna_chyli",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-thymus",
+  "key": "Thymus",
+  "group": "sistema-linfatico"
  }
 ]

@@ -627,7 +627,7 @@ Object.assign(REGION_LABELS, {
   pulmoes: 'Pulmões (lobos)', bronquios: 'Traqueia e árvore brônquica', coracao: 'Coração (câmaras, valvas e músculos papilares)',
   figado: 'Fígado (segmentos hepáticos)', vesicula: 'Vesícula biliar e ducto colédoco', pancreas: 'Pâncreas e ductos pancreáticos',
   esofago: 'Esôfago', estomago: 'Estômago', intestinos: 'Intestinos, tênias e mesocolo', rins: 'Rins e ureteres',
-  bexiga: 'Bexiga urinária e uretra', genitais: 'Órgãos genitais masculinos', baco: 'Baço',
+  bexiga: 'Bexiga urinária e uretra', genitais: 'Órgãos genitais masculinos', baco: 'Baço', 'sistema-linfatico': 'Sistema linfático (timo, ducto torácico, cisterna do quilo)',
 });
 // órgãos que continuam como peça inteira (tórax, abdome e pelve) ganham um subtítulo próprio
 for (const p of PARTS) if (p.system === 'orgaos' && !p.region) p.region = 'orgaos-tronco';

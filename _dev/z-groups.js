@@ -297,4 +297,8 @@ export const JOINT_GROUPS = [
 // Estruturas que o Z-Anatomy não tem (ver FALTANDO.md). "Controle ..." são cópias usadas só para conferir o alinhamento.
 export const EXTRA_ORGAN_GROUPS = [
   { id: 'baco', re: /^spleen/i },
+  // partes do intestino que no Z-Anatomy vinham dentro de outras peças (cortadas no Blender)
+  { id: 'intestinos', re: /^(sigmoid_colon|rectum|anal_canal|ascending_colon|caecum|jejunum|ileum)$/i },
+  { id: 'coracao', re: /^pericardium$/i },
+  { id: 'sistema-linfatico', re: /^(thymus|thoracic_duct|cisterna_chyli)$/i },
 ];

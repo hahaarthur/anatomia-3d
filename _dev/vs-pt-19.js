@@ -1,0 +1,15 @@
+// Órgãos do tronco: partes do intestino separadas no Blender (vinham dentro de outras peças do Z-Anatomy)
+// e estruturas modeladas por nós. Nomes conferidos no Netter.
+export default {
+  "o-jejunum": ["Jejuno", "Jejunum", "Primeiros dois quintos do intestino delgado depois do duodeno, ocupando sobretudo a parte de cima e a esquerda do abdome. Parede mais grossa, mais vascularizada e com pregas circulares altas; é onde ocorre grande parte da absorção dos nutrientes."],
+  "o-ileum": ["Íleo", "Ileum", "Três quintos finais do intestino delgado, ocupando a parte de baixo e a direita do abdome e a pelve. Termina no ceco pela papila ileal. Absorve vitamina B12 e sais biliares e tem muitas placas de Peyer (tecido linfoide)."],
+  "o-caecum": ["Ceco", "Caecum", "Fundo de saco onde começa o intestino grosso, na fossa ilíaca direita, abaixo da entrada do íleo. Dele sai o apêndice vermiforme; continua para cima como colo ascendente."],
+  "o-ascending-colon": ["Colo ascendente", "Colon ascendens", "Parte do intestino grosso que sobe pelo lado direito do abdome, do ceco até a flexura direita do colo, sob o fígado; absorve água e eletrólitos."],
+  "o-sigmoid-colon": ["Colo sigmoide", "Colon sigmoideum", "Alça em forma de S na pelve, entre o colo descendente e o reto, ao qual se une na altura da 3ª vértebra sacral; local comum de divertículos e de volvo."],
+  "o-rectum": ["Reto", "Rectum", "Parte final do intestino grosso, apoiada na curva do sacro, da 3ª vértebra sacral até o diafragma da pelve. Sua parte dilatada (ampola) armazena as fezes até a evacuação; não tem tênias nem haustros."],
+  "o-anal-canal": ["Canal anal", "Canalis analis", "Último segmento do tubo digestório (cerca de 3 a 4 cm), da junção anorretal, onde passa a alça do puborretal, até o ânus. É fechado pelos esfíncteres interno (involuntário) e externo (voluntário)."],
+  "o-thymus": ["Timo", "Thymus", "Órgão linfoide com dois lobos, no mediastino superior e anterior, atrás do esterno e na frente dos grandes vasos e do pericárdio. Na infância forma e treina os linfócitos T; no adulto encolhe e é substituído por gordura (aqui no tamanho de adulto)."],
+  "o-pericardium": ["Pericárdio", "Pericardium", "Saco fibrosseroso que envolve o coração e o início dos grandes vasos. A camada fibrosa externa prende o coração ao diafragma e ao esterno; a serosa forma a cavidade pericárdica, com um pouco de líquido que deixa o coração deslizar. Mostrado aberto na frente, como numa dissecção."],
+  "o-thoracic-duct": ["Ducto torácico", "Ductus thoracicus", "Maior vaso linfático do corpo. Sai da cisterna do quilo, passa pelo hiato aórtico, sobe no mediastino posterior entre a aorta e a veia ázigo, cruza para a esquerda por volta de T5 e desemboca no ângulo venoso esquerdo (junção das veias jugular interna e subclávia). Leva a linfa de quase todo o corpo."],
+  "o-cisterna-chyli": ["Cisterna do quilo", "Cisterna chyli", "Dilatação em forma de saco no início do ducto torácico, na frente das vértebras L1–L2, à direita da aorta. Recebe a linfa das pernas, da pelve e do intestino (o quilo, rico em gordura absorvida)."],
+};

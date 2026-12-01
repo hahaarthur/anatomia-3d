@@ -66,12 +66,11 @@ Atualizado em 01/12/2026.
 - Ligamento pterigoespinhoso: existe, mas com só 12 triângulos (parece uma linha de rótulo), então fica de fora
 
 ## Órgãos do tronco
-- Timo
-- Íleo, ceco, reto e canal anal (o intestino vem com jejuno, duodeno, colos e apêndice)
-- Pericárdio, linfonodos e vasos linfáticos (ducto torácico, cisterna do quilo)
+- Linfonodos e os outros vasos linfáticos (troncos linfáticos, ducto linfático direito)
 - Órgãos genitais femininos (útero, ovários, tubas uterinas, vagina) e mamas: o modelo é masculino
 - Coração: faltam algumas partes das valvas (cúspide anterior da mitral e da tricúspide, músculo papilar anterior
-  do ventrículo esquerdo) e o septo; o arquivo tem duas peças com nome ilegível ("?x"), que podem ser essas
+  do ventrículo esquerdo) e o septo. As peças de nome ilegível do arquivo não são essas: "????????" é um ramo colado
+  à artéria coronária direita e os dois "?x" ficam no rosto
 - Pleura e omentos maior e menor: existem no modelo, mas ficam de fora para não cobrir os pulmões e o intestino
 
 ## Órgãos da cabeça
@@ -97,3 +96,11 @@ Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos
   costelas 6–12); puborretal (alça atrás da junção anorretal); bulboesponjoso e isquiocavernoso (capas sobre o bulbo
   e os ramos do pênis); transversos superficial e profundo do períneo; esfíncter externo da uretra; cremaster
   (em volta do ducto deferente, do anel inguinal profundo ao testículo)
+- Íleo, ceco, reto e canal anal (01/12/2026): já existiam, mas dentro de outras peças do Z-Anatomy (o "jejuno" ia até
+  o ceco, o "colo ascendente" incluía o ceco e o "colo sigmoide" descia até o ânus). Foram cortados no Blender:
+  jejuno = 2/5 iniciais do tubo, íleo = 3/5 finais; ceco abaixo da entrada do íleo; reto do sacro (S3) até o
+  puborretal; canal anal daí até o ânus
+- Timo (01/12/2026): dois lobos no espaço entre o esterno e os grandes vasos (tamanho de adulto, ~22 ml)
+- Pericárdio (01/12/2026): saco em volta do coração e do início dos grandes vasos, aberto na frente como numa dissecção
+- Ducto torácico e cisterna do quilo (01/12/2026): da cisterna (L1–L2, à direita da aorta) entre a aorta e a ázigo,
+  cruzando para a esquerda em T4–T5, até o ângulo venoso esquerdo
