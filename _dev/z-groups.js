@@ -7,7 +7,20 @@ const x = (alts) => new RegExp(`^(${alts})[rl]?$`, 'i');
 // ---------- Esqueleto (SkeletalSystem100.fbx) ----------
 // Nomes exatos: o mesmo arquivo tem áreas de inserção muscular e rótulos, que NÃO são ossos.
 export const BONE_GROUPS = [
-  { id: 'cranio', re: x('Frontal_bone|Occipital_bone|Sphenoid_bone|Ethmoid_bone|(Anterior|Middle|Posterior)_cells_of_ethmoid_bone|Vomer|Parietal_bone|Temporal_bone|Zygomatic_bone|Nasal_bone|Lacrimal_bone|Palatine_bone|Maxilla|Inferior_nasal_concha_bone') },
+  // crânio: cada osso é uma estrutura própria (os pares, como parietal e temporal, juntam os dois lados)
+  { id: 'osso-frontal', re: x('Frontal_bone') },
+  { id: 'osso-parietal', re: x('Parietal_bone') },
+  { id: 'osso-occipital', re: x('Occipital_bone') },
+  { id: 'osso-temporal', re: x('Temporal_bone') },
+  { id: 'osso-esfenoide', re: x('Sphenoid_bone') },
+  { id: 'osso-etmoide', re: x('Ethmoid_bone|(Anterior|Middle|Posterior)_cells_of_ethmoid_bone') },
+  { id: 'maxila', re: x('Maxilla') },
+  { id: 'osso-zigomatico', re: x('Zygomatic_bone') },
+  { id: 'osso-nasal', re: x('Nasal_bone') },
+  { id: 'osso-lacrimal', re: x('Lacrimal_bone') },
+  { id: 'osso-palatino', re: x('Palatine_bone') },
+  { id: 'concha-nasal-inferior', re: x('Inferior_nasal_concha_bone') },
+  { id: 'vomer', re: x('Vomer') },
   { id: 'mandibula', re: x('Mandible') },
   { id: 'dentes', re: x('(Upper|Lower)_(medial|lateral)_incisor|(Upper|Lower)_canine|(Upper|Lower)_(first|second)_premolar|(Upper|Lower)_(first|second)_molar_tooth') },
   { id: 'hioide', re: x('Hyoid_bone') },

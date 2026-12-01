@@ -278,11 +278,22 @@ const PARTS = [
   },
 
   // ---------- Esqueleto ----------
-  {
-    id: 'cranio', name: 'Crânio', latin: 'Cranium', system: 'esqueleto', color: 0xe9dfc8,
-    desc: 'Caixa óssea que protege o encéfalo e sustenta a face. Formado por 22 ossos: 8 do neurocrânio e 14 da face.',
-    build: () => [ellipsoid([0, 1.665, 0], 0.1, [0.9, 1.05, 1.1])],
-  },
+  // crânio: um osso por estrutura (neurocrânio e viscerocrânio); os pares juntam os dois lados
+  ...[
+    ['osso-frontal', 'Osso frontal', 'Os frontale', 'Osso da testa e do teto das órbitas (neurocrânio, ímpar). Contém os seios frontais e se articula com os parietais pela sutura coronal.'],
+    ['osso-parietal', 'Ossos parietais', 'Os parietale', 'Par de ossos que formam o teto e as laterais do crânio (neurocrânio). Unem-se entre si pela sutura sagital, ao frontal pela coronal e ao occipital pela lambdóidea.'],
+    ['osso-occipital', 'Osso occipital', 'Os occipitale', 'Osso da nuca e da base posterior do crânio (neurocrânio, ímpar). Tem o forame magno, por onde passa a medula, e os côndilos que se articulam com o atlas.'],
+    ['osso-temporal', 'Ossos temporais', 'Os temporale', 'Par de ossos nas laterais e na base do crânio (neurocrânio). Abrigam a orelha média e interna (parte petrosa), o processo mastoide e a fossa da articulação temporomandibular.'],
+    ['osso-esfenoide', 'Osso esfenoide', 'Os sphenoidale', 'Osso ímpar em forma de borboleta no centro da base do crânio (neurocrânio). Tem a sela turca, que abriga a hipófise, as asas maiores e menores e os processos pterigoides.'],
+    ['osso-etmoide', 'Osso etmoide', 'Os ethmoidale', 'Osso ímpar e leve entre as órbitas (neurocrânio). Forma o teto da cavidade nasal (lâmina crivosa, por onde passam os nervos olfatórios) e contém as células etmoidais.'],
+    ['maxila', 'Maxilas', 'Maxilla', 'Par de ossos do maxilar superior (viscerocrânio). Sustentam os dentes superiores e formam parte do palato, do assoalho das órbitas e das paredes do nariz; contêm os seios maxilares.'],
+    ['osso-zigomatico', 'Ossos zigomáticos', 'Os zygomaticum', 'Par de ossos das maçãs do rosto (viscerocrânio). Formam a parede lateral das órbitas e, com o temporal, o arco zigomático.'],
+    ['osso-nasal', 'Ossos nasais', 'Os nasale', 'Par de pequenos ossos que formam a ponte do nariz (viscerocrânio).'],
+    ['osso-lacrimal', 'Ossos lacrimais', 'Os lacrimale', 'Par de ossos pequenos e finos na parede medial da órbita (viscerocrânio). Formam a fossa do saco lacrimal, que drena a lágrima para o nariz.'],
+    ['osso-palatino', 'Ossos palatinos', 'Os palatinum', 'Par de ossos em forma de "L" atrás das maxilas (viscerocrânio). Formam a parte posterior do palato duro e parte das paredes do nariz e das órbitas.'],
+    ['concha-nasal-inferior', 'Conchas nasais inferiores', 'Concha nasalis inferior', 'Par de lâminas ósseas curvas na parede lateral da cavidade nasal (viscerocrânio). Aquecem e umidificam o ar inspirado.'],
+    ['vomer', 'Vômer', 'Vomer', 'Osso ímpar e fino que forma a parte posterior e inferior do septo nasal (viscerocrânio).'],
+  ].map(([id, name, latin, desc]) => ({ id, name, latin, desc, system: 'esqueleto', color: 0xe9dfc8, build: () => [] })),
   {
     id: 'mandibula', name: 'Mandíbula', latin: 'Mandibula', system: 'esqueleto', color: 0xe9dfc8,
     desc: 'Único osso móvel do crânio. Articula-se com o osso temporal (articulação temporomandibular) e permite mastigar e falar.',
@@ -504,6 +515,11 @@ const PARTS = [
 // carregadas de models/parts-extra.json; estes grupos só organizam a lista.
 // Os antigos grupos (vasos, músculos, nervos, articulações) viram subtítulos da lista
 export const REGION_LABELS = Object.fromEntries([...VESSELS(), ...PARTS].map((v) => [v.id, v.name]));
+// esqueleto: subtítulos "Cabeça" (ossos do crânio juntos) e "Tronco e membros"
+const HEAD_BONES = /^(osso-(frontal|parietal|occipital|temporal|esfenoide|etmoide|zigomatico|nasal|lacrimal|palatino)|maxila|concha-nasal-inferior|vomer|mandibula|dentes|hioide|ossiculos)$/;
+REGION_LABELS['ossos-cabeca'] = 'Cabeça';
+REGION_LABELS['ossos-corpo'] = 'Tronco e membros';
+for (const p of PARTS) if (p.system === 'esqueleto' && !p.region) p.region = HEAD_BONES.test(p.id) ? 'ossos-cabeca' : 'ossos-corpo';
 const SYSTEM_COLORS = { arterias: [0xc8232c], veias: [0x2f5fbf], nervos: [0xe8c33a], articulacoes: [0xb7cdd6],
   musculos: [0xc0453b, 0xb03d35, 0xc85a4a, 0xa8433a, 0xb9473f] }; // tons levemente diferentes separam músculos vizinhos
 

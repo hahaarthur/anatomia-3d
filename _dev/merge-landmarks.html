@@ -23,6 +23,27 @@ const fixes = await fetch('name-fixes.json', { cache: 'no-store' }).then((r) => 
 let nFix = 0; for (const [k, f] of Object.entries(fixes)) if (info[k] && f.para) { info[k] = [info[k][0], f.para, ...info[k].slice(2)]; nFix++; }
 log(`correções de nome aplicadas: ${nFix}`);
 const pos = await (await fetch('../models/landmarks.json')).json();
+// Crânio dividido em ossos: acidente marcado como "cranio" vai para o osso certo.
+// 1) o nome diz o osso ("..._of_parietal_bone"); 2) palavras típicas de cada osso; 3) osso mais perto (landmarks.json).
+const BONE_ID = { frontal: 'osso-frontal', parietal: 'osso-parietal', occipital: 'osso-occipital', temporal: 'osso-temporal', sphenoid: 'osso-esfenoide', ethmoid: 'osso-etmoide' };
+const BONE_WORDS = [
+  [/sphenoid|wing|clinoid|sell|pterygo|foramen_(ovale|rotundum|spinosum)|optic_canal|chiasmatic|carotid_sulcus|scaphoid_fossa|hypophysial|limbus|auditory_tube/i, 'osso-esfenoide'],
+  [/petrous|mastoid|arcuate|tegmen|tympanic|styloid/i, 'osso-temporal'],
+  [/occipital|nuchal|foramen_magnum|condyl|cruciform|cerebellar_fossa|cerebral_fossa|vermian|pharyngeal_tubercle|marginal_sinus|transverse_sinus|jugular_process|hypoglossal/i, 'osso-occipital'],
+  [/frontal|glabella|supercil|ethmoidal_notch|lacrimal_gland|trochlear|supra-orbital|^temporal_line$/i, 'osso-frontal'],
+  [/parietal/i, 'osso-parietal'],
+];
+const nearBone = {}; for (const [bone, list] of Object.entries(pos)) for (const lm of list) nearBone[lm.key] ??= bone;
+const cranio = {}, unsure = [];
+for (const [k, v] of Object.entries(info)) {
+  if (v[0] !== 'cranio') continue;
+  const m = k.match(/(frontal|parietal|occipital|temporal|sphenoid|ethmoid)_bone/i);
+  let bone = m ? BONE_ID[m[1].toLowerCase()] : BONE_WORDS.find(([re]) => re.test(k))?.[1];
+  if (!bone && nearBone[k] && nearBone[k] !== 'cranio') bone = nearBone[k];
+  if (!bone) { unsure.push(k); continue; }
+  v[0] = bone; cranio[bone] = (cranio[bone] || 0) + 1;
+}
+log(`crânio dividido: ${JSON.stringify(cranio)} | sem osso: ${unsure.join(', ') || 'nenhum'}`);
 const used = new Set(Object.values(pos).flat().map((x) => x.key));
 const missing = [...used].filter((k) => !info[k]);
 const perBone = {};
