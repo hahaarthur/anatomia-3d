@@ -50,12 +50,19 @@
       <div id="tooltip" class="tooltip" hidden></div>
       <div id="loading" class="loading">Carregando modelos 3D…</div>
 
+      <div id="quiz-setup" class="qz-overlay" hidden></div>
+      <div id="quiz-result" class="qz-overlay" hidden></div>
       <div id="quizbar" class="quizbar" hidden>
+        <div class="quiz-row quiz-top">
+          <span id="quiz-prog" class="quiz-score"></span>
+          <button id="quiz-exit" type="button" class="btn ghost">Sair</button>
+        </div>
         <p id="quiz-prompt" class="quiz-prompt"></p>
+        <div id="quiz-opts" class="qz-opts"></div>
         <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
         <div class="quiz-row">
-          <span id="quiz-score" class="quiz-score"></span>
-          <button id="quiz-skip" type="button" class="btn ghost">Pular</button>
+          <span></span>
+          <button id="quiz-skip" type="button" class="btn">Pular</button>
         </div>
       </div>
 

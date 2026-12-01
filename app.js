@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { SYSTEMS, buildParts, REGION_LABELS, BODY_AREAS, AREA_OF_REGION, regionShort } from './anatomy.js';
 import { prepareMuscleGeometry, applyMuscleMaterial } from './muscle-look.js';
 import { createLandmarks } from './landmarks.js';
+import { createQuiz } from './quiz.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 // Estrutura de busca (BVH): clique, passar do mouse e "tem osso na frente?" ficam milhares de vezes mais leves
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -79,7 +80,6 @@ const state = {
   ghost: false, // modo foco: a estrutura escolhida inteira e o resto translúcido em volta
   tirar: 0, // camadas de músculos retiradas (0 = todas à mostra; 1 = sem a mais superficial...)
   mode: 'explore',
-  quiz: { target: null, hits: 0, total: 0, misses: 0, locked: false },
   anim: null,
 };
 
@@ -233,7 +233,7 @@ canvas.addEventListener('pointerup', (e) => {
   down = null;
   if (moved > 6) return; // foi arrasto, não clique
   const p = pick(e.clientX, e.clientY);
-  if (state.mode === 'quiz') quizAnswer(p);
+  if (state.mode === 'quiz') quiz.tocar(p);
   else select(p);
 });
 
@@ -383,6 +383,17 @@ function focusOn(p) {
   animateTo(center.clone().add(dir.multiplyScalar(dist)), center);
 }
 
+// enquadra a região da estrutura (para "onde fica?": mostra a vizinhança, sem entregar o lugar exato)
+function frameRegion(p) {
+  const box = new THREE.Box3();
+  for (const q of parts) if (q.region === p.region && q.system === p.system && q.real) box.expandByObject(q.group);
+  if (box.isEmpty()) box.setFromObject(p.group);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3()).length();
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  animateTo(center.clone().add(dir.multiplyScalar(THREE.MathUtils.clamp(size * 1.2 + 0.25, 0.45, 4))), center);
+}
+
 function animateTo(pos, target) {
   state.anim = { p0: camera.position.clone(), p1: pos, t0: controls.target.clone(), t1: target, start: performance.now(), dur: 700 };
 }
@@ -409,7 +420,6 @@ function renderLayers() {
       state.isolated = null;
       applyLayers();
       renderInfo();
-      if (state.mode === 'quiz' && !state.quiz.target) nextQuestion();
     });
     range.addEventListener('input', () => {
       L.opacity = +range.value;
@@ -579,6 +589,11 @@ function closeSheet() {
 }
 
 // ---------- Abas ----------
+const quiz = createQuiz({
+  parts, state, AREA_OF_REGION, ensureLayer, applyLayers: () => { applyLayers(); renderLayers(); }, paint, focusOn, frameRegion, flash,
+  el: { setup: $('#quiz-setup'), result: $('#quiz-result'), bar: $('#quizbar'), prompt: $('#quiz-prompt'), opts: $('#quiz-opts'),
+    feedback: $('#quiz-feedback'), prog: $('#quiz-prog'), skip: $('#quiz-skip'), exit: $('#quiz-exit') },
+});
 let pecasMod = null;
 document.addEventListener('keydown', (e) => { if (state.mode === 'pecas' && pecasMod?.teclaPecas(e)) e.preventDefault(); });
 
@@ -591,7 +606,7 @@ function setMode(m) {
     b.classList.toggle('active', on);
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
-  $('#quizbar').hidden = m !== 'quiz';
+  if (m !== 'quiz') { quiz.fechar(); renderLayers(); }
   // Peças reais: tela própria, o 3D fica escondido
   $('#pecas').hidden = m !== 'pecas';
   viewport.hidden = panel.hidden = m === 'pecas';
@@ -604,85 +619,9 @@ function setMode(m) {
   applyLayers();
   paint();
   renderInfo();
-  if (m === 'quiz') {
-    state.quiz = { target: null, hits: 0, total: 0, misses: 0, locked: false };
-    nextQuestion();
-  }
+  if (m === 'quiz') quiz.abrir();
 }
 for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => { if (b.dataset.mode !== state.mode) setMode(b.dataset.mode); });
-
-function quizPool() {
-  return parts.filter((p) => p.system !== 'pele' && isPickable(p));
-}
-
-function feedback(text, kind = '') {
-  const el = $('#quiz-feedback');
-  el.textContent = text;
-  el.className = `quiz-feedback ${kind}`;
-}
-
-function updateScore() {
-  const q = state.quiz;
-  $('#quiz-score').textContent = `Acertos de primeira: ${q.hits}/${q.total}`;
-}
-
-function nextQuestion() {
-  const q = state.quiz;
-  const pool = quizPool();
-  feedback('');
-  if (!pool.length) {
-    q.target = null;
-    $('#quiz-prompt').textContent = 'Ative Esqueleto, Músculos ou Órgãos para jogar.';
-    updateScore();
-    return;
-  }
-  let t;
-  do { t = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && t === q.target);
-  q.target = t;
-  q.misses = 0;
-  $('#quiz-prompt').innerHTML = 'Toque em: <strong></strong>';
-  $('#quiz-prompt strong').textContent = t.name;
-  updateScore();
-}
-
-function lockNext(ms = 900) {
-  state.quiz.locked = true;
-  setTimeout(() => {
-    state.quiz.locked = false;
-    if (state.mode === 'quiz') nextQuestion();
-  }, ms);
-}
-
-function quizAnswer(p) {
-  const q = state.quiz;
-  if (!q.target || q.locked || !p) return;
-  if (p === q.target) {
-    q.total++;
-    if (q.misses === 0) q.hits++;
-    feedback(`Isso! ${p.name}.`, 'ok');
-    flash(p, 0x22c55e);
-    lockNext();
-  } else {
-    q.misses++;
-    feedback(`Esse é: ${p.name}. Tente de novo.`, 'err');
-    flash(p, 0xef4444, 600);
-    if (q.misses >= 3) revealAnswer();
-  }
-  updateScore();
-}
-
-function revealAnswer() {
-  const q = state.quiz;
-  q.total++;
-  feedback(`Era este: ${q.target.name}.`, 'err');
-  flash(q.target, 0xff6a00, 1500);
-  focusOn(q.target);
-  lockNext(1700);
-}
-
-$('#quiz-skip').addEventListener('click', () => {
-  if (state.quiz.target && !state.quiz.locked) { revealAnswer(); updateScore(); }
-});
 
 // ---------- Loop ----------
 function resize() {
@@ -690,6 +629,7 @@ function resize() {
   if (!w || !h) return;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
+  camera.clearViewOffset(); // o quiz recoloca o deslocamento com o tamanho novo
   camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(viewport);
@@ -707,6 +647,12 @@ function tick(now) {
   processHover();
   controls.update();
   landmarks.update(now);
+  // no quiz, o cartão da pergunta cobre a parte de baixo: a imagem sobe para o centro da área livre
+  const bar = $('#quizbar'), w = viewport.clientWidth, h = viewport.clientHeight;
+  const off = state.mode === 'quiz' && !bar.hidden ? Math.round((bar.offsetHeight + 14) / 2) : 0;
+  if (off !== (camera.view?.enabled ? camera.view.offsetY : 0) && w && h) {
+    if (off) camera.setViewOffset(w, h, 0, off, w, h); else camera.clearViewOffset();
+  }
   const s = state.selected; // seleção pulsando (fica fácil de achar)
   if (s && s !== state.lmPart && s.material.emissive.getHex() === SELECT_COLOR) s.material.emissiveIntensity = 0.3 + 0.2 * Math.sin(now / 170);
   renderer.render(scene, camera);
