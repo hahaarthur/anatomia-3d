@@ -2,7 +2,7 @@
  {
   "id": "n-spinal-dura",
   "key": "Spinal_dura",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-anterior-cochlear-nucleus",
@@ -62,17 +62,17 @@
  {
   "id": "n-white-matter-of-spinal-cord",
   "key": "White_matter_of_spinal_cord",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-posterior-horn-of-spinal-cord",
   "key": "Posterior_horn_of_spinal_cord",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-anterior-horn-of-spinal-cord",
   "key": "Anterior_horn_of_spinal_cord",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-nucleus-of-accessory-nerve",
@@ -82,7 +82,7 @@
  {
   "id": "n-spinal-ganglion",
   "key": "Spinal_ganglion",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-sympathetic-nerves",
@@ -272,7 +272,7 @@
  {
   "id": "n-inferior-subscapular-nerve",
   "key": "Inferior_subscapular_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-axillary-nerve",
@@ -292,12 +292,12 @@
  {
   "id": "n-superior-subscapular-nerve",
   "key": "Superior_subscapular_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-thoracodorsal-nerve",
   "key": "Thoracodorsal_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-median-nerve",
@@ -337,7 +337,7 @@
  {
   "id": "n-medial-pectoral-nerve",
   "key": "Medial_pectoral_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-medial-antebrachial-cutaneous-nerve",
@@ -412,22 +412,22 @@
  {
   "id": "n-suprascapular-nerve",
   "key": "Suprascapular_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-subclavian-nerve",
   "key": "Subclavian_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-long-thoracic-nerve",
   "key": "Long_thoracic_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-dorsal-scapular-nerve",
   "key": "Dorsal_scapular_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-middle-trunk-of-brachial-plexus",
@@ -482,7 +482,7 @@
  {
   "id": "n-lateral-pectoral-nerve",
   "key": "Lateral_pectoral_nerve",
-  "group": "plexo-braquial"
+  "group": "plexo-braquial-ramos"
  },
  {
   "id": "n-musculocutaneous-nerve",
@@ -497,12 +497,12 @@
  {
   "id": "n-posterior-root-of-spinal-nerve",
   "key": "Posterior_root_of_spinal_nerve",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-anterior-root-of-spinal-nerve",
   "key": "Anterior_root_of_spinal_nerve",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  },
  {
   "id": "n-ilio-inguinal-nerve",
@@ -577,27 +577,27 @@
  {
   "id": "n-posterior-root-of-posterior-femoral-cutaneous-nerve",
   "key": "Posterior_root_of_posterior_femoral_cutaneous_nerve",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-posterior-femoral-cutaneous-nerve",
   "key": "Posterior_femoral_cutaneous_nerve",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-nerve-to-quadratus-femoris-muscle",
   "key": "Nerve_to_quadratus_femoris_muscle",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-nerve-to-piriformis-muscle",
   "key": "Nerve_to_piriformis_muscle",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-superior-gluteal-nerve",
   "key": "Superior_gluteal_nerve",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-sciatic-nerve",
@@ -697,12 +697,12 @@
  {
   "id": "n-pudendal-nerve",
   "key": "Pudendal_nerve",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-anterior-root-of-posterior-femoral-cutaneous-nerve",
   "key": "Anterior_root_of_posterior_femoral_cutaneous_nerve",
-  "group": "nervos-gluteos-pudendo"
+  "group": "plexo-sacral"
  },
  {
   "id": "n-accessory-nerve-xi",
@@ -717,6 +717,6 @@
  {
   "id": "n-cauda-equina",
   "key": "Cauda_equina",
-  "group": "medula-espinal"
+  "group": "nervo-espinal"
  }
 ]

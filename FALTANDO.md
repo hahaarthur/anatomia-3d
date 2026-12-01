@@ -20,6 +20,15 @@ Atualizado em 01/12/2026.
 - Músculos da orelha média: estapédio e tensor do tímpano
 - Abaixador do supercílio
 
+## Nervos do tronco
+- Fascículos lateral e medial do plexo braquial (só o fascículo posterior existe)
+- Nervo frênico e plexo cervical (occipital menor, auricular magno, cervical transverso, supraclaviculares, alça cervical)
+- Nervo subcostal, nervos esplâncnicos e plexos autônomos (cardíaco, celíaco, hipogástrico)
+- Tronco lombossacral, nervo glúteo inferior, nervo coccígeo
+- Ramos posteriores dos nervos espinais e nervos espinais cervicais, torácicos, lombares e sacrais separados
+  (só os intercostais existem, como uma peça só)
+- Cone medular, filamento terminal, aracnoide-máter e pia-máter espinais
+
 ## Músculos do tronco
 - Semiespinal da cabeça
 - Músculos subcostais
