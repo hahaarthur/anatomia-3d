@@ -11,10 +11,11 @@ $ids = . (Join-Path $PSScriptRoot 'pecas-ordem.ps1')
 $out = New-Object System.Collections.ArrayList
 $faltam = @(); $erros = @()
 foreach ($id in $ids) {
-  $e = $en.$id
+  $e = $en.$id; $e.itens = @($e.itens | ? { -not $_.StartsWith('[') })  # notas da fonte entre colchetes não são estruturas
   $t = $pt[$id]
   if (-not $t) { $faltam += $id; $t = $e }
-  elseif ($t.itens.Count -ne $e.itens.Count) { $erros += "$id ($($t.itens.Count) x $($e.itens.Count))"; $t = $e }
+  else { $t.itens = @($t.itens | ? { -not $_.StartsWith('[') }) }
+  if ($t -ne $e -and $t.itens.Count -ne $e.itens.Count) { $erros += "$id ($($t.itens.Count) x $($e.itens.Count))"; $t = $e }
   [void]$out.Add([ordered]@{ id = $id; regiao = $e.regiao; titulo = $t.titulo; sub = $t.sub; itens = @($t.itens); foto = @($e.foto) })
 }
 $json = ConvertTo-Json -InputObject $out.ToArray() -Depth 5 -Compress

@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>orientação</title></head><body><pre id="log"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento: as fotos em alta da Stanford às vezes vêm espelhadas ou giradas em relação à
+// versão média exibida no site (que bate com o esquema). Compara as duas nas 4 orientações e grava pecas/orientacao.json:
+// { id: 'id' | 'h' (espelhar na horizontal) | 'v' (espelhar na vertical) | 'r' (girar 180°) }.
+import IDS from './pecas-ids.js';
+const load = (u) => new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = er; i.src = u; });
+const N = 48;
+function vec(img, t, crop) { // tons de cinza N x N, com transformação t, recortando a borda preta (crop = caixa do conteúdo)
+  const c = new OffscreenCanvas(N, N), x = c.getContext('2d');
+  x.translate(t === 'h' || t === 'r' ? N : 0, t === 'v' || t === 'r' ? N : 0); x.scale(t === 'h' || t === 'r' ? -1 : 1, t === 'v' || t === 'r' ? -1 : 1);
+  const [sx, sy, sw, sh] = crop ?? [0, 0, img.naturalWidth, img.naturalHeight];
+  x.drawImage(img, sx, sy, sw, sh, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N).data, v = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) v[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
+  const m = v.reduce((a, b) => a + b) / v.length; let s = 0; for (let i = 0; i < v.length; i++) { v[i] -= m; s += v[i] * v[i]; }
+  s = Math.sqrt(s) || 1; for (let i = 0; i < v.length; i++) v[i] /= s; return v;
+}
+function caixa(img) { // conteúdo da imagem média (tira moldura preta)
+  const W = img.naturalWidth, H = img.naturalHeight, c = new OffscreenCanvas(W, H), x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, W, H).data, br = (X, Y) => { const i = (Y * W + X) * 4; return d[i] + d[i + 1] + d[i + 2]; };
+  const rowOk = (Y) => { let n = 0; for (let X = 0; X < W; X += 2) if (br(X, Y) > 60) n++; return n > W / 2 * 0.15; };
+  const colOk = (X) => { let n = 0; for (let Y = 0; Y < H; Y += 2) if (br(X, Y) > 60) n++; return n > H / 2 * 0.15; };
+  let y0 = 0, y1 = H - 1, x0 = 0, x1 = W - 1;
+  while (y0 < H / 3 && !rowOk(y0)) y0++; while (y1 > H * 2 / 3 && !rowOk(y1)) y1--; while (x0 < W / 3 && !colOk(x0)) x0++; while (x1 > W * 2 / 3 && !colOk(x1)) x1--;
+  return [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+}
+const out = {};
+for (const id of IDS) {
+  const [hi, me] = await Promise.all([load(`bassett/${id}-foto.jpg`), load(`bassett/${id}-media.jpg`)]);
+  const ref = vec(me, 'id', caixa(me));
+  const sc = Object.fromEntries(['id', 'h', 'v', 'r'].map((t) => { const v = vec(hi, t); let s = 0; for (let i = 0; i < v.length; i++) s += v[i] * ref[i]; return [t, +s.toFixed(3)]; }));
+  const best = Object.entries(sc).sort((a, b) => b[1] - a[1]);
+  out[id] = best[0][0];
+  log.textContent += `${id} ${best[0][0]} ${JSON.stringify(sc)}${best[0][1] - best[1][1] < 0.08 ? '  <-- incerto' : ''}\n`;
+}
+await fetch('../pecas/orientacao.json', { method: 'PUT', body: JSON.stringify(out) });
+window.done = true;
+</script></body></html>

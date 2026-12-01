@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>folha</title>
+<style>body{margin:0;background:#fff;font:bold 11px monospace}#g{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.p{display:flex;gap:2px;align-items:center;position:relative;border:1px solid #ccc}.p img{height:105px;width:auto;max-width:48%;object-fit:contain}.p span{position:absolute;left:0;top:0;background:#ff0;padding:0 2px}</style></head>
+<body><div id="g"></div>
+<script type="module">
+// Ferramenta de desenvolvimento: oficial (média, esquerda) x alta (direita), para conferir orientação.
+import IDS from './pecas-ids.js';
+const q = new URLSearchParams(location.search), a = +(q.get('a') || 0), b = +(q.get('b') || 72);
+g.innerHTML = IDS.slice(a, b).map((id, i) => `<div class="p"><span>${a + i}:${id}</span><img src="bassett/${id}-media.jpg"><img src="bassett/${id}-foto.jpg"></div>`).join('');
+</script></body></html>

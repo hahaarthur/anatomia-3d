@@ -98,6 +98,34 @@ function seguir(sx, sy, deg, th = 200) {
   return last ? draw2scr(...last) : null;
 }
 // lista: [[n, sx, sy, graus], ...] -> marca as pontas encontradas (mesmo n repetido = várias setas)
+// acha a linha que sai de um número: tenta ângulos perto do aproximado e pega o traço reto mais longo
+function linhaReta(x0, y0, a, th = 225) { // comprimento de tinta contínua (drawing px) e ponta
+  const D = drawData(), dx = Math.cos(a), dy = Math.sin(a), ink = (X, Y) => { X = Math.round(X); Y = Math.round(Y); return X >= 0 && Y >= 0 && X < D.W && Y < D.H && D.g[Y * D.W + X] < th; };
+  let last = null, gap = 0, t0 = null;
+  for (let t = 0; t < 900; t += 0.5) {
+    const X = x0 + dx * t, Y = y0 + dy * t;
+    if (X < 0 || Y < 0 || X >= D.W || Y >= D.H) break;
+    if (ink(X, Y)) { if (t0 === null) t0 = t; last = [X, Y, t]; gap = 0; }
+    else if ((gap += 0.5) > (last ? 4 : 6)) break;
+  }
+  return last ? { tip: [last[0], last[1]], len: last[2] - t0 } : { len: 0 };
+}
+function buscar(sx, sy, deg, tol = 25) {
+  const [x0, y0] = scr2draw(sx, sy); let best = { len: 0 };
+  for (let d = -tol; d <= tol; d += 1.5) {
+    let a = ((deg + d) * Math.PI) / 180; if (S.T.rot) a += Math.PI;
+    for (const r of [0, 1.5, 3]) { // pequenos deslocamentos perpendiculares do início
+      for (const s of [-1, 1]) { const ox = x0 - Math.sin(a) * r * s, oy = y0 + Math.cos(a) * r * s; const L = linhaReta(ox, oy, a); if (L.len > best.len) best = L; }
+    }
+  }
+  return best.len > 8 ? draw2scr(...best.tip) : null;
+}
+async function achar(lista) { // [[n, sx, sy, graus], ...]
+  const pts = {}, out = [];
+  for (const [n, sx, sy, deg, tol] of lista) { const p = buscar(sx, sy, deg, tol); if (!p) { out.push(n + ':?'); continue; } (pts[n] ??= []).push(p.map((v) => Math.round(v))); }
+  for (const k of Object.keys(pts)) out.push(k + ':' + pts[k].map((p) => p.join(',')).join('|'));
+  await marcar(pts); return out.join(' ');
+}
 async function auto(lista) {
   const pts = {}, out = [];
   for (const [n, sx, sy, deg] of lista) { const p = seguir(sx, sy, deg); if (!p) { out.push(n + ':?'); continue; } (pts[n] ??= []).push(p.map((v) => Math.round(v))); }
@@ -106,7 +134,7 @@ async function auto(lista) {
 }
 async function girar() { S.T.rot = !S.T.rot; S.T.c = "manual"; await salvarReg(); draw(); }
 const ver = (v, a, z) => { S.view = v; if (a) S.alpha = a; if (z) S.z = z; draw(); };
-Object.assign(window, { abrir, marcar, ajustar, ver, girar, recasar, seguir, auto, S });
+Object.assign(window, { abrir, marcar, ajustar, ver, girar, recasar, seguir, auto, achar, buscar, S });
 const q = new URLSearchParams(location.search);
 if (q.get('id')) abrir(q.get('id'), q.get('v') || 'o').then((r) => { window.pronto = r; });
 </script></body></html>
