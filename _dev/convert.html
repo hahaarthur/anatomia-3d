@@ -165,8 +165,10 @@ async function convert(layer, sources) {
     if (unmatched.size) log(`  [${file}] fora dos grupos: ${[...unmatched].slice(0, 40).join(', ')}${unmatched.size > 40 ? '…' : ''}`);
   }
   if (layer === 'musculos') { // bainha do reto "aberta": a lâmina dos oblíquos não cobre o reto do abdome
-    trimCover(acc.get('reto-abdome'), acc.get('obliquo-externo'));
-    trimCover(acc.get('reto-abdome'), acc.get('obliquo-interno'));
+    const byKey = (k) => acc.get([...items.values()].find((i) => i.key === k)?.id) || acc.get(k);
+    const reto = byKey('Rectus_abdominis_muscle') || acc.get('reto-abdome');
+    trimCover(reto, byKey('External_abdominal_oblique_muscle') || acc.get('obliquo-externo'));
+    trimCover(reto, byKey('Internal_abdominal_oblique_muscle') || acc.get('obliquo-interno'));
   }
   const parts = [...acc.values()].map((a) => ({ id: a.id, pos: Float32Array.from(a.pos), idx: Uint32Array.from(a.idx), n: a.n }));
   if (items.size) { // lista de estruturas individuais (para traduzir e para o app)
@@ -183,14 +185,14 @@ const isNerve = (n) => G.NERVE_GROUPS.some((g) => g.re.test(n));
 const JOBS = {
   pele: [{ file: 'Regions_of_human_body100.fbx', groups: [{ id: 'pele', re: /./ }], accept: (n) => !/hair|eyelash/i.test(n) }],
   esqueleto: [{ file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS }],
-  musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], accept: (n) => !/bursa|fascia|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
+  musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
   orgaos: [
     { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS },
     { file: 'NervousSystem100.fbx', groups: [...G.EYE_GROUPS, { id: 'encefalo', re: /./ }], accept: (n) => !isNerve(n) && !/falx|tentorium|dura/i.test(n) },
     { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n) },
   ],
-  nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS }],
-  articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS }],
+  nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS, perItem: 'n' }],
+  articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS, perItem: 'j' }],
   arterias: [{ file: 'CardioVascular41.fbx', groups: G.ARTERY_GROUPS, accept: (n) => !G.IS_VEIN.test(n), perItem: 'a' }],
   veias: [{ file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n), perItem: 'v' }],
 };

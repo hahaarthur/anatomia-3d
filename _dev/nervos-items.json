@@ -1,0 +1,652 @@
+[
+ {
+  "id": "n-spinal-dura",
+  "key": "Spinal_dura",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-white-matter-of-spinal-cord",
+  "key": "White_matter_of_spinal_cord",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-posterior-horn-of-spinal-cord",
+  "key": "Posterior_horn_of_spinal_cord",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-anterior-horn-of-spinal-cord",
+  "key": "Anterior_horn_of_spinal_cord",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-spinal-ganglion",
+  "key": "Spinal_ganglion",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-sympathetic-nerves",
+  "key": "Sympathetic_nerves",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-sympathetic-trunk",
+  "key": "Sympathetic_trunk",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-ganglia-of-sympathetic-trunk",
+  "key": "Ganglia_of_sympathetic_trunk",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-oculomotor-nerve-iii",
+  "key": "Oculomotor_nerve_(III)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-abducens-nerve-vi",
+  "key": "Abducens_nerve_(VI)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-olfactory-nerve-i",
+  "key": "Olfactory_nerve_(I)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-hypoglossal-nerve-xii",
+  "key": "Hypoglossal_nerve_(XII)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-trigeminal-nerve-v",
+  "key": "Trigeminal_nerve_(V)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-anterior-division-of-mandibular-nerve",
+  "key": "Anterior_division_of_mandibular_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-buccal-nerve",
+  "key": "Buccal_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-posterior-division-of-mandibular-nerve",
+  "key": "Posterior_division_of_mandibular_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-lingual-nerve",
+  "key": "Lingual_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-inferior-alveolar-nerve",
+  "key": "Inferior_alveolar_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-mental-nerve",
+  "key": "Mental_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-nerve-to-mylohyoid-muscle",
+  "key": "Nerve_to_mylohyoid_muscle",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-sensory-root-of-trigeminal-nerve",
+  "key": "Sensory_root_of_trigeminal_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-maxillary-nerve",
+  "key": "Maxillary_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-meningeal-branch-of-maxillary-nerve",
+  "key": "Meningeal_branch_of_maxillary_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-ophthalmic-nerve",
+  "key": "Ophthalmic_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-optic-nerve-ii",
+  "key": "Optic_nerve_(II)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-glossopharyngeal-nerve-ix",
+  "key": "Glossopharyngeal_nerve_(IX)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-vagus-nerve-x",
+  "key": "Vagus_nerve_(X)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-facial-nerve-vii",
+  "key": "Facial_nerve_(VII)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-vestibulocochlear-nerve-viii",
+  "key": "Vestibulocochlear_nerve_(VIII)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-cochlear-nerve",
+  "key": "Cochlear_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-vestibular-nerve",
+  "key": "Vestibular_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-trochlear-nerve-iv",
+  "key": "Trochlear_nerve_(IV)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-radial-nerve",
+  "key": "Radial_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-inferior-lateral-brachial-cutaneous-nerve",
+  "key": "Inferior_lateral_brachial_cutaneous_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-superficial-branch-of-radial-nerve",
+  "key": "Superficial_branch_of_radial_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-dorsal-digital-branches-of-radial-nerve",
+  "key": "Dorsal_digital_branches_of_radial_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-deep-branch-of-radial-nerve",
+  "key": "Deep_branch_of_radial_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-posterior-interosseous-nerve-of-forearm",
+  "key": "Posterior_interosseous_nerve_of_forearm",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-posterior-antebrachial-cutaneous-nerve",
+  "key": "Posterior_antebrachial_cutaneous_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-muscular-branches-of-radial-nerve",
+  "key": "Muscular_branches_of_radial_nerve",
+  "group": "nervo-radial"
+ },
+ {
+  "id": "n-inferior-subscapular-nerve",
+  "key": "Inferior_subscapular_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-axillary-nerve",
+  "key": "Axillary_nerve",
+  "group": "nervo-axilar"
+ },
+ {
+  "id": "n-superior-lateral-brachial-cutaneous-nerve",
+  "key": "Superior_lateral_brachial_cutaneous_nerve",
+  "group": "nervo-axilar"
+ },
+ {
+  "id": "n-muscular-branches-of-axillary-nerve",
+  "key": "Muscular_branches_of_axillary_nerve",
+  "group": "nervo-axilar"
+ },
+ {
+  "id": "n-superior-subscapular-nerve",
+  "key": "Superior_subscapular_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-thoracodorsal-nerve",
+  "key": "Thoracodorsal_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-median-nerve",
+  "key": "Median_nerve",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-anterior-interosseous-nerve-of-forearm",
+  "key": "Anterior_interosseous_nerve_of_forearm",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-communicating-branch-of-median-nerve-with-ulnar-nerve",
+  "key": "(Communicating_branch_of_median_nerve_with_ulnar_nerve)",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-palmar-branch-of-median-nerve",
+  "key": "Palmar_branch_of_median_nerve",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-muscular-branches-of-median-nerve",
+  "key": "Muscular_branches_of_median_nerve",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-common-palmar-digital-branches-of-median-nerve",
+  "key": "Common_palmar_digital_branches_of_median_nerve",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-proper-palmar-digital-branches-of-median-nerve",
+  "key": "Proper_palmar_digital_branches_of_median_nerve",
+  "group": "nervo-mediano"
+ },
+ {
+  "id": "n-medial-pectoral-nerve",
+  "key": "Medial_pectoral_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-medial-antebrachial-cutaneous-nerve",
+  "key": "Medial_antebrachial_cutaneous_nerve",
+  "group": "nervos-cutaneos-mediais"
+ },
+ {
+  "id": "n-posterior-branch-of-medial-antebrachial-cutaneous-nerve",
+  "key": "Posterior_branch_of_medial_antebrachial_cutaneous_nerve",
+  "group": "nervos-cutaneos-mediais"
+ },
+ {
+  "id": "n-anterior-branch-of-medial-antebrachial-cutaneous-nerve",
+  "key": "Anterior_branch_of_medial_antebrachial_cutaneous_nerve",
+  "group": "nervos-cutaneos-mediais"
+ },
+ {
+  "id": "n-medial-brachial-cutaneous-nerve",
+  "key": "Medial_brachial_cutaneous_nerve",
+  "group": "nervos-cutaneos-mediais"
+ },
+ {
+  "id": "n-ulnar-nerve",
+  "key": "Ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-deep-branch-of-ulnar-nerve",
+  "key": "Deep_branch_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-palmar-branch-of-ulnar-nerve",
+  "key": "Palmar_branch_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-dorsal-branch-of-ulnar-nerve",
+  "key": "Dorsal_branch_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-dorsal-digital-branches-of-ulnar-nerve",
+  "key": "Dorsal_digital_branches_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-superficial-branch-of-ulnar-nerve",
+  "key": "Superficial_branch_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-common-palmar-digital-branches-of-ulnar-nerve",
+  "key": "Common_palmar_digital_branches_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-proper-palmar-digital-branches-of-ulnar-nerve",
+  "key": "Proper_palmar_digital_branches_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-muscular-branches-of-ulnar-nerve",
+  "key": "Muscular_branches_of_ulnar_nerve",
+  "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-posterior-cord-of-brachial-plexus",
+  "key": "Posterior_cord_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-suprascapular-nerve",
+  "key": "Suprascapular_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-subclavian-nerve",
+  "key": "Subclavian_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-long-thoracic-nerve",
+  "key": "Long_thoracic_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-dorsal-scapular-nerve",
+  "key": "Dorsal_scapular_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-middle-trunk-of-brachial-plexus",
+  "key": "Middle_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-posterior-division-of-middle-trunk-of-brachial-plexus",
+  "key": "Posterior_division_of_middle_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-anterior-division-of-middle-trunk-of-brachial-plexus",
+  "key": "Anterior_division_of_middle_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-inferior-trunk-of-brachial-plexus",
+  "key": "Inferior_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-anterior-division-of-inferior-trunk-of-brachial-plexus",
+  "key": "Anterior_division_of_inferior_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-posterior-division-of-inferior-trunk-of-brachial-plexus",
+  "key": "Posterior_division_of_inferior_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-superior-trunk-of-brachial-plexus",
+  "key": "Superior_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-posterior-division-of-superior-trunk-of-brachial-plexus",
+  "key": "Posterior_division_of_superior_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-anterior-division-of-superior-trunk-of-brachial-plexus",
+  "key": "Anterior_division_of_superior_trunk_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-roots-of-brachial-plexus",
+  "key": "Roots_of_brachial_plexus",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-lateral-pectoral-nerve",
+  "key": "Lateral_pectoral_nerve",
+  "group": "plexo-braquial"
+ },
+ {
+  "id": "n-musculocutaneous-nerve",
+  "key": "Musculocutaneous_nerve",
+  "group": "nervo-musculocutaneo"
+ },
+ {
+  "id": "n-lateral-antebrachial-cutaneous-nerve",
+  "key": "Lateral_antebrachial_cutaneous_nerve",
+  "group": "nervo-musculocutaneo"
+ },
+ {
+  "id": "n-posterior-root-of-spinal-nerve",
+  "key": "Posterior_root_of_spinal_nerve",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-anterior-root-of-spinal-nerve",
+  "key": "Anterior_root_of_spinal_nerve",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "n-ilio-inguinal-nerve",
+  "key": "Ilio-inguinal_nerve",
+  "group": "plexo-lombar"
+ },
+ {
+  "id": "n-iliohypogastric-nerve",
+  "key": "Iliohypogastric_nerve",
+  "group": "plexo-lombar"
+ },
+ {
+  "id": "n-lateral-femoral-cutaneous-nerve",
+  "key": "Lateral_femoral_cutaneous_nerve",
+  "group": "plexo-lombar"
+ },
+ {
+  "id": "n-femoral-nerve",
+  "key": "Femoral_nerve",
+  "group": "nervo-femoral"
+ },
+ {
+  "id": "n-anterior-cutaneous-branches-of-femoral-nerve",
+  "key": "Anterior_cutaneous_branches_of_femoral_nerve",
+  "group": "nervo-femoral"
+ },
+ {
+  "id": "n-saphenous-nerve",
+  "key": "Saphenous_nerve",
+  "group": "nervo-femoral"
+ },
+ {
+  "id": "n-medial-crural-cutaneous-branches-of-saphenous-nerve",
+  "key": "Medial_crural_cutaneous_branches_of_saphenous_nerve",
+  "group": "nervo-femoral"
+ },
+ {
+  "id": "n-infrapatellar-branch-of-saphenous-nerve",
+  "key": "Infrapatellar_branch_of_saphenous_nerve",
+  "group": "nervo-femoral"
+ },
+ {
+  "id": "n-genitofemoral-nerve",
+  "key": "Genitofemoral_nerve",
+  "group": "plexo-lombar"
+ },
+ {
+  "id": "n-genital-branch-of-genitofemoral-nerve",
+  "key": "Genital_branch_of_genitofemoral_nerve",
+  "group": "plexo-lombar"
+ },
+ {
+  "id": "n-femoral-branch-of-genitofemoral-nerve",
+  "key": "Femoral_branch_of_genitofemoral_nerve",
+  "group": "plexo-lombar"
+ },
+ {
+  "id": "n-obturator-nerve",
+  "key": "Obturator_nerve",
+  "group": "nervo-obturatorio"
+ },
+ {
+  "id": "n-posterior-branch-of-obturator-nerve",
+  "key": "Posterior_branch_of_obturator_nerve",
+  "group": "nervo-obturatorio"
+ },
+ {
+  "id": "n-anterior-branch-of-obturator-nerve",
+  "key": "Anterior_branch_of_obturator_nerve",
+  "group": "nervo-obturatorio"
+ },
+ {
+  "id": "n-posterior-root-of-posterior-femoral-cutaneous-nerve",
+  "key": "Posterior_root_of_posterior_femoral_cutaneous_nerve",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-posterior-femoral-cutaneous-nerve",
+  "key": "Posterior_femoral_cutaneous_nerve",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-nerve-to-quadratus-femoris-muscle",
+  "key": "Nerve_to_quadratus_femoris_muscle",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-nerve-to-piriformis-muscle",
+  "key": "Nerve_to_piriformis_muscle",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-superior-gluteal-nerve",
+  "key": "Superior_gluteal_nerve",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-sciatic-nerve",
+  "key": "Sciatic_nerve",
+  "group": "nervo-isquiatico"
+ },
+ {
+  "id": "n-tibial-nerve",
+  "key": "Tibial_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-lateral-plantar-nerve",
+  "key": "Lateral_plantar_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-common-plantar-digital-branches-of-lateral-plantar-nerve",
+  "key": "Common_plantar_digital_branches_of_lateral_plantar_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-proper-plantar-digital-branches-of-lateral-plantar-nerve",
+  "key": "Proper_plantar_digital_branches_of_lateral_plantar_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-medial-plantar-nerve",
+  "key": "Medial_plantar_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-common-plantar-digital-branches-of-medial-plantar-nerve",
+  "key": "Common_plantar_digital_branches_of_medial_plantar_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-proper-plantar-digital-branches-of-medial-plantar-nerve",
+  "key": "Proper_plantar_digital_branches_of_medial_plantar_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-medial-sural-cutaneous-nerve",
+  "key": "Medial_sural_cutaneous_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-sural-nerve",
+  "key": "Sural_nerve",
+  "group": "nervo-tibial"
+ },
+ {
+  "id": "n-common-fibular-nerve",
+  "key": "Common_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-superficial-fibular-nerve",
+  "key": "Superficial_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-intermediate-dorsal-cutaneous-nerve-of-foot",
+  "key": "Intermediate_dorsal_cutaneous_nerve_of_foot",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-medial-dorsal-cutaneous-nerve-of-foot",
+  "key": "Medial_dorsal_cutaneous_nerve_of_foot",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-dorsal-digital-branches-of-superficial-fibular-nerve",
+  "key": "Dorsal_digital_branches_of_superficial_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-sural-communicating-branch-of-common-fibular-nerve",
+  "key": "Sural_communicating_branch_of_common_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-deep-fibular-nerve",
+  "key": "Deep_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-muscular-branches-of-deep-fibular-nerve",
+  "key": "Muscular_branches_of_deep_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-dorsal-digital-branches-of-deep-fibular-nerve",
+  "key": "Dorsal_digital_branches_of_deep_fibular_nerve",
+  "group": "nervo-fibular"
+ },
+ {
+  "id": "n-pudendal-nerve",
+  "key": "Pudendal_nerve",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-anterior-root-of-posterior-femoral-cutaneous-nerve",
+  "key": "Anterior_root_of_posterior_femoral_cutaneous_nerve",
+  "group": "nervos-gluteos-pudendo"
+ },
+ {
+  "id": "n-accessory-nerve-xi",
+  "key": "Accessory_nerve_(XI)",
+  "group": "nervos-cranianos"
+ },
+ {
+  "id": "n-intercostal-nerves",
+  "key": "Intercostal_nerves",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-cauda-equina",
+  "key": "Cauda_equina",
+  "group": "medula-espinal"
+ }
+]

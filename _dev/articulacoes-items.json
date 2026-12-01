@@ -1,0 +1,1022 @@
+[
+ {
+  "id": "j-sacrospinous-ligament",
+  "key": "Sacrospinous_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-iliolumbar-ligament",
+  "key": "Iliolumbar_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-sacrotuberous-ligament",
+  "key": "Sacrotuberous_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-obturator-membrane",
+  "key": "Obturator_membrane",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-pubic-symphysis",
+  "key": "Pubic_symphysis",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-inferior-pubic-ligament",
+  "key": "Inferior_pubic_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-superior-pubic-ligament",
+  "key": "Superior_pubic_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-interpubic-disc",
+  "key": "Interpubic_disc",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-anterior-sacro-iliac-ligament",
+  "key": "Anterior_sacro-iliac_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-interosseous-sacro-iliac-ligament",
+  "key": "Interosseous_sacro-iliac_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-posterior-sacro-iliac-ligament",
+  "key": "Posterior_sacro-iliac_ligament",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-transverse-tibiofibular-ligament",
+  "key": "Transverse_tibiofibular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-posterior-tibiofibular-ligament",
+  "key": "Posterior_tibiofibular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-anterior-tibiofibular-ligament",
+  "key": "Anterior_tibiofibular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-interosseous-membrane-of-leg",
+  "key": "Interosseous_membrane_of_leg",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-superficial-part-of-tibial-collateral-ligament",
+  "key": "Superficial_part_of_tibial_collateral_ligament",
+  "group": "lig-colaterais-joelho"
+ },
+ {
+  "id": "j-meniscopatellar-ligament",
+  "key": "Meniscopatellar_ligament",
+  "group": "joelho"
+ },
+ {
+  "id": "j-transverse-ligament-of-knee",
+  "key": "Transverse_ligament_of_knee",
+  "group": "joelho"
+ },
+ {
+  "id": "j-anterior-meniscotibial-ligament-lateral-meniscus",
+  "key": "Anterior_meniscotibial_ligament_(Lateral_meniscus)",
+  "group": "joelho"
+ },
+ {
+  "id": "j-popliteofibular-ligament",
+  "key": "Popliteofibular_ligament",
+  "group": "joelho"
+ },
+ {
+  "id": "j-deep-part-of-tibial-collateral-ligament",
+  "key": "Deep_part_of_tibial_collateral_ligament",
+  "group": "lig-colaterais-joelho"
+ },
+ {
+  "id": "j-posterior-meniscotibial-ligament-medial-meniscus",
+  "key": "Posterior_meniscotibial_ligament_(Medial_meniscus)",
+  "group": "joelho"
+ },
+ {
+  "id": "j-arcuate-popliteal-ligament",
+  "key": "Arcuate_popliteal_ligament",
+  "group": "joelho"
+ },
+ {
+  "id": "j-lateral-meniscus",
+  "key": "Lateral_meniscus",
+  "group": "meniscos"
+ },
+ {
+  "id": "j-anterior-cruciate-ligament",
+  "key": "Anterior_cruciate_ligament",
+  "group": "lig-cruzados"
+ },
+ {
+  "id": "j-anterior-meniscotibial-ligament-medial-meniscus",
+  "key": "Anterior_meniscotibial_ligament_(Medial_meniscus)",
+  "group": "joelho"
+ },
+ {
+  "id": "j-fibular-collateral-ligament",
+  "key": "Fibular_collateral_ligament",
+  "group": "lig-colaterais-joelho"
+ },
+ {
+  "id": "j-articular-capsule-of-knee-joint",
+  "key": "Articular_capsule_of_knee_joint",
+  "group": "joelho"
+ },
+ {
+  "id": "j-medial-meniscus",
+  "key": "Medial_meniscus",
+  "group": "meniscos"
+ },
+ {
+  "id": "j-posterior-meniscotibial-ligament-lateral-meniscus",
+  "key": "Posterior_meniscotibial_ligament_(Lateral_meniscus)",
+  "group": "joelho"
+ },
+ {
+  "id": "j-posterior-cruciate-ligament",
+  "key": "Posterior_cruciate_ligament",
+  "group": "lig-cruzados"
+ },
+ {
+  "id": "j-infrapatellar-fat-pad",
+  "key": "Infrapatellar_fat_pad",
+  "group": "joelho"
+ },
+ {
+  "id": "j-oblique-popliteal-ligament",
+  "key": "Oblique_popliteal_ligament",
+  "group": "joelho"
+ },
+ {
+  "id": "j-metatarsal-interosseous-ligaments",
+  "key": "Metatarsal_interosseous_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-metatarsal-ligaments",
+  "key": "Plantar_metatarsal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-dorsal-metatarsal-ligaments",
+  "key": "Dorsal_metatarsal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-intersesamoid-ligament",
+  "key": "Intersesamoid_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-collateral-interphalangeal-ligaments-of-foot",
+  "key": "Collateral_interphalangeal_ligaments_of_foot",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-articular-capsules-of-proximal-interphalangeal-joints-of-foot",
+  "key": "Articular_capsules_of_proximal_interphalangeal_joints_of_foot",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-interphalangeal-ligaments",
+  "key": "Plantar_interphalangeal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-articular-capsules-of-distal-interphalangeal-joints-of-foot",
+  "key": "Articular_capsules_of_distal_interphalangeal_joints_of_foot",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-articular-capsule-of-interphalangeal-joint-of-great-toe",
+  "key": "Articular_capsule_of_interphalangeal_joint_of_great_toe",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-metatarsophalangeal-ligaments",
+  "key": "Plantar_metatarsophalangeal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-collateral-metatarsophalangeal-ligaments",
+  "key": "Collateral_metatarsophalangeal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-articular-capsules-of-metatarsophalangeal-joints",
+  "key": "Articular_capsules_of_metatarsophalangeal_joints",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-deep-transverse-metatarsal-ligament",
+  "key": "Deep_transverse_metatarsal_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-dorsal-tarsometatarsal-ligaments",
+  "key": "Dorsal_tarsometatarsal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-cuneometatarsal-interosseous-ligaments",
+  "key": "Cuneometatarsal_interosseous_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-tarsometatarsal-ligaments",
+  "key": "Plantar_tarsometatarsal_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-intercuneiform-interosseous-ligaments",
+  "key": "Intercuneiform_interosseous_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-cuneocuboid-ligament",
+  "key": "Plantar_cuneocuboid_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-cuneonavicular-ligaments",
+  "key": "Plantar_cuneonavicular_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-calcaneonavicular-ligament",
+  "key": "Calcaneonavicular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-medial-talocalcaneal-ligament",
+  "key": "Medial_talocalcaneal_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-calcaneocuboid-ligament",
+  "key": "Plantar_calcaneocuboid_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-lateral-talocalcaneal-ligament",
+  "key": "Lateral_talocalcaneal_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-anterior-talocalcaneal-ligament",
+  "key": "Anterior_talocalcaneal_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-talocalcaneal-interosseous-ligament",
+  "key": "Talocalcaneal_interosseous_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-calcaneocuboid-ligament",
+  "key": "Calcaneocuboid_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-talonavicular-ligament",
+  "key": "Talonavicular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-posterior-talocalcaneal-ligament",
+  "key": "Posterior_talocalcaneal_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-intercuneiform-ligaments",
+  "key": "Plantar_intercuneiform_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-plantar-calcaneonavicular-ligament",
+  "key": "Plantar_calcaneonavicular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-dorsal-intercuneiform-ligaments",
+  "key": "Dorsal_intercuneiform_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-dorsal-cuneonavicular-ligaments",
+  "key": "Dorsal_cuneonavicular_ligaments",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-cuneocuboid-interosseous-ligament",
+  "key": "Cuneocuboid_interosseous_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-long-plantar-ligament",
+  "key": "Long_plantar_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-articular-capsule-of-hip-joint",
+  "key": "Articular_capsule_of_hip_joint",
+  "group": "quadril"
+ },
+ {
+  "id": "j-frenula-capsulae",
+  "key": "Frenula_capsulae",
+  "group": "quadril"
+ },
+ {
+  "id": "j-transverse-acetabular-ligament",
+  "key": "Transverse_acetabular_ligament",
+  "group": "quadril"
+ },
+ {
+  "id": "j-pubofemoral-ligament",
+  "key": "Pubofemoral_ligament",
+  "group": "quadril"
+ },
+ {
+  "id": "j-acetabular-labrum",
+  "key": "Acetabular_labrum",
+  "group": "quadril"
+ },
+ {
+  "id": "j-transverse-part-of-iliofemoral-ligament",
+  "key": "Transverse_part_of_iliofemoral_ligament",
+  "group": "quadril"
+ },
+ {
+  "id": "j-zona-orbicularis",
+  "key": "Zona_orbicularis",
+  "group": "quadril"
+ },
+ {
+  "id": "j-descending-part-of-iliofemoral-ligament",
+  "key": "Descending_part_of_iliofemoral_ligament",
+  "group": "quadril"
+ },
+ {
+  "id": "j-ligament-of-head-of-femur",
+  "key": "Ligament_of_head_of_femur",
+  "group": "quadril"
+ },
+ {
+  "id": "j-ischiofemoral-ligament",
+  "key": "Ischiofemoral_ligament",
+  "group": "quadril"
+ },
+ {
+  "id": "j-calcaneofibular-ligament",
+  "key": "Calcaneofibular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-posterior-talofibular-ligament",
+  "key": "Posterior_talofibular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-anterior-talofibular-ligament",
+  "key": "Anterior_talofibular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-posterior-tibiotalar-ligament",
+  "key": "Posterior_tibiotalar_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-tibiocalcaneal-ligament",
+  "key": "Tibiocalcaneal_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-tibionavicular-ligament",
+  "key": "Tibionavicular_ligament",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-anterior-ligament-of-fibular-head",
+  "key": "Anterior_ligament_of_fibular_head",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-articular-capsule-of-superior-tibiofibular-joint",
+  "key": "Articular_capsule_of_superior_tibiofibular_joint",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-posterior-ligament-of-fibular-head",
+  "key": "Posterior_ligament_of_fibular_head",
+  "group": "tornozelo-pe"
+ },
+ {
+  "id": "j-lateral-temporomandibular-ligament",
+  "key": "Lateral_temporomandibular_ligament",
+  "group": "atm"
+ },
+ {
+  "id": "j-articular-capsule-of-temporomandibular-joint",
+  "key": "Articular_capsule_of_temporomandibular_joint",
+  "group": "atm"
+ },
+ {
+  "id": "j-articular-disc-of-temporomandibular-joint",
+  "key": "Articular_disc_of_temporomandibular_joint",
+  "group": "atm"
+ },
+ {
+  "id": "j-stylomandibular-ligament",
+  "key": "Stylomandibular_ligament",
+  "group": "atm"
+ },
+ {
+  "id": "j-sphenomandibular-ligament",
+  "key": "Sphenomandibular_ligament",
+  "group": "atm"
+ },
+ {
+  "id": "j-stylohyoid-ligament",
+  "key": "Stylohyoid_ligament",
+  "group": "atm"
+ },
+ {
+  "id": "j-interosseous-membrane-of-forearm",
+  "key": "Interosseous_membrane_of_forearm",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-articular-capsule-of-elbow-joint",
+  "key": "Articular_capsule_of_elbow_joint",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-annular-ligament-of-radius",
+  "key": "Annular_ligament_of_radius",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-radial-collateral-ligament",
+  "key": "Radial_collateral_ligament",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-ulnar-collateral-ligament",
+  "key": "Ulnar_collateral_ligament",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-articular-disc-of-distal-radio-ulnar-joint",
+  "key": "Articular_disc_of_distal_radio-ulnar_joint",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-palmar-radio-ulnar-ligament",
+  "key": "Palmar_radio-ulnar_ligament",
+  "group": "cotovelo"
+ },
+ {
+  "id": "j-articular-capsules-of-proximal-interphalangeal-joints",
+  "key": "Articular_capsules_of_proximal_interphalangeal_joints",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-articular-capsules-of-distal-interphalangeal-joints",
+  "key": "Articular_capsules_of_distal_interphalangeal_joints",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-palmar-interphalangeal-ligaments",
+  "key": "Palmar_interphalangeal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-collateral-interphalangeal-ligaments-of-hand",
+  "key": "Collateral_interphalangeal_ligaments_of_hand",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-palmar-carpometacarpal-ligaments",
+  "key": "Palmar_carpometacarpal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-dorsal-carpometacarpal-ligaments",
+  "key": "Dorsal_carpometacarpal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-collateral-metacarpophalangeal-ligaments",
+  "key": "Collateral_metacarpophalangeal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-articular-capsules-of-metacarpophalangeal-joints",
+  "key": "Articular_capsules_of_metacarpophalangeal_joints",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-deep-transverse-metacarpal-ligament",
+  "key": "Deep_transverse_metacarpal_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-palmar-metacarpal-ligaments",
+  "key": "Palmar_metacarpal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-dorsal-metacarpal-ligaments",
+  "key": "Dorsal_metacarpal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-interosseous-metacarpal-ligaments",
+  "key": "Interosseous_metacarpal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-triquetrocapitate-ligament",
+  "key": "Triquetrocapitate_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-pisotriquetral-ligament",
+  "key": "Pisotriquetral_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-dorsal-ulnocarpal-ligament",
+  "key": "Dorsal_ulnocarpal_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-palmar-scaphotriquetral-ligament",
+  "key": "Palmar_scaphotriquetral_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-dorsal-intercarpal-ligaments",
+  "key": "Dorsal_intercarpal_ligaments",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-dorsal-scaphotriquetral-ligament",
+  "key": "Dorsal_scaphotriquetral_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-scaphotrapeziotrapezoidal-ligament",
+  "key": "Scaphotrapeziotrapezoidal_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-radiate-carpal-ligament",
+  "key": "Radiate_carpal_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-ulnar-collateral-ligament-of-wrist-joint",
+  "key": "Ulnar_collateral_ligament_of_wrist_joint",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-radial-collateral-ligament-of-wrist-joint",
+  "key": "Radial_collateral_ligament_of_wrist_joint",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-superior-glenohumeral-ligament",
+  "key": "Superior_glenohumeral_ligament",
+  "group": "ombro"
+ },
+ {
+  "id": "j-glenoid-labrum",
+  "key": "Glenoid_labrum",
+  "group": "ombro"
+ },
+ {
+  "id": "j-coracohumeral-ligament",
+  "key": "Coracohumeral_ligament",
+  "group": "ombro"
+ },
+ {
+  "id": "j-transverse-humeral-ligament",
+  "key": "Transverse_humeral_ligament",
+  "group": "ombro"
+ },
+ {
+  "id": "j-inferior-glenohumeral-ligament",
+  "key": "Inferior_glenohumeral_ligament",
+  "group": "ombro"
+ },
+ {
+  "id": "j-articular-capsule-of-glenohumeral-joint",
+  "key": "Articular_capsule_of_glenohumeral_joint",
+  "group": "ombro"
+ },
+ {
+  "id": "j-middle-glenohumeral-ligament",
+  "key": "Middle_glenohumeral_ligament",
+  "group": "ombro"
+ },
+ {
+  "id": "j-ulnocapitate-ligament",
+  "key": "Ulnocapitate_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-ulnotriquetral-ligament",
+  "key": "Ulnotriquetral_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-ulnolunate-ligament",
+  "key": "Ulnolunate_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-articular-capsule-of-radiocarpal-joint",
+  "key": "Articular_capsule_of_radiocarpal_joint",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-dorsal-radiocarpal-ligament",
+  "key": "Dorsal_radiocarpal_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-radioscaphocapitate-ligament",
+  "key": "Radioscaphocapitate_ligament",
+  "group": "punho-mao"
+ },
+ {
+  "id": "j-anterior-sternoclavicular-ligament",
+  "key": "Anterior_sternoclavicular_ligament",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-posterior-sternoclavicular-ligament",
+  "key": "Posterior_sternoclavicular_ligament",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-articular-disc-of-sternoclavicular-joint",
+  "key": "Articular_disc_of_sternoclavicular_joint",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-interclavicular-ligament",
+  "key": "Interclavicular_ligament",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-articular-capsule-of-sternoclavicular-joint",
+  "key": "Articular_capsule_of_sternoclavicular_joint",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-articular-capsule-of-acromioclavicular-joint",
+  "key": "Articular_capsule_of_acromioclavicular_joint",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-conoid-ligament",
+  "key": "Conoid_ligament",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-acromioclavicular-ligament",
+  "key": "Acromioclavicular_ligament",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-trapezoid-ligament",
+  "key": "Trapezoid_ligament",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-articular-disc-of-acromioclavicular-joint",
+  "key": "Articular_disc_of_acromioclavicular_joint",
+  "group": "articulacoes-clavicula"
+ },
+ {
+  "id": "j-intercornual-ligament",
+  "key": "Intercornual_ligament",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-intertransverse-ligaments",
+  "key": "Intertransverse_ligaments",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-supraspinous-ligament",
+  "key": "Supraspinous_ligament",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-posterior-longitudinal-ligament",
+  "key": "Posterior_longitudinal_ligament",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-nuchal-ligament",
+  "key": "Nuchal_ligament",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-interspinous-ligaments",
+  "key": "Interspinous_ligaments",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-anterior-longitudinal-ligament",
+  "key": "Anterior_longitudinal_ligament",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-ligamenta-flava",
+  "key": "Ligamenta_flava",
+  "group": "lig-coluna"
+ },
+ {
+  "id": "j-intervertebral-disc-t8-t9",
+  "key": "Intervertebral_disc_T8-T9",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-c5-c6",
+  "key": "Nucleus_pulposus_C5-C6",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-c6-c7",
+  "key": "Intervertebral_disc_C6-C7",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-sacrococcygeal-symphysis",
+  "key": "Sacrococcygeal_symphysis",
+  "group": "lig-pelve"
+ },
+ {
+  "id": "j-nucleus-pulposus-t4-t5",
+  "key": "Nucleus_pulposus_T4-T5",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t5-t6",
+  "key": "Intervertebral_disc_T5-T6",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t6-t7",
+  "key": "Nucleus_pulposus_T6-T7",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t3-t4",
+  "key": "Intervertebral_disc_T3-T4",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-c6-c7",
+  "key": "Nucleus_pulposus_C6-C7",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t12-l1",
+  "key": "Intervertebral_disc_T12-L1",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t9-t10",
+  "key": "Intervertebral_disc_T9-T10",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-c2-c3",
+  "key": "Nucleus_pulposus_C2-C3",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t1-t2",
+  "key": "Nucleus_pulposus_T1-T2",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-c3-c4",
+  "key": "Nucleus_pulposus_C3-C4",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t10-t11",
+  "key": "Intervertebral_disc_T10-T11",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-l3-l4",
+  "key": "Intervertebral_disc_L3-L4",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-l5-s1",
+  "key": "Nucleus_pulposus_L5-S1",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t7-t8",
+  "key": "Nucleus_pulposus_T7-T8",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-l5-s1",
+  "key": "Intervertebral_disc_L5-S1",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-l3-l4",
+  "key": "Nucleus_pulposus_L3-L4",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-c3-c4",
+  "key": "Intervertebral_disc_C3-C4",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t11-t12",
+  "key": "Intervertebral_disc_T11-T12",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-c7-t1",
+  "key": "Nucleus_pulposus_C7-T1",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t9-t10",
+  "key": "Nucleus_pulposus_T9-T10",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t5-t6",
+  "key": "Nucleus_pulposus_T5-T6",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t8-t9",
+  "key": "Nucleus_pulposus_T8-T9",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-l1-l2",
+  "key": "Nucleus_pulposus_L1-L2",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-c4-c5",
+  "key": "Nucleus_pulposus_C4-C5",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t11-t12",
+  "key": "Nucleus_pulposus_T11-T12",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-c5-c6",
+  "key": "Intervertebral_disc_C5-C6",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-l4-l5",
+  "key": "Nucleus_pulposus_L4-L5",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-l2-l3",
+  "key": "Intervertebral_disc_L2-L3",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t12-l1",
+  "key": "Nucleus_pulposus_T12-L1",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t10-t11",
+  "key": "Nucleus_pulposus_T10-T11",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t2-t3",
+  "key": "Nucleus_pulposus_T2-T3",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t1-t2",
+  "key": "Intervertebral_disc_T1-T2",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-l2-l3",
+  "key": "Nucleus_pulposus_L2-L3",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-c4-c5",
+  "key": "Intervertebral_disc_C4-C5",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-c7-t1",
+  "key": "Intervertebral_disc_C7-T1",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t6-t7",
+  "key": "Intervertebral_disc_T6-T7",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-l1-l2",
+  "key": "Intervertebral_disc_L1-L2",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t7-t8",
+  "key": "Intervertebral_disc_T7-T8",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-l4-l5",
+  "key": "Intervertebral_disc_L4-L5",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t4-t5",
+  "key": "Intervertebral_disc_T4-T5",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-nucleus-pulposus-t3-t4",
+  "key": "Nucleus_pulposus_T3-T4",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-c2-c3",
+  "key": "Intervertebral_disc_C2-C3",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-intervertebral-disc-t2-t3",
+  "key": "Intervertebral_disc_T2-T3",
+  "group": "discos-intervertebrais"
+ },
+ {
+  "id": "j-costotransverse-ligament",
+  "key": "Costotransverse_ligament",
+  "group": "articulacoes-costelas"
+ },
+ {
+  "id": "j-radiate-ligament-of-head-of-rib",
+  "key": "Radiate_ligament_of_head_of_rib",
+  "group": "articulacoes-costelas"
+ },
+ {
+  "id": "j-intra-articular-ligament-of-head-of-rib",
+  "key": "Intra-articular_ligament_of_head_of_rib",
+  "group": "articulacoes-costelas"
+ },
+ {
+  "id": "j-external-intercostal-membrane",
+  "key": "External_intercostal_membrane",
+  "group": "articulacoes-costelas"
+ },
+ {
+  "id": "j-internal-intercostal-membrane",
+  "key": "Internal_intercostal_membrane",
+  "group": "articulacoes-costelas"
+ }
+]

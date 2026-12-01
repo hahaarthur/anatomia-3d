@@ -501,15 +501,22 @@ const PARTS = [
 
 // Nomes das regiões (subtítulos da lista) — artérias e veias agora são uma estrutura por vaso,
 // carregadas de models/parts-extra.json; estes grupos só organizam a lista.
-export const REGION_LABELS = Object.fromEntries(VESSELS().map((v) => [v.id, v.name]));
-const SYSTEM_COLORS = { arterias: 0xc8232c, veias: 0x2f5fbf };
+// Os antigos grupos (vasos, músculos, nervos, articulações) viram subtítulos da lista
+export const REGION_LABELS = Object.fromEntries([...VESSELS(), ...PARTS].map((v) => [v.id, v.name]));
+const SYSTEM_COLORS = { arterias: [0xc8232c], veias: [0x2f5fbf], nervos: [0xe8c33a], articulacoes: [0xb7cdd6],
+  musculos: [0xc0453b, 0xb03d35, 0xc85a4a, 0xa8433a, 0xb9473f] }; // tons levemente diferentes separam músculos vizinhos
 
-// extra: { id: [sistema, nome, latim, descrição, região] } vindo de models/parts-extra.json
+// extra: { id: [sistema, nome, latim, descrição, região] } vindo de models/parts-extra.json.
+// Sistemas presentes no extra usam SÓ os itens individuais (as entradas fixas daquele sistema saem).
 export function buildParts(extra = {}) {
   const extraDefs = Object.entries(extra)
     .filter(([, e]) => e[1])
-    .map(([id, [system, name, latin, desc, region]]) => ({ id, system, name, latin, desc, region, color: SYSTEM_COLORS[system] ?? 0xb0b0b0, build: () => [] }));
-  return [...PARTS, ...extraDefs].map((def) => {
+    .map(([id, [system, name, latin, desc, region]], i) => {
+      const tones = SYSTEM_COLORS[system] || [0xb0b0b0];
+      return { id, system, name, latin, desc, region, color: tones[i % tones.length], build: () => [] };
+    });
+  const dynamic = new Set(extraDefs.map((d) => d.system));
+  return [...PARTS.filter((d) => !dynamic.has(d.system)), ...extraDefs].map((def) => {
     const bone = def.system === 'esqueleto';
     // órgãos usam material "físico" (permite a camada úmida/clearcoat)
     const Mat = def.system === 'orgaos' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;

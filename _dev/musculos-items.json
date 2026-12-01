@@ -1,0 +1,1227 @@
+[
+ {
+  "id": "m-gluteus-medius-muscle",
+  "key": "Gluteus_medius_muscle",
+  "group": "gluteo-medio"
+ },
+ {
+  "id": "m-iliotibial-tract",
+  "key": "Iliotibial_tract",
+  "group": "tensor-fascia-lata"
+ },
+ {
+  "id": "m-gluteus-maximus-muscle",
+  "key": "Gluteus_maximus_muscle",
+  "group": "gluteo"
+ },
+ {
+  "id": "m-gluteus-minimus-muscle",
+  "key": "Gluteus_minimus_muscle",
+  "group": "gluteo-minimo"
+ },
+ {
+  "id": "m-fibularis-tertius-muscle",
+  "key": "Fibularis_tertius_muscle",
+  "group": "extensor-longo-dedos"
+ },
+ {
+  "id": "m-extensor-digitorum-longus",
+  "key": "Extensor_digitorum_longus",
+  "group": "extensor-longo-dedos"
+ },
+ {
+  "id": "m-tendon-of-extensor-digitorum-longus",
+  "key": "Tendon_of_extensor_digitorum_longus",
+  "group": "extensor-longo-dedos"
+ },
+ {
+  "id": "m-extensor-hallucis-longus",
+  "key": "Extensor_hallucis_longus",
+  "group": "extensor-longo-halux"
+ },
+ {
+  "id": "m-tibialis-anterior-muscle",
+  "key": "Tibialis_anterior_muscle",
+  "group": "tibial-anterior"
+ },
+ {
+  "id": "m-flexor-digitorum-brevis",
+  "key": "Flexor_digitorum_brevis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-plantar-interossei-muscles",
+  "key": "Plantar_interossei_muscles",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-medial-head-of-flexor-hallucis-brevis",
+  "key": "Medial_head_of_flexor_hallucis_brevis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-lateral-head-of-flexor-hallucis-brevis",
+  "key": "Lateral_head_of_flexor_hallucis_brevis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-flexor-digiti-minimi-of-foot",
+  "key": "Flexor_digiti_minimi_of_foot",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-abductor-digiti-minimi-of-foot",
+  "key": "Abductor_digiti_minimi_of_foot",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-abductor-hallucis",
+  "key": "Abductor_hallucis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-extensor-hallucis-brevis",
+  "key": "Extensor_hallucis_brevis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-dorsal-interossei-muscles-of-foot",
+  "key": "Dorsal_interossei_muscles_of_foot",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-transverse-head-of-adductor-hallucis",
+  "key": "Transverse_head_of_adductor_hallucis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-oblique-head-of-adductor-hallucis",
+  "key": "Oblique_head_of_adductor_hallucis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-quadratus-plantae-muscle",
+  "key": "Quadratus_plantae_muscle",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-opponens-digiti-minimi-muscle-of-foot",
+  "key": "(Opponens_digiti_minimi_muscle_of_foot)",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-lumbrical-muscles-of-foot",
+  "key": "Lumbrical_muscles_of_foot",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-extensor-digitorum-brevis",
+  "key": "Extensor_digitorum_brevis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-adductor-brevis",
+  "key": "Adductor_brevis",
+  "group": "adutores"
+ },
+ {
+  "id": "m-adductor-longus",
+  "key": "Adductor_longus",
+  "group": "adutores"
+ },
+ {
+  "id": "m-gracilis-muscle",
+  "key": "Gracilis_muscle",
+  "group": "gracil"
+ },
+ {
+  "id": "m-pectineus-muscle",
+  "key": "Pectineus_muscle",
+  "group": "adutores"
+ },
+ {
+  "id": "m-adductor-magnus",
+  "key": "Adductor_magnus",
+  "group": "adutores"
+ },
+ {
+  "id": "m-adductor-minimus",
+  "key": "(Adductor_minimus)",
+  "group": "adutores"
+ },
+ {
+  "id": "m-obturator-externus",
+  "key": "Obturator_externus",
+  "group": "rotadores-quadril"
+ },
+ {
+  "id": "m-fibularis-longus-muscle",
+  "key": "Fibularis_longus_muscle",
+  "group": "fibulares"
+ },
+ {
+  "id": "m-fibularis-brevis-muscle",
+  "key": "Fibularis_brevis_muscle",
+  "group": "fibulares"
+ },
+ {
+  "id": "m-short-head-of-biceps-femoris",
+  "key": "Short_head_of_biceps_femoris",
+  "group": "biceps-femoral"
+ },
+ {
+  "id": "m-semitendinosus-muscle",
+  "key": "Semitendinosus_muscle",
+  "group": "semitendinoso"
+ },
+ {
+  "id": "m-semimembranosus-muscle",
+  "key": "Semimembranosus_muscle",
+  "group": "semimembranoso"
+ },
+ {
+  "id": "m-long-head-of-biceps-femoris",
+  "key": "Long_head_of_biceps_femoris",
+  "group": "biceps-femoral"
+ },
+ {
+  "id": "m-lateral-head-of-gastrocnemius",
+  "key": "Lateral_head_of_gastrocnemius",
+  "group": "gastrocnemio"
+ },
+ {
+  "id": "m-soleus-muscle",
+  "key": "Soleus_muscle",
+  "group": "soleo"
+ },
+ {
+  "id": "m-plantaris-muscle",
+  "key": "Plantaris_muscle",
+  "group": "plantar"
+ },
+ {
+  "id": "m-medial-head-of-gastrocnemius",
+  "key": "Medial_head_of_gastrocnemius",
+  "group": "gastrocnemio"
+ },
+ {
+  "id": "m-calcaneal-tendon",
+  "key": "Calcaneal_tendon",
+  "group": "soleo"
+ },
+ {
+  "id": "m-popliteus-muscle",
+  "key": "Popliteus_muscle",
+  "group": "popliteo"
+ },
+ {
+  "id": "m-tibialis-posterior-muscle",
+  "key": "Tibialis_posterior_muscle",
+  "group": "tibial-posterior"
+ },
+ {
+  "id": "m-flexor-digitorum-longus",
+  "key": "Flexor_digitorum_longus",
+  "group": "flexor-longo-dedos"
+ },
+ {
+  "id": "m-flexor-hallucis-longus",
+  "key": "Flexor_hallucis_longus",
+  "group": "flexor-longo-halux"
+ },
+ {
+  "id": "m-superior-gemellus-muscle",
+  "key": "Superior_gemellus_muscle",
+  "group": "rotadores-quadril"
+ },
+ {
+  "id": "m-inferior-gemellus-muscle",
+  "key": "Inferior_gemellus_muscle",
+  "group": "rotadores-quadril"
+ },
+ {
+  "id": "m-obturator-internus",
+  "key": "Obturator_internus",
+  "group": "rotadores-quadril"
+ },
+ {
+  "id": "m-quadratus-femoris-muscle",
+  "key": "Quadratus_femoris_muscle",
+  "group": "rotadores-quadril"
+ },
+ {
+  "id": "m-piriformis-muscle",
+  "key": "Piriformis_muscle",
+  "group": "rotadores-quadril"
+ },
+ {
+  "id": "m-vastus-medialis-muscle",
+  "key": "Vastus_medialis_muscle",
+  "group": "quadriceps"
+ },
+ {
+  "id": "m-vastus-lateralis-muscle",
+  "key": "Vastus_lateralis_muscle",
+  "group": "quadriceps"
+ },
+ {
+  "id": "m-sartorius-muscle",
+  "key": "Sartorius_muscle",
+  "group": "sartorio"
+ },
+ {
+  "id": "m-rectus-femoris-muscle",
+  "key": "Rectus_femoris_muscle",
+  "group": "quadriceps"
+ },
+ {
+  "id": "m-vastus-intermedius-muscle",
+  "key": "Vastus_intermedius_muscle",
+  "group": "quadriceps"
+ },
+ {
+  "id": "m-psoas-major",
+  "key": "Psoas_major",
+  "group": "psoas"
+ },
+ {
+  "id": "m-iliacus-muscle",
+  "key": "Iliacus_muscle",
+  "group": "psoas"
+ },
+ {
+  "id": "m-hyoglossus-muscle",
+  "key": "Hyoglossus_muscle",
+  "group": "lingua"
+ },
+ {
+  "id": "m-genioglossus-muscle",
+  "key": "Genioglossus_muscle",
+  "group": "lingua"
+ },
+ {
+  "id": "m-palatopharyngeus-muscle",
+  "key": "Palatopharyngeus_muscle",
+  "group": "faringe"
+ },
+ {
+  "id": "m-epicranial-aponeurosis",
+  "key": "Epicranial_aponeurosis",
+  "group": "epicranio"
+ },
+ {
+  "id": "m-frontalis-muscle",
+  "key": "Frontalis_muscle",
+  "group": "epicranio"
+ },
+ {
+  "id": "m-occipitalis-muscle",
+  "key": "Occipitalis_muscle",
+  "group": "epicranio"
+ },
+ {
+  "id": "m-temporoparietalis-muscle",
+  "key": "Temporoparietalis_muscle",
+  "group": "epicranio"
+ },
+ {
+  "id": "m-corrugator-supercilii",
+  "key": "Corrugator_supercilii",
+  "group": "orbicular-olho"
+ },
+ {
+  "id": "m-orbital-part-of-orbicularis-oculi",
+  "key": "Orbital_part_of_orbicularis_oculi",
+  "group": "orbicular-olho"
+ },
+ {
+  "id": "m-procerus-muscle",
+  "key": "Procerus_muscle",
+  "group": "musculos-nariz"
+ },
+ {
+  "id": "m-palpebral-part-of-orbicularis-oculi",
+  "key": "Palpebral_part_of_orbicularis_oculi",
+  "group": "orbicular-olho"
+ },
+ {
+  "id": "m-zygomaticus-major-muscle",
+  "key": "Zygomaticus_major_muscle",
+  "group": "zigomaticos"
+ },
+ {
+  "id": "m-nasalis-muscle",
+  "key": "Nasalis_muscle",
+  "group": "musculos-nariz"
+ },
+ {
+  "id": "m-zygomaticus-minor-muscle",
+  "key": "Zygomaticus_minor_muscle",
+  "group": "zigomaticos"
+ },
+ {
+  "id": "m-levator-labii-superioris",
+  "key": "Levator_labii_superioris",
+  "group": "levantadores-labio"
+ },
+ {
+  "id": "m-depressor-anguli-oris",
+  "key": "Depressor_anguli_oris",
+  "group": "depressores-labio"
+ },
+ {
+  "id": "m-depressor-septi-nasi",
+  "key": "Depressor_septi_nasi",
+  "group": "musculos-nariz"
+ },
+ {
+  "id": "m-orbicularis-oris-muscle",
+  "key": "Orbicularis_oris_muscle",
+  "group": "orbicular-boca"
+ },
+ {
+  "id": "m-bucinator",
+  "key": "Bucinator",
+  "group": "bucinador"
+ },
+ {
+  "id": "m-risorius-muscle",
+  "key": "Risorius_muscle",
+  "group": "zigomaticos"
+ },
+ {
+  "id": "m-levator-nasolabialis",
+  "key": "Levator_nasolabialis",
+  "group": "levantadores-labio"
+ },
+ {
+  "id": "m-mentalis-muscle",
+  "key": "Mentalis_muscle",
+  "group": "depressores-labio"
+ },
+ {
+  "id": "m-depressor-labii-inferioris",
+  "key": "Depressor_labii_inferioris",
+  "group": "depressores-labio"
+ },
+ {
+  "id": "m-levator-anguli-oris",
+  "key": "Levator_anguli_oris",
+  "group": "levantadores-labio"
+ },
+ {
+  "id": "m-temporalis-muscle",
+  "key": "Temporalis_muscle",
+  "group": "temporal"
+ },
+ {
+  "id": "m-superficial-part-of-masseter",
+  "key": "Superficial_part_of_masseter",
+  "group": "masseter"
+ },
+ {
+  "id": "m-inferior-head-of-lateral-pterygoid-muscle",
+  "key": "Inferior_head_of_lateral_pterygoid_muscle",
+  "group": "pterigoideos"
+ },
+ {
+  "id": "m-deep-part-of-masseter",
+  "key": "Deep_part_of_masseter",
+  "group": "masseter"
+ },
+ {
+  "id": "m-superior-head-of-lateral-pterygoid-muscle",
+  "key": "Superior_head_of_lateral_pterygoid_muscle",
+  "group": "pterigoideos"
+ },
+ {
+  "id": "m-medial-pterygoid-muscle",
+  "key": "Medial_pterygoid_muscle",
+  "group": "pterigoideos"
+ },
+ {
+  "id": "m-trochlea-of-superior-oblique-muscle",
+  "key": "Trochlea_of_superior_oblique_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-inferior-rectus-muscle",
+  "key": "Inferior_rectus_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-inferior-tarsus",
+  "key": "Inferior_tarsus",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-levator-palpebrae-superioris",
+  "key": "Levator_palpebrae_superioris",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-superior-tarsus",
+  "key": "Superior_tarsus",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-medial-rectus-muscle",
+  "key": "Medial_rectus_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-common-tendinous-ring",
+  "key": "Common_tendinous_ring",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-superior-rectus-muscle",
+  "key": "Superior_rectus_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-superior-oblique-muscle",
+  "key": "Superior_oblique_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-inferior-oblique-muscle",
+  "key": "Inferior_oblique_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-lateral-rectus-muscle",
+  "key": "Lateral_rectus_muscle",
+  "group": "musculos-olho"
+ },
+ {
+  "id": "m-external-anal-sphincter",
+  "key": "External_anal_sphincter",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-pubo-analis-muscle",
+  "key": "Pubo-analis_muscle",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-pubococcygeus-muscle",
+  "key": "Pubococcygeus_muscle",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-tendinous-arch-of-levator-ani",
+  "key": "Tendinous_arch_of_levator_ani",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-iliococcygeus-muscle",
+  "key": "Iliococcygeus_muscle",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-coccygeus-muscle",
+  "key": "Coccygeus_muscle",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-rectus-posterior-major-capitis-muscle",
+  "key": "Rectus_posterior_major_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-obliquus-superior-capitis-muscle",
+  "key": "Obliquus_superior_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-rectus-posterior-minor-capitis-muscle",
+  "key": "Rectus_posterior_minor_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-obliquus-inferior-capitis-muscle",
+  "key": "Obliquus_inferior_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-iliocostalis-thoracis-muscle",
+  "key": "Iliocostalis_thoracis_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-iliocostalis-lumborum-muscle",
+  "key": "Iliocostalis_lumborum_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-iliocostalis-colli-muscle",
+  "key": "Iliocostalis_colli_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-spinalis-capitis-muscle",
+  "key": "Spinalis_capitis_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-spinalis-thoracis-muscle",
+  "key": "Spinalis_thoracis_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-spinalis-colli-muscle",
+  "key": "Spinalis_colli_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-longissimus-colli-muscle",
+  "key": "Longissimus_colli_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-longissimus-capitis-muscle",
+  "key": "Longissimus_capitis_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-longissimus-thoracis-muscle",
+  "key": "Longissimus_thoracis_muscle",
+  "group": "eretor-espinha"
+ },
+ {
+  "id": "m-rotatores",
+  "key": "Rotatores",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-semispinalis-colli-muscle",
+  "key": "Semispinalis_colli_muscle",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-semispinalis-thoracis-muscle",
+  "key": "Semispinalis_thoracis_muscle",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-multifidus-thoracis-muscle",
+  "key": "Multifidus_thoracis_muscle",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-multifidus-lumborum-muscle",
+  "key": "Multifidus_lumborum_muscle",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-multifidus-colli-muscle",
+  "key": "Multifidus_colli_muscle",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-interspinales-colli-muscles",
+  "key": "Interspinales_colli_muscles",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-interspinales-thoracis-muscles",
+  "key": "Interspinales_thoracis_muscles",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-interspinales-lumborum-muscles",
+  "key": "Interspinales_lumborum_muscles",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-splenius-capitis-muscle",
+  "key": "Splenius_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-splenius-colli-muscle",
+  "key": "Splenius_colli_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-ventral-parts-of-lateral-intertransversarii-lumborum-muscles",
+  "key": "Ventral_parts_of_lateral_intertransversarii_lumborum_muscles",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-levator-scapulae",
+  "key": "Levator_scapulae",
+  "group": "levantador-escapula"
+ },
+ {
+  "id": "m-latissimus-dorsi-muscle",
+  "key": "Latissimus_dorsi_muscle",
+  "group": "grande-dorsal"
+ },
+ {
+  "id": "m-rhomboid-minor-muscle",
+  "key": "Rhomboid_minor_muscle",
+  "group": "romboides"
+ },
+ {
+  "id": "m-serratus-posterior-superior-muscle",
+  "key": "Serratus_posterior_superior_muscle",
+  "group": "serratil-posterior"
+ },
+ {
+  "id": "m-transverse-part-of-trapezius-muscle",
+  "key": "Transverse_part_of_trapezius_muscle",
+  "group": "trapezio"
+ },
+ {
+  "id": "m-ascending-part-of-trapezius-muscle",
+  "key": "Ascending_part_of_trapezius_muscle",
+  "group": "trapezio"
+ },
+ {
+  "id": "m-descending-part-of-trapezius-muscle",
+  "key": "Descending_part_of_trapezius_muscle",
+  "group": "trapezio"
+ },
+ {
+  "id": "m-serratus-posterior-inferior-muscle",
+  "key": "Serratus_posterior_inferior_muscle",
+  "group": "serratil-posterior"
+ },
+ {
+  "id": "m-rhomboid-major-muscle",
+  "key": "Rhomboid_major_muscle",
+  "group": "romboides"
+ },
+ {
+  "id": "m-dorsal-parts-of-lateral-intertransversarii-lumborum-muscles",
+  "key": "Dorsal_parts_of_lateral_intertransversarii_lumborum_muscles",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-brachialis-muscle",
+  "key": "Brachialis_muscle",
+  "group": "braquial"
+ },
+ {
+  "id": "m-short-head-of-biceps-brachii",
+  "key": "Short_head_of_biceps_brachii",
+  "group": "biceps"
+ },
+ {
+  "id": "m-long-head-of-biceps-brachii",
+  "key": "Long_head_of_biceps_brachii",
+  "group": "biceps"
+ },
+ {
+  "id": "m-coracobrachialis-muscle",
+  "key": "Coracobrachialis_muscle",
+  "group": "coracobraquial"
+ },
+ {
+  "id": "m-flexor-digitorum-profundus",
+  "key": "Flexor_digitorum_profundus",
+  "group": "flexor-profundo-dedos"
+ },
+ {
+  "id": "m-pronator-quadratus",
+  "key": "Pronator_quadratus",
+  "group": "pronador-quadrado"
+ },
+ {
+  "id": "m-flexor-pollicis-longus",
+  "key": "Flexor_pollicis_longus",
+  "group": "flexor-longo-polegar"
+ },
+ {
+  "id": "m-humeral-head-of-flexor-carpi-ulnaris",
+  "key": "Humeral_head_of_flexor_carpi_ulnaris",
+  "group": "flexor-ulnar-carpo"
+ },
+ {
+  "id": "m-humero-ulnar-head-of-flexor-digitorum-superficialis",
+  "key": "Humero-ulnar_head_of_flexor_digitorum_superficialis",
+  "group": "flexor-superficial-dedos"
+ },
+ {
+  "id": "m-superficial-head-of-pronator-teres",
+  "key": "Superficial_head_of_pronator_teres",
+  "group": "pronador-redondo"
+ },
+ {
+  "id": "m-radial-head-of-flexor-digitorum-superficialis",
+  "key": "Radial_head_of_flexor_digitorum_superficialis",
+  "group": "flexor-superficial-dedos"
+ },
+ {
+  "id": "m-deep-head-of-pronator-teres",
+  "key": "Deep_head_of_pronator_teres",
+  "group": "pronador-redondo"
+ },
+ {
+  "id": "m-palmaris-longus-muscle",
+  "key": "Palmaris_longus_muscle",
+  "group": "palmar-longo"
+ },
+ {
+  "id": "m-flexor-carpi-radialis",
+  "key": "Flexor_carpi_radialis",
+  "group": "flexor-radial-carpo"
+ },
+ {
+  "id": "m-ulnar-head-of-flexor-carpi-ulnaris",
+  "key": "Ulnar_head_of_flexor_carpi_ulnaris",
+  "group": "flexor-ulnar-carpo"
+ },
+ {
+  "id": "m-anconeus-muscle",
+  "key": "Anconeus_muscle",
+  "group": "anconeo"
+ },
+ {
+  "id": "m-extensor-carpi-radialis-brevis",
+  "key": "Extensor_carpi_radialis_brevis",
+  "group": "extensor-radial-carpo"
+ },
+ {
+  "id": "m-humeral-head-of-extensor-carpi-ulnaris",
+  "key": "Humeral_head_of_extensor_carpi_ulnaris",
+  "group": "extensor-ulnar-carpo"
+ },
+ {
+  "id": "m-extensor-carpi-radialis-longus",
+  "key": "Extensor_carpi_radialis_longus",
+  "group": "extensor-radial-carpo"
+ },
+ {
+  "id": "m-extensor-digiti-minimi",
+  "key": "Extensor_digiti_minimi",
+  "group": "extensor-dedos"
+ },
+ {
+  "id": "m-ulnar-head-of-extensor-carpi-ulnaris",
+  "key": "Ulnar_head_of_extensor_carpi_ulnaris",
+  "group": "extensor-ulnar-carpo"
+ },
+ {
+  "id": "m-brachioradialis-muscle",
+  "key": "Brachioradialis_muscle",
+  "group": "braquiorradial"
+ },
+ {
+  "id": "m-extensor-digitorum",
+  "key": "Extensor_digitorum",
+  "group": "extensor-dedos"
+ },
+ {
+  "id": "m-extensor-pollicis-longus",
+  "key": "Extensor_pollicis_longus",
+  "group": "musculos-polegar"
+ },
+ {
+  "id": "m-extensor-indicis",
+  "key": "Extensor_indicis",
+  "group": "musculos-polegar"
+ },
+ {
+  "id": "m-extensor-pollicis-brevis",
+  "key": "Extensor_pollicis_brevis",
+  "group": "musculos-polegar"
+ },
+ {
+  "id": "m-abductor-pollicis-longus",
+  "key": "Abductor_pollicis_longus",
+  "group": "musculos-polegar"
+ },
+ {
+  "id": "m-supinator",
+  "key": "Supinator",
+  "group": "supinador"
+ },
+ {
+  "id": "m-supraspinatus-muscle",
+  "key": "Supraspinatus_muscle",
+  "group": "supraespinal"
+ },
+ {
+  "id": "m-subscapularis-muscle",
+  "key": "Subscapularis_muscle",
+  "group": "subescapular"
+ },
+ {
+  "id": "m-teres-minor-muscle",
+  "key": "Teres_minor_muscle",
+  "group": "redondo-menor"
+ },
+ {
+  "id": "m-infraspinatus-muscle",
+  "key": "Infraspinatus_muscle",
+  "group": "infraespinal"
+ },
+ {
+  "id": "m-clavicular-part-of-deltoid-muscle",
+  "key": "Clavicular_part_of_deltoid_muscle",
+  "group": "deltoide"
+ },
+ {
+  "id": "m-scapular-spinal-part-of-deltoid-muscle",
+  "key": "Scapular_spinal_part_of_deltoid_muscle",
+  "group": "deltoide"
+ },
+ {
+  "id": "m-acromial-part-of-deltoid-muscle",
+  "key": "Acromial_part_of_deltoid_muscle",
+  "group": "deltoide"
+ },
+ {
+  "id": "m-teres-major-muscle",
+  "key": "Teres_major_muscle",
+  "group": "redondo-maior"
+ },
+ {
+  "id": "m-palmar-interossei-muscles",
+  "key": "Palmar_interossei_muscles",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-abductor-digiti-minimi-of-hand",
+  "key": "Abductor_digiti_minimi_of_hand",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-superficial-head-of-flexor-pollicis-brevis",
+  "key": "Superficial_head_of_flexor_pollicis_brevis",
+  "group": "tenares"
+ },
+ {
+  "id": "m-flexor-digiti-minimi-of-hand",
+  "key": "Flexor_digiti_minimi_of_hand",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-opponens-pollicis-muscle",
+  "key": "Opponens_pollicis_muscle",
+  "group": "tenares"
+ },
+ {
+  "id": "m-lumbrical-muscles-of-hand",
+  "key": "Lumbrical_muscles_of_hand",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-deep-head-of-flexor-pollicis-brevis",
+  "key": "Deep_head_of_flexor_pollicis_brevis",
+  "group": "tenares"
+ },
+ {
+  "id": "m-oblique-head-of-adductor-pollicis",
+  "key": "Oblique_head_of_adductor_pollicis",
+  "group": "tenares"
+ },
+ {
+  "id": "m-transverse-head-of-adductor-pollicis",
+  "key": "Transverse_head_of_adductor_pollicis",
+  "group": "tenares"
+ },
+ {
+  "id": "m-opponens-digiti-minimi-muscle-of-hand",
+  "key": "Opponens_digiti_minimi_muscle_of_hand",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-abductor-pollicis-brevis",
+  "key": "Abductor_pollicis_brevis",
+  "group": "tenares"
+ },
+ {
+  "id": "m-dorsal-interossei-muscles-of-hand",
+  "key": "Dorsal_interossei_muscles_of_hand",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-medial-head-of-triceps-brachii",
+  "key": "Medial_head_of_triceps_brachii",
+  "group": "triceps"
+ },
+ {
+  "id": "m-lateral-head-of-triceps-brachii",
+  "key": "Lateral_head_of_triceps_brachii",
+  "group": "triceps"
+ },
+ {
+  "id": "m-long-head-of-triceps-brachii",
+  "key": "Long_head_of_triceps_brachii",
+  "group": "triceps"
+ },
+ {
+  "id": "m-palmar-aponeurosis",
+  "key": "Palmar_aponeurosis",
+  "group": "musculos-mao"
+ },
+ {
+  "id": "m-plantar-aponeurosis",
+  "key": "Plantar_aponeurosis",
+  "group": "musculos-pe"
+ },
+ {
+  "id": "m-diaphragm",
+  "key": "Diaphragm",
+  "group": "diafragma"
+ },
+ {
+  "id": "m-subclavius-muscle",
+  "key": "Subclavius_muscle",
+  "group": "subclavio"
+ },
+ {
+  "id": "m-pectoralis-minor-muscle",
+  "key": "Pectoralis_minor_muscle",
+  "group": "peitoral-menor"
+ },
+ {
+  "id": "m-external-intercostal-muscles",
+  "key": "External_intercostal_muscles",
+  "group": "intercostais"
+ },
+ {
+  "id": "m-serratus-anterior-muscle",
+  "key": "Serratus_anterior_muscle",
+  "group": "serratil"
+ },
+ {
+  "id": "m-clavicular-head-of-pectoralis-major-muscle",
+  "key": "Clavicular_head_of_pectoralis_major_muscle",
+  "group": "peitoral"
+ },
+ {
+  "id": "m-sternocostal-head-of-pectoralis-major-muscle",
+  "key": "Sternocostal_head_of_pectoralis_major_muscle",
+  "group": "peitoral"
+ },
+ {
+  "id": "m-abdominal-part-of-pectoralis-major-muscle",
+  "key": "(Abdominal_part_of_pectoralis_major_muscle)",
+  "group": "peitoral"
+ },
+ {
+  "id": "m-innermost-intercostal-muscles",
+  "key": "Innermost_intercostal_muscles",
+  "group": "intercostais"
+ },
+ {
+  "id": "m-levatores-breves-costarum",
+  "key": "Levatores_breves_costarum",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-levatores-longi-costarum",
+  "key": "Levatores_longi_costarum",
+  "group": "transversoespinais"
+ },
+ {
+  "id": "m-internal-intercostal-muscles",
+  "key": "Internal_intercostal_muscles",
+  "group": "intercostais"
+ },
+ {
+  "id": "m-transversus-thoracis-muscle",
+  "key": "Transversus_thoracis_muscle",
+  "group": "intercostais"
+ },
+ {
+  "id": "m-rectus-lateralis-capitis-muscle",
+  "key": "Rectus_lateralis_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-scalenus-anterior-muscle",
+  "key": "Scalenus_anterior_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-sternocleidomastoid-muscle",
+  "key": "Sternocleidomastoid_muscle",
+  "group": "esternocleidomastoideo"
+ },
+ {
+  "id": "m-platysma",
+  "key": "Platysma",
+  "group": "platisma"
+ },
+ {
+  "id": "m-longus-colli-muscle",
+  "key": "Longus_colli_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-inferior-pharyngeal-constrictor",
+  "key": "Inferior_pharyngeal_constrictor",
+  "group": "faringe"
+ },
+ {
+  "id": "m-middle-pharyngeal-constrictor",
+  "key": "Middle_pharyngeal_constrictor",
+  "group": "faringe"
+ },
+ {
+  "id": "m-stylopharyngeus-muscle",
+  "key": "Stylopharyngeus_muscle",
+  "group": "faringe"
+ },
+ {
+  "id": "m-superior-pharyngeal-constrictor",
+  "key": "Superior_pharyngeal_constrictor",
+  "group": "faringe"
+ },
+ {
+  "id": "m-scalenus-posterior-muscle",
+  "key": "Scalenus_posterior_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-rectus-anterior-capitis-muscle",
+  "key": "Rectus_anterior_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-stylohyoid-muscle",
+  "key": "Stylohyoid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-mylohyoid-muscle",
+  "key": "Mylohyoid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-anterior-belly-of-digastric-muscle",
+  "key": "Anterior_belly_of_digastric_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-posterior-belly-of-digastric-muscle",
+  "key": "Posterior_belly_of_digastric_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-intermediate-tendon-of-digastric-muscle",
+  "key": "Intermediate_tendon_of_digastric_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-geniohyoid-muscle",
+  "key": "Geniohyoid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-longus-capitis-muscle",
+  "key": "Longus_capitis_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-sternohyoid-muscle",
+  "key": "Sternohyoid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-sternothyroid-muscle",
+  "key": "Sternothyroid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-thyrohyoid-muscle",
+  "key": "Thyrohyoid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-omohyoid-muscle",
+  "key": "Omohyoid_muscle",
+  "group": "hioideos"
+ },
+ {
+  "id": "m-scalenus-medius-muscle",
+  "key": "Scalenus_medius_muscle",
+  "group": "musculos-profundos-pescoco"
+ },
+ {
+  "id": "m-external-part-of-thyro-arytenoid-muscle",
+  "key": "External_part_of_thyro-arytenoid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-lateral-crico-arytenoid-muscle",
+  "key": "Lateral_crico-arytenoid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-oblique-part-of-cricothyroid-muscle",
+  "key": "Oblique_part_of_cricothyroid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-thyro-epiglottic-part-of-thyro-arytenoid-muscle",
+  "key": "Thyro-epiglottic_part_of_thyro-arytenoid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-ary-epiglottic-part-of-oblique-arytenoid-muscle",
+  "key": "Ary-epiglottic_part_of_oblique_arytenoid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-straight-part-of-cricothyroid-muscle",
+  "key": "Straight_part_of_cricothyroid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-posterior-crico-arytenoid-muscle",
+  "key": "Posterior_crico-arytenoid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-transverse-arytenoid-muscle",
+  "key": "Transverse_arytenoid_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-external-abdominal-oblique-muscle",
+  "key": "External_abdominal_oblique_muscle",
+  "group": "obliquo-externo"
+ },
+ {
+  "id": "m-inguinal-ligament",
+  "key": "Inguinal_ligament",
+  "group": "obliquo-externo"
+ },
+ {
+  "id": "m-pyramidalis-muscle",
+  "key": "Pyramidalis_muscle",
+  "group": "reto-abdome"
+ },
+ {
+  "id": "m-quadratus-lumborum-muscle",
+  "key": "Quadratus_lumborum_muscle",
+  "group": "quadrado-lombar"
+ },
+ {
+  "id": "m-internal-abdominal-oblique-muscle",
+  "key": "Internal_abdominal_oblique_muscle",
+  "group": "obliquo-interno"
+ },
+ {
+  "id": "m-linea-alba",
+  "key": "Linea_alba",
+  "group": "reto-abdome"
+ },
+ {
+  "id": "m-rectus-abdominis-muscle",
+  "key": "Rectus_abdominis_muscle",
+  "group": "reto-abdome"
+ },
+ {
+  "id": "m-transversus-abdominis-muscle",
+  "key": "Transversus_abdominis_muscle",
+  "group": "transverso-abdome"
+ }
+]
