@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: radial-gradient(ellipse at 50% 35%, #2a1a0e 0%, #121010 55%, #080808 100%); }
 #scene { display: block; width: 100%; height: 100%; touch-action: none; }
 
-/* Abas (barra vertical à esquerda) */
+/* Abas (barra vertical Ã  esquerda) */
 .tabs { grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; gap: 6px; padding: 10px 8px;
   background: var(--panel); border-right: 1px solid var(--line); min-height: 0; overflow-y: auto; }
 .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: var(--muted);
@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tab.active { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-/* Peças reais */
+/* PeÃ§as reais */
 .pecas { grid-column: 2 / -1; grid-row: 1 / -1; min-height: 0; overflow-y: auto; }
 .pc-msg { color: var(--muted); text-align: center; margin-top: 30vh; }
 .pc-gallery { padding: 18px 20px 32px; max-width: 1400px; margin: 0 auto; }
@@ -88,6 +88,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pc-img { display: block; border-radius: 10px; overflow: hidden; background: #000; }
 .pc-img img { display: block; width: 100%; height: auto; max-height: calc(100vh - 210px); object-fit: contain; }
 .pc-esq { background: #fff; }
+/* foto com bolinhas numeradas */
+.pc-fotobox { position: relative; background: #000; text-align: center; }
+.pc-photo { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+.pc-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 210px); }
+.pc-dot { position: absolute; transform: translate(-50%, -50%); min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px;
+  border: 1.5px solid #000; background: var(--accent); color: var(--accent-ink); font: 700 11px/17px system-ui, sans-serif;
+  box-shadow: 0 1px 4px #000a; cursor: pointer; z-index: 1; }
+.pc-dot:hover { transform: translate(-50%, -50%) scale(1.15); }
+.pc-dot.sel { background: #fff; color: #000; border-color: var(--accent); transform: translate(-50%, -50%) scale(1.3); z-index: 3;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent), 0 1px 6px #000c; }
+.pc-tag { position: absolute; z-index: 4; pointer-events: none; transform: translate(16px, -50%); max-width: min(260px, 70%);
+  background: #000000e0; color: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: 4px 8px; font-size: 13px; text-align: left; }
+.pc-tag.esq { transform: translate(calc(-100% - 16px), -50%); }
+.pc-zoom { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px;
+  background: #000a; color: #fff; text-decoration: none; font-size: 18px; z-index: 5; }
+.pc-zoom { border: 0; cursor: pointer; }
+.pc-fotobox.cheia { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; border-radius: 0; background: #000; }
+.pc-fotobox.cheia .pc-photo img { max-height: 100vh; max-height: 100dvh; max-width: 100vw; }
+.pc-fotobox.cheia .pc-dot { min-width: 19px; height: 19px; font-size: 10px; line-height: 16px; }
+.pecas:has(.pc-fotobox.cheia) .pc-bar { display: none; }
+.pecas:has(.pc-fotobox.cheia) .pc-fig { z-index: 60; }
+.pc-fotobox.cheia .pc-zoom { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; }
+.pc-list li { cursor: pointer; }
+.pc-list li:hover { background: var(--panel-2); }
+.pc-list li.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .pc-credit { margin: 0; font-size: 12px; color: var(--muted); }
 .pc-credit a { color: var(--muted); }
 .pc-leg { border-left: 1px solid var(--line); padding: 14px 16px 24px; background: var(--panel); }
@@ -114,6 +139,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .pc-fig { position: sticky; top: 53px; z-index: 1; background: var(--bg); }
   .pc-img { text-align: center; }
   .pc-img img { max-height: 40vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .pc-photo img { max-height: 56vh; }
+  .pc-dot { min-width: 16px; height: 16px; font-size: 9px; line-height: 13px; padding: 0 3px; border-width: 1px; }
 }
 @media (max-width: 760px) {
   .pc-gallery { padding: 14px 12px 24px; }
@@ -138,7 +165,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* List */
 .list { list-style: none; margin: 0; padding: 0; }
-/* árvore recolhível: camada › área do corpo › região */
+/* Ã¡rvore recolhÃ­vel: camada â€º Ã¡rea do corpo â€º regiÃ£o */
 .tree-head { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; border: 0; background: none;
   border-radius: 8px; padding: 7px 8px; min-height: 36px; }
 .tree-head:hover { background: var(--panel-2); }
@@ -183,7 +210,7 @@ body[data-mode=quiz] .list-section { display: none; }
 
 .note a { color: var(--muted); pointer-events: auto; }
 .loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #000b; padding: 10px 16px; border-radius: 10px; font-size: 14px; pointer-events: none; }
-/* Acidentes ósseos */
+/* Acidentes Ã³sseos */
 .info-actions { flex-wrap: wrap; }
 .lm-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .info, .quizbar, .view-tools { z-index: 3; }
@@ -193,7 +220,7 @@ body[data-mode=quiz] .list-section { display: none; }
 .lm-lines polyline.active { stroke: #fff; stroke-width: 1.5; opacity: 1; }
 .lm-label.left { transform: translate(-100%, -50%); }
 .lm-label.right { transform: translate(0, -50%); }
-/* com os acidentes na tela, a ficha do osso vira uma barra fina no rodapé */
+/* com os acidentes na tela, a ficha do osso vira uma barra fina no rodapÃ© */
 .info.compact { top: auto; bottom: 10px; left: 50%; right: auto; transform: translateX(-50%); width: auto; max-width: calc(100% - 20px);
   display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; }
 .info.compact .badge, .info.compact .latin, .info.compact .desc, .info.compact .close { display: none; }
@@ -243,6 +270,6 @@ body[data-mode=quiz] .note { display: none; }
   .panel-body { padding-top: 0; }
   .info { top: auto; bottom: 10px; right: 10px; left: 10px; width: auto; }
   .view-tools { top: 10px; bottom: auto; left: 10px; }
-  .note { top: 16px; bottom: auto; right: 10px; left: 70px; text-align: right; } /* não passa por cima do botão da câmera */
+  .note { top: 16px; bottom: auto; right: 10px; left: 70px; text-align: right; } /* nÃ£o passa por cima do botÃ£o da cÃ¢mera */
   .quizbar { bottom: 10px; width: calc(100% - 20px); }
 }

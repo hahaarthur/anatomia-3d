@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>finalizar peças</title></head><body><pre id="log"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento: gera pecas/pontos.json (bolinhas do app) a partir de pecas/marcas.json.
+// Fotos que estavam de cabeça para baixo em relação ao esquema (registro.rot) são desviradas
+// (pecas/<id>.jpg e -p.jpg refeitas a partir do original) e as bolinhas acompanham.
+const get = async (p) => { const r = await fetch(p, { cache: 'no-store' }); return r.ok ? r.json() : {}; };
+const load = (u) => new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = er; i.src = u; });
+const put = (path, body) => fetch('../' + path, { method: 'PUT', body });
+const [marcas, reg] = await Promise.all([get('../pecas/marcas.json'), get('../pecas/registro.json')]);
+const pontos = {}; let girou = 0;
+async function salvarFoto(ph, id, rot) {
+  for (const [suf, max, q] of [['', 1600, 0.84], ['-p', 480, 0.8]]) {
+    const k = Math.min(1, max / Math.max(ph.naturalWidth, ph.naturalHeight)), w = Math.round(ph.naturalWidth * k), h = Math.round(ph.naturalHeight * k);
+    const c = new OffscreenCanvas(w, h), x = c.getContext('2d');
+    if (rot) { x.translate(w, h); x.rotate(Math.PI); }
+    x.drawImage(ph, 0, 0, w, h);
+    await put(`pecas/${id}${suf}.jpg`, await c.convertToBlob({ type: 'image/jpeg', quality: q }));
+  }
+}
+const feitas = JSON.parse(localStorage.getItem('girou') || '{}');
+for (const [id, m] of Object.entries(marcas)) {
+  const rot = !!reg[id]?.rot;
+  pontos[id] = Object.fromEntries(Object.entries(m).map(([n, list]) => [n, list.map(([u, v]) => (rot ? [+(1 - u).toFixed(4), +(1 - v).toFixed(4)] : [u, v]))]));
+  if (rot !== !!feitas[id]) { await salvarFoto(await load(`bassett/${id}-foto.jpg`), id, rot); feitas[id] = rot; girou++; }
+}
+localStorage.setItem('girou', JSON.stringify(feitas));
+await put('pecas/pontos.json', JSON.stringify(pontos));
+log.textContent = `peças com bolinhas: ${Object.keys(pontos).length} | fotos refeitas: ${girou}`;
+window.done = true;
+</script></body></html>

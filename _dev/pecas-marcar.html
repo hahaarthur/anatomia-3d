@@ -39,10 +39,10 @@ function draw() {
     else { const [qx, qy] = P(T.bx, T.by); x.drawImage(dr, qx, qy, T.ax * dw * k, T.ay * dh * pr * k); }
     x.restore();
   }
-  if (S.view === 'c' || S.view === 'o') {
+  if (S.view === 'c' || S.view === 'o' || S.view === 'd') {
     for (const [n, pts] of Object.entries(S.marcas[S.id] || {})) for (const [u, v] of pts) {
       const [X, Y] = P(u, v); const r = 7;
-      x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = S.view === 'c' ? '#ff7a1a' : '#00c8ff'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#000'; x.stroke();
+      x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = S.view === 'c' ? '#ff7a1a' : '#00c8ffb0'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#000'; x.stroke();
       x.fillStyle = '#000'; x.font = 'bold 9px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, X, Y + 0.5);
     }
   }
@@ -65,9 +65,48 @@ async function ajustar(dx = 0, dy = 0, esc = 1, escY = esc) {
   T.bx = 0.5 - (0.5 - T.bx) * esc + dx / S.k; T.by = 0.5 - (0.5 - T.by) * escY + dy / S.k / pr; T.ax *= esc; T.ay *= escY; T.c = 'manual';
   S.reg[S.id] = T; await salvarReg(); draw();
 }
+async function recasar(rot = false) { S.T = await casar(S.id, false, null, rot); await salvarReg(); draw(); return S.T; }
+// segue uma linha do esquema a partir de um ponto (pixels da tela) numa direção (graus na tela: 0 = direita, 90 = baixo)
+function drawData() {
+  if (S.dd && S.dd.img === S.dr) return S.dd;
+  const W = S.dr.naturalWidth, H = S.dr.naturalHeight, c = new OffscreenCanvas(W, H), x = c.getContext('2d'); x.drawImage(S.dr, 0, 0);
+  const d = x.getImageData(0, 0, W, H).data, g = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) g[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
+  return (S.dd = { img: S.dr, W, H, g });
+}
+function scr2draw(sx, sy) {
+  const pr = S.ph.naturalHeight / S.ph.naturalWidth, T = S.T;
+  const u = (sx + scrollX) / S.k + S.U.x0, v = ((sy + scrollY) / S.k + S.U.y0) / pr;
+  return T.rot ? [(1 - u - T.bx) / T.ax, (1 - v - T.by) / T.ay] : [(u - T.bx) / T.ax, (v - T.by) / T.ay];
+}
+function draw2scr(x, y) {
+  const pr = S.ph.naturalHeight / S.ph.naturalWidth, T = S.T;
+  let u = T.ax * x + T.bx, v = T.ay * y + T.by; if (T.rot) { u = 1 - u; v = 1 - v; }
+  return [(u - S.U.x0) * S.k - scrollX, (v * pr - S.U.y0) * S.k - scrollY];
+}
+function seguir(sx, sy, deg, th = 200) {
+  const D = drawData(), [x0, y0] = scr2draw(sx, sy);
+  let a = (deg * Math.PI) / 180; if (S.T.rot) a += Math.PI;
+  const dx = Math.cos(a), dy = Math.sin(a), ink = (X, Y) => { X = Math.round(X); Y = Math.round(Y); return X >= 0 && Y >= 0 && X < D.W && Y < D.H && D.g[Y * D.W + X] < th; };
+  let last = null, gap = 0;
+  for (let t = 0; t < 900; t += 0.5) {
+    const X = x0 + dx * t, Y = y0 + dy * t;
+    if (X < 0 || Y < 0 || X >= D.W || Y >= D.H) break;
+    if (ink(X, Y) || ink(X - dy, Y + dx) || ink(X + dy, Y - dx)) { last = [X, Y]; gap = 0; }
+    else if ((gap += 0.5) > (last ? 3 : 8)) break;
+  }
+  return last ? draw2scr(...last) : null;
+}
+// lista: [[n, sx, sy, graus], ...] -> marca as pontas encontradas (mesmo n repetido = várias setas)
+async function auto(lista) {
+  const pts = {}, out = [];
+  for (const [n, sx, sy, deg] of lista) { const p = seguir(sx, sy, deg); if (!p) { out.push(n + ':?'); continue; } (pts[n] ??= []).push(p.map((v) => Math.round(v))); }
+  for (const k of Object.keys(pts)) out.push(k + ':' + pts[k].map((p) => p.join(',')).join('|'));
+  await marcar(pts); return out.join(' ');
+}
 async function girar() { S.T.rot = !S.T.rot; S.T.c = "manual"; await salvarReg(); draw(); }
 const ver = (v, a, z) => { S.view = v; if (a) S.alpha = a; if (z) S.z = z; draw(); };
-Object.assign(window, { abrir, marcar, ajustar, ver, girar, S });
+Object.assign(window, { abrir, marcar, ajustar, ver, girar, recasar, seguir, auto, S });
 const q = new URLSearchParams(location.search);
 if (q.get('id')) abrir(q.get('id'), q.get('v') || 'o').then((r) => { window.pronto = r; });
 </script></body></html>

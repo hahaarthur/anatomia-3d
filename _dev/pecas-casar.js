@@ -21,8 +21,9 @@ function edgesDT(img, w, h, frac) {
   return dt;
 }
 // pontos escuros do desenho (traços), dentro do "miolo" (sem os números da margem)
-function drawPts(img) {
-  const W = img.naturalWidth, H = img.naturalHeight, g = gray(img, W, H), pts = [];
+function drawPts(img, rot = false) {
+  const W = img.naturalWidth, H = img.naturalHeight, g0 = gray(img, W, H), pts = [];
+  const g = rot ? g0.slice().reverse() : g0; // girado 180°: inverter a ordem dos pixels
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y * W + x] < 140) pts.push([x, y]);
   // miolo: tira 4% de cada ponta da distribuição em x e y
   const xs = pts.map((p) => p[0]).sort((a, b) => a - b), ys = pts.map((p) => p[1]).sort((a, b) => a - b);
@@ -53,10 +54,10 @@ function cost(dt, w, h, pts, sx, sy, tx, ty, T) {
   for (const [x, y] of pts) { const X = Math.round(sx * x + tx), Y = Math.round(sy * y + ty); s += X < 0 || Y < 0 || X >= w || Y >= h ? T : Math.min(T, dt[Y * w + X]); }
   return s / pts.length;
 }
-export async function casar(id, show = false, render = null) {
+export async function casar(id, show = false, render = null, rot = false) {
   const ph = await load(`bassett/${id}-foto.jpg`), dr = await load(`bassett/${id}-desenho.jpg`);
   const PW = 300, PH = Math.round(PW * ph.naturalHeight / ph.naturalWidth);
-  const dt = edgesDT(ph, PW, PH, 0.14), D = drawPts(dr);
+  const dt = edgesDT(ph, PW, PH, 0.14), D = drawPts(dr, rot);
   const bw = D.box[2] - D.box[0], bh = D.box[3] - D.box[1];
   // ida e volta: traços do desenho perto de bordas da foto E bordas fortes da foto perto de traços do desenho
   const E = photoEdgePts(ph, PW, PH, 0.06), dD = maskDT(D.mask, D.W, D.H);
@@ -100,6 +101,7 @@ export async function casar(id, show = false, render = null) {
   }
   // transformação em coordenadas normalizadas da foto (0..1): u = ax*xd + bx, v = ay*yd + by
   const T = { ax: best.sx / PW, bx: best.tx / PW, ay: best.sy / PH, by: best.ty / PH, c: +best.c.toFixed(2) };
+  if (rot) { T.bx = 1 - T.ax * D.W - T.bx; T.by = 1 - T.ay * D.H - T.by; T.rot = true; } // forma usada no desenho girado: u = 1 - (ax*x + bx)
   if (show && render) render(ph, dr, T);
   return T;
 }
