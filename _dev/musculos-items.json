@@ -327,117 +327,117 @@
  {
   "id": "m-corrugator-supercilii",
   "key": "Corrugator_supercilii",
-  "group": "orbicular-olho"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-orbital-part-of-orbicularis-oculi",
   "key": "Orbital_part_of_orbicularis_oculi",
-  "group": "orbicular-olho"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-procerus-muscle",
   "key": "Procerus_muscle",
-  "group": "musculos-nariz"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-palpebral-part-of-orbicularis-oculi",
   "key": "Palpebral_part_of_orbicularis_oculi",
-  "group": "orbicular-olho"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-zygomaticus-major-muscle",
   "key": "Zygomaticus_major_muscle",
-  "group": "zigomaticos"
+  "group": "mimica-boca"
  },
  {
   "id": "m-nasalis-muscle",
   "key": "Nasalis_muscle",
-  "group": "musculos-nariz"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-zygomaticus-minor-muscle",
   "key": "Zygomaticus_minor_muscle",
-  "group": "zigomaticos"
+  "group": "mimica-boca"
  },
  {
   "id": "m-levator-labii-superioris",
   "key": "Levator_labii_superioris",
-  "group": "levantadores-labio"
+  "group": "mimica-boca"
  },
  {
   "id": "m-depressor-anguli-oris",
   "key": "Depressor_anguli_oris",
-  "group": "depressores-labio"
+  "group": "mimica-boca"
  },
  {
   "id": "m-depressor-septi-nasi",
   "key": "Depressor_septi_nasi",
-  "group": "musculos-nariz"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-orbicularis-oris-muscle",
   "key": "Orbicularis_oris_muscle",
-  "group": "orbicular-boca"
+  "group": "mimica-boca"
  },
  {
   "id": "m-bucinator",
   "key": "Bucinator",
-  "group": "bucinador"
+  "group": "mimica-boca"
  },
  {
   "id": "m-risorius-muscle",
   "key": "Risorius_muscle",
-  "group": "zigomaticos"
+  "group": "mimica-boca"
  },
  {
   "id": "m-levator-nasolabialis",
   "key": "Levator_nasolabialis",
-  "group": "levantadores-labio"
+  "group": "mimica-boca"
  },
  {
   "id": "m-mentalis-muscle",
   "key": "Mentalis_muscle",
-  "group": "depressores-labio"
+  "group": "mimica-boca"
  },
  {
   "id": "m-depressor-labii-inferioris",
   "key": "Depressor_labii_inferioris",
-  "group": "depressores-labio"
+  "group": "mimica-boca"
  },
  {
   "id": "m-levator-anguli-oris",
   "key": "Levator_anguli_oris",
-  "group": "levantadores-labio"
+  "group": "mimica-boca"
  },
  {
   "id": "m-temporalis-muscle",
   "key": "Temporalis_muscle",
-  "group": "temporal"
+  "group": "mastigacao"
  },
  {
   "id": "m-superficial-part-of-masseter",
   "key": "Superficial_part_of_masseter",
-  "group": "masseter"
+  "group": "mastigacao"
  },
  {
   "id": "m-inferior-head-of-lateral-pterygoid-muscle",
   "key": "Inferior_head_of_lateral_pterygoid_muscle",
-  "group": "pterigoideos"
+  "group": "mastigacao"
  },
  {
   "id": "m-deep-part-of-masseter",
   "key": "Deep_part_of_masseter",
-  "group": "masseter"
+  "group": "mastigacao"
  },
  {
   "id": "m-superior-head-of-lateral-pterygoid-muscle",
   "key": "Superior_head_of_lateral_pterygoid_muscle",
-  "group": "pterigoideos"
+  "group": "mastigacao"
  },
  {
   "id": "m-medial-pterygoid-muscle",
   "key": "Medial_pterygoid_muscle",
-  "group": "pterigoideos"
+  "group": "mastigacao"
  },
  {
   "id": "m-trochlea-of-superior-oblique-muscle",
@@ -452,7 +452,7 @@
  {
   "id": "m-inferior-tarsus",
   "key": "Inferior_tarsus",
-  "group": "musculos-olho"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-levator-palpebrae-superioris",
@@ -462,7 +462,7 @@
  {
   "id": "m-superior-tarsus",
   "key": "Superior_tarsus",
-  "group": "musculos-olho"
+  "group": "mimica-olho-nariz"
  },
  {
   "id": "m-medial-rectus-muscle",
@@ -527,22 +527,22 @@
  {
   "id": "m-rectus-posterior-major-capitis-muscle",
   "key": "Rectus_posterior_major_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "suboccipitais"
  },
  {
   "id": "m-obliquus-superior-capitis-muscle",
   "key": "Obliquus_superior_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "suboccipitais"
  },
  {
   "id": "m-rectus-posterior-minor-capitis-muscle",
   "key": "Rectus_posterior_minor_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "suboccipitais"
  },
  {
   "id": "m-obliquus-inferior-capitis-muscle",
   "key": "Obliquus_inferior_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "suboccipitais"
  },
  {
   "id": "m-iliocostalis-thoracis-muscle",
@@ -637,12 +637,12 @@
  {
   "id": "m-splenius-capitis-muscle",
   "key": "Splenius_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "esplenios"
  },
  {
   "id": "m-splenius-colli-muscle",
   "key": "Splenius_colli_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "esplenios"
  },
  {
   "id": "m-ventral-parts-of-lateral-intertransversarii-lumborum-muscles",
@@ -1032,27 +1032,27 @@
  {
   "id": "m-rectus-lateralis-capitis-muscle",
   "key": "Rectus_lateralis_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "pre-vertebrais"
  },
  {
   "id": "m-scalenus-anterior-muscle",
   "key": "Scalenus_anterior_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "escalenos"
  },
  {
   "id": "m-sternocleidomastoid-muscle",
   "key": "Sternocleidomastoid_muscle",
-  "group": "esternocleidomastoideo"
+  "group": "pescoco-superficial"
  },
  {
   "id": "m-platysma",
   "key": "Platysma",
-  "group": "platisma"
+  "group": "pescoco-superficial"
  },
  {
   "id": "m-longus-colli-muscle",
   "key": "Longus_colli_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "pre-vertebrais"
  },
  {
   "id": "m-inferior-pharyngeal-constrictor",
@@ -1077,72 +1077,72 @@
  {
   "id": "m-scalenus-posterior-muscle",
   "key": "Scalenus_posterior_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "escalenos"
  },
  {
   "id": "m-rectus-anterior-capitis-muscle",
   "key": "Rectus_anterior_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "pre-vertebrais"
  },
  {
   "id": "m-stylohyoid-muscle",
   "key": "Stylohyoid_muscle",
-  "group": "hioideos"
+  "group": "supra-hioideos"
  },
  {
   "id": "m-mylohyoid-muscle",
   "key": "Mylohyoid_muscle",
-  "group": "hioideos"
+  "group": "supra-hioideos"
  },
  {
   "id": "m-anterior-belly-of-digastric-muscle",
   "key": "Anterior_belly_of_digastric_muscle",
-  "group": "hioideos"
+  "group": "supra-hioideos"
  },
  {
   "id": "m-posterior-belly-of-digastric-muscle",
   "key": "Posterior_belly_of_digastric_muscle",
-  "group": "hioideos"
+  "group": "supra-hioideos"
  },
  {
   "id": "m-intermediate-tendon-of-digastric-muscle",
   "key": "Intermediate_tendon_of_digastric_muscle",
-  "group": "hioideos"
+  "group": "supra-hioideos"
  },
  {
   "id": "m-geniohyoid-muscle",
   "key": "Geniohyoid_muscle",
-  "group": "hioideos"
+  "group": "supra-hioideos"
  },
  {
   "id": "m-longus-capitis-muscle",
   "key": "Longus_capitis_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "pre-vertebrais"
  },
  {
   "id": "m-sternohyoid-muscle",
   "key": "Sternohyoid_muscle",
-  "group": "hioideos"
+  "group": "infra-hioideos"
  },
  {
   "id": "m-sternothyroid-muscle",
   "key": "Sternothyroid_muscle",
-  "group": "hioideos"
+  "group": "infra-hioideos"
  },
  {
   "id": "m-thyrohyoid-muscle",
   "key": "Thyrohyoid_muscle",
-  "group": "hioideos"
+  "group": "infra-hioideos"
  },
  {
   "id": "m-omohyoid-muscle",
   "key": "Omohyoid_muscle",
-  "group": "hioideos"
+  "group": "infra-hioideos"
  },
  {
   "id": "m-scalenus-medius-muscle",
   "key": "Scalenus_medius_muscle",
-  "group": "musculos-profundos-pescoco"
+  "group": "escalenos"
  },
  {
   "id": "m-external-part-of-thyro-arytenoid-muscle",

@@ -93,7 +93,7 @@ export const BODY_MUSCLE_GROUPS = [
   { id: 'flexor-longo-dedos', re: x('Flexor_digitorum_longus') },
   { id: 'flexor-longo-halux', re: x('Flexor_hallucis_longus') },
   { id: 'musculos-pe', re: x('Flexor_digitorum_brevis|Extensor_digitorum_brevis|Extensor_hallucis_brevis|(Lateral|Medial)_head_of_flexor_hallucis_brevis|(Oblique|Transverse)_head_of_adductor_hallucis|Abductor_hallucis|Abductor_digiti_minimi_of_foot|Flexor_digiti_minimi_of_foot|\\(Opponens_digiti_minimi_muscle_of_foot\\)|Quadratus_plantae_muscle|Lumbrical_muscles_of_foot|Dorsal_interossei_muscles_of_foot|Plantar_interossei_muscles|Plantar_aponeurosis') },
-  { id: 'esternocleidomastoideo', re: x('Sternocleidomastoid_muscle') },
+  { id: 'pescoco-superficial', re: x('Sternocleidomastoid_muscle') },
   { id: 'trapezio', re: x('(Descending|Transverse|Ascending)_part_of_trapezius_muscle') },
   { id: 'supraespinal', re: x('Supraspinatus_muscle') },
   { id: 'infraespinal', re: x('Infraspinatus_muscle') },
@@ -101,7 +101,7 @@ export const BODY_MUSCLE_GROUPS = [
   { id: 'redondo-menor', re: x('Teres_minor_muscle') },
   { id: 'subescapular', re: x('Subscapularis_muscle') },
   { id: 'grande-dorsal', re: x('Latissimus_dorsi_muscle') },
-  { id: 'platisma', re: x('Platysma') },
+  { id: 'pescoco-superficial', re: x('Platysma') },
 ];
 
 // ---------- Órgãos ----------
@@ -156,22 +156,19 @@ export const NERVE_GROUPS = [
 // Músculos da cabeça e do pescoço (MuscularSystem100.fbx) — os do corpo já vêm do BodyParts3D
 export const HEAD_MUSCLE_GROUPS = [
   { id: 'epicranio', re: /^(frontalis_muscle|occipitalis_muscle|temporoparietalis_muscle|epicranial_aponeurosis)[rl]$/i },
-  { id: 'temporal', re: /^temporalis_muscle[rl]$/i },
-  { id: 'masseter', re: /part_of_masseter[rl]$/i },
-  { id: 'pterigoideos', re: /pterygoid_muscle[rl]$/i },
-  { id: 'orbicular-olho', re: /part_of_orbicularis_oculi[rl]$|^corrugator_supercilii[rl]$/i },
-  { id: 'orbicular-boca', re: /^orbicularis_oris_muscle[rl]$/i },
-  { id: 'zigomaticos', re: /^(zygomaticus_major_muscle|zygomaticus_minor_muscle|risorius_muscle)[rl]$/i },
-  { id: 'levantadores-labio', re: /^(levator_labii_superioris|levator_nasolabialis|levator_anguli_oris)[rl]$/i },
-  { id: 'depressores-labio', re: /^(depressor_labii_inferioris|depressor_anguli_oris|mentalis_muscle)[rl]$/i },
-  { id: 'bucinador', re: /^bucinator[rl]$/i },
-  { id: 'musculos-nariz', re: /^(procerus_muscle|nasalis_muscle|depressor_septi_nasi)[rl]$/i },
-  { id: 'musculos-olho', re: /^(superior|inferior|medial|lateral)_rectus_muscle[rl]$|^(superior|inferior)_oblique_muscle[rl]$|^trochlea_of_superior_oblique|^levator_palpebrae_superioris|^common_tendinous_ring|_tarsus[rl]$/i },
+  { id: 'mimica-olho-nariz', re: /part_of_orbicularis_oculi[rl]$|^corrugator_supercilii[rl]$|_tarsus[rl]$|^(procerus_muscle|nasalis_muscle|depressor_septi_nasi)[rl]$/i },
+  { id: 'mimica-boca', re: /^(orbicularis_oris_muscle|zygomaticus_major_muscle|zygomaticus_minor_muscle|risorius_muscle|levator_labii_superioris|levator_nasolabialis|levator_anguli_oris|depressor_labii_inferioris|depressor_anguli_oris|mentalis_muscle|bucinator)[rl]$/i },
+  { id: 'mastigacao', re: /^temporalis_muscle[rl]$|part_of_masseter[rl]$|pterygoid_muscle[rl]$/i },
+  { id: 'musculos-olho', re: /^(superior|inferior|medial|lateral)_rectus_muscle[rl]$|^(superior|inferior)_oblique_muscle[rl]$|^trochlea_of_superior_oblique|^levator_palpebrae_superioris|^common_tendinous_ring/i },
   { id: 'lingua', re: /glossus_muscle[rl]$/i },
   { id: 'faringe', re: /pharyngeal_constrictor[rl]$|^(stylopharyngeus|palatopharyngeus)_muscle[rl]$/i },
   { id: 'laringe', re: /arytenoid|cricothyroid/i },
-  { id: 'hioideos', re: /digastric|^(stylohyoid|mylohyoid|geniohyoid|thyrohyoid|sternohyoid|sternothyroid|omohyoid)_muscle/i },
-  { id: 'musculos-profundos-pescoco', re: /capitis_muscle[rl]$|^scalenus_|^longus_colli|^splenius_(capitis|cervicis|colli)/i },
+  { id: 'supra-hioideos', re: /digastric|^(stylohyoid|mylohyoid|geniohyoid)_muscle/i },
+  { id: 'infra-hioideos', re: /^(thyrohyoid|sternohyoid|sternothyroid|omohyoid)_muscle/i },
+  { id: 'suboccipitais', re: /^(rectus_posterior_(major|minor)_capitis|obliquus_(superior|inferior)_capitis)_muscle[rl]$/i },
+  { id: 'pre-vertebrais', re: /^(longus_colli|longus_capitis|rectus_anterior_capitis|rectus_lateralis_capitis)_muscle[rl]$/i },
+  { id: 'escalenos', re: /^scalenus_/i },
+  { id: 'esplenios', re: /^splenius_(capitis|cervicis|colli)/i },
 ];
 
 
