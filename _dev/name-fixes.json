@@ -1,4 +1,7 @@
 {
+  "m-multifidus-thoracis-muscle": { "de": "Músculo multífido do tórax", "para": "Músculos multífidos do tórax", "motivo": "Netter usa o plural" },
+  "m-multifidus-lumborum-muscle": { "de": "Músculo multífido do lombo", "para": "Músculos multífidos do lombo", "motivo": "Netter usa o plural" },
+  "m-multifidus-colli-muscle": { "de": "Músculo multífido do pescoço", "para": "Músculos multífidos do pescoço", "motivo": "Netter usa o plural" },
   "m-thyrohyoid-muscle": {
     "de": "Músculo tíreo-hióideo",
     "para": "Músculo tireo-hióideo",

@@ -20,6 +20,17 @@ Atualizado em 01/12/2026.
 - Músculos da orelha média: estapédio e tensor do tímpano
 - Abaixador do supercílio
 
+## Músculos do tronco
+- Semiespinal da cabeça
+- Músculos subcostais
+- Psoas menor
+- Cremaster
+- Puborretal (o levantador do ânus vem só com puboanal, pubococcígeo e iliococcígeo)
+- Músculos do períneo: bulboesponjoso, isquiocavernoso, transversos superficial e profundo do períneo,
+  esfíncter externo da uretra
+- Longuíssimo do lombo e intertransversários do tórax e do pescoço (só os laterais do lombo existem)
+- Bainha do músculo reto do abdome e fáscia toracolombar (existem como fáscia, mas ficam de fora para não cobrir os músculos)
+
 ## Ossos do crânio
 - Acidentes ósseos dos ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas):
   o modelo só traz marcações no frontal, parietal, occipital, temporal e esfenoide

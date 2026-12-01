@@ -282,12 +282,12 @@
  {
   "id": "m-psoas-major",
   "key": "Psoas_major",
-  "group": "psoas"
+  "group": "abdome-posterior"
  },
  {
   "id": "m-iliacus-muscle",
   "key": "Iliacus_muscle",
-  "group": "psoas"
+  "group": "abdome-posterior"
  },
  {
   "id": "m-hyoglossus-muscle",
@@ -622,17 +622,17 @@
  {
   "id": "m-interspinales-colli-muscles",
   "key": "Interspinales_colli_muscles",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-interspinales-thoracis-muscles",
   "key": "Interspinales_thoracis_muscles",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-interspinales-lumborum-muscles",
   "key": "Interspinales_lumborum_muscles",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-splenius-capitis-muscle",
@@ -647,57 +647,57 @@
  {
   "id": "m-ventral-parts-of-lateral-intertransversarii-lumborum-muscles",
   "key": "Ventral_parts_of_lateral_intertransversarii_lumborum_muscles",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-levator-scapulae",
   "key": "Levator_scapulae",
-  "group": "levantador-escapula"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-latissimus-dorsi-muscle",
   "key": "Latissimus_dorsi_muscle",
-  "group": "grande-dorsal"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-rhomboid-minor-muscle",
   "key": "Rhomboid_minor_muscle",
-  "group": "romboides"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-serratus-posterior-superior-muscle",
   "key": "Serratus_posterior_superior_muscle",
-  "group": "serratil-posterior"
+  "group": "dorso-intermedio"
  },
  {
   "id": "m-transverse-part-of-trapezius-muscle",
   "key": "Transverse_part_of_trapezius_muscle",
-  "group": "trapezio"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-ascending-part-of-trapezius-muscle",
   "key": "Ascending_part_of_trapezius_muscle",
-  "group": "trapezio"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-descending-part-of-trapezius-muscle",
   "key": "Descending_part_of_trapezius_muscle",
-  "group": "trapezio"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-serratus-posterior-inferior-muscle",
   "key": "Serratus_posterior_inferior_muscle",
-  "group": "serratil-posterior"
+  "group": "dorso-intermedio"
  },
  {
   "id": "m-rhomboid-major-muscle",
   "key": "Rhomboid_major_muscle",
-  "group": "romboides"
+  "group": "dorso-superficial"
  },
  {
   "id": "m-dorsal-parts-of-lateral-intertransversarii-lumborum-muscles",
   "key": "Dorsal_parts_of_lateral_intertransversarii_lumborum_muscles",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-brachialis-muscle",
@@ -967,67 +967,67 @@
  {
   "id": "m-diaphragm",
   "key": "Diaphragm",
-  "group": "diafragma"
+  "group": "torax-parede"
  },
  {
   "id": "m-subclavius-muscle",
   "key": "Subclavius_muscle",
-  "group": "subclavio"
+  "group": "torax-anterior"
  },
  {
   "id": "m-pectoralis-minor-muscle",
   "key": "Pectoralis_minor_muscle",
-  "group": "peitoral-menor"
+  "group": "torax-anterior"
  },
  {
   "id": "m-external-intercostal-muscles",
   "key": "External_intercostal_muscles",
-  "group": "intercostais"
+  "group": "torax-parede"
  },
  {
   "id": "m-serratus-anterior-muscle",
   "key": "Serratus_anterior_muscle",
-  "group": "serratil"
+  "group": "torax-anterior"
  },
  {
   "id": "m-clavicular-head-of-pectoralis-major-muscle",
   "key": "Clavicular_head_of_pectoralis_major_muscle",
-  "group": "peitoral"
+  "group": "torax-anterior"
  },
  {
   "id": "m-sternocostal-head-of-pectoralis-major-muscle",
   "key": "Sternocostal_head_of_pectoralis_major_muscle",
-  "group": "peitoral"
+  "group": "torax-anterior"
  },
  {
   "id": "m-abdominal-part-of-pectoralis-major-muscle",
   "key": "(Abdominal_part_of_pectoralis_major_muscle)",
-  "group": "peitoral"
+  "group": "torax-anterior"
  },
  {
   "id": "m-innermost-intercostal-muscles",
   "key": "Innermost_intercostal_muscles",
-  "group": "intercostais"
+  "group": "torax-parede"
  },
  {
   "id": "m-levatores-breves-costarum",
   "key": "Levatores_breves_costarum",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-levatores-longi-costarum",
   "key": "Levatores_longi_costarum",
-  "group": "transversoespinais"
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-internal-intercostal-muscles",
   "key": "Internal_intercostal_muscles",
-  "group": "intercostais"
+  "group": "torax-parede"
  },
  {
   "id": "m-transversus-thoracis-muscle",
   "key": "Transversus_thoracis_muscle",
-  "group": "intercostais"
+  "group": "torax-parede"
  },
  {
   "id": "m-rectus-lateralis-capitis-muscle",
@@ -1187,41 +1187,41 @@
  {
   "id": "m-external-abdominal-oblique-muscle",
   "key": "External_abdominal_oblique_muscle",
-  "group": "obliquo-externo"
+  "group": "abdome-anterolateral"
  },
  {
   "id": "m-inguinal-ligament",
   "key": "Inguinal_ligament",
-  "group": "obliquo-externo"
+  "group": "abdome-anterolateral"
  },
  {
   "id": "m-pyramidalis-muscle",
   "key": "Pyramidalis_muscle",
-  "group": "reto-abdome"
+  "group": "abdome-anterolateral"
  },
  {
   "id": "m-quadratus-lumborum-muscle",
   "key": "Quadratus_lumborum_muscle",
-  "group": "quadrado-lombar"
+  "group": "abdome-posterior"
  },
  {
   "id": "m-internal-abdominal-oblique-muscle",
   "key": "Internal_abdominal_oblique_muscle",
-  "group": "obliquo-interno"
+  "group": "abdome-anterolateral"
  },
  {
   "id": "m-linea-alba",
   "key": "Linea_alba",
-  "group": "reto-abdome"
+  "group": "abdome-anterolateral"
  },
  {
   "id": "m-rectus-abdominis-muscle",
   "key": "Rectus_abdominis_muscle",
-  "group": "reto-abdome"
+  "group": "abdome-anterolateral"
  },
  {
   "id": "m-transversus-abdominis-muscle",
   "key": "Transversus_abdominis_muscle",
-  "group": "transverso-abdome"
+  "group": "abdome-anterolateral"
  }
 ]

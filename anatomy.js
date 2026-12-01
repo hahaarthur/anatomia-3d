@@ -532,6 +532,19 @@ Object.assign(REGION_LABELS, {
   'cartilagens-laringe': 'Cartilagens da laringe', 'cartilagens-nariz': 'Cartilagens do nariz',
   'ramos-facial': 'Ramos do nervo facial (VII)', 'orgaos-tronco': 'Tronco (tórax, abdome e pelve)',
 });
+// músculos do tronco agrupados por região e camada (como no Netter)
+Object.assign(REGION_LABELS, {
+  'torax-anterior': 'Músculos da parede anterior do tórax (peitorais e serrátil)',
+  'torax-parede': 'Diafragma e músculos da parede torácica',
+  'abdome-anterolateral': 'Músculos da parede anterolateral do abdome',
+  'abdome-posterior': 'Músculos da parede posterior do abdome',
+  'dorso-superficial': 'Músculos superficiais do dorso',
+  'dorso-intermedio': 'Músculos intermédios do dorso (serráteis posteriores)',
+  'eretor-espinha': 'Músculos profundos do dorso: eretor da espinha',
+  transversoespinais: 'Músculos profundos do dorso: transversoespinais',
+  'dorso-profundo-curtos': 'Músculos profundos do dorso: interespinais, intertransversários e levantadores das costelas',
+  'assoalho-pelvico': 'Diafragma da pelve e esfíncter externo do ânus',
+});
 // órgãos que continuam como peça inteira (tórax, abdome e pelve) ganham um subtítulo próprio
 for (const p of PARTS) if (p.system === 'orgaos' && !p.region) p.region = 'orgaos-tronco';
 const SYSTEM_COLORS = { arterias: [0xc8232c], veias: [0x2f5fbf], nervos: [0xe8c33a], articulacoes: [0xb7cdd6],
