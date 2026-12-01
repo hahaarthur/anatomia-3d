@@ -1,5 +1,5 @@
-// Service worker: guarda o app no aparelho para abrir rápido e funcionar offline.
-const CACHE = 'anatomia-3d-v8';
+// Service worker: guarda o app no aparelho para abrir rÃ¡pido e funcionar offline.
+const CACHE = 'anatomia-3d-v9';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'anatomy.js', 'muscle-look.js', 'landmarks.js', 'organ-look.js', 'pecas.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -15,7 +15,7 @@ self.addEventListener('activate', (e) => {
 });
 
 // Rede primeiro; se cair, usa o cache. 'no-cache' faz o navegador sempre perguntar ao servidor
-// se há versão nova (o GitHub Pages manda guardar 10 min, e aí as atualizações não apareciam).
+// se hÃ¡ versÃ£o nova (o GitHub Pages manda guardar 10 min, e aÃ­ as atualizaÃ§Ãµes nÃ£o apareciam).
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(

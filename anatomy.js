@@ -692,6 +692,7 @@ export function buildParts(extra = {}) {
   const regions = new Set(extraDefs.map((d) => d.region));
   const PARTIAL = new Set(['orgaos']);
   const REPLACED = new Set(['encefalo']); // virou várias regiões (lobos, cerebelo, tronco...)
+  const SKIN_SHELL = new Set(['o-auricle', 'o-external-nose']);
   const keep = (d) => (PARTIAL.has(d.system) ? !regions.has(d.id) && !REPLACED.has(d.id) : !dynamic.has(d.system));
   const shown = new Set(SYSTEMS.map((s) => s.id)); // sistemas fora da lista (pele) não entram
   return [...PARTS.filter(keep), ...extraDefs].filter((d) => shown.has(d.system)).map((def) => {
@@ -703,7 +704,8 @@ export function buildParts(extra = {}) {
       roughness: bone ? 0.72 : def.system === 'orgaos' ? 0.42 : def.system === 'musculos' ? 0.55 : 0.6,
       metalness: 0,
       envMapIntensity: bone ? 0.9 : 0.7,
-      side: THREE.DoubleSide,
+      // nariz e orelha vêm da pele (casca com face de dentro): só a face de fora, senão a de dentro aparece em manchas
+      side: SKIN_SHELL.has(def.id) ? THREE.FrontSide : THREE.DoubleSide,
     });
     const group = new THREE.Group();
     group.name = def.id;

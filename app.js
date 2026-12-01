@@ -65,6 +65,7 @@ const extraParts = await fetch('models/parts-extra.json').then((r) => (r.ok ? r.
 const parts = buildParts(extraParts);
 parts.forEach((p) => scene.add(p.group));
 const sysById = Object.fromEntries(SYSTEMS.map((s) => [s.id, s]));
+if (new URLSearchParams(location.search).has('debug')) window.__dbg = { THREE, scene, camera, controls, parts, renderer };
 
 const state = {
   layers: Object.fromEntries(SYSTEMS.map((s) => [s.id, { visible: s.visible, opacity: s.opacity }])),

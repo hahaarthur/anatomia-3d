@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>registrar</title></head><body><pre id="log"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento: calcula o encaixe esquema->foto de todas as peças que ainda não têm (pecas/registro.json).
+import { casar } from './pecas-casar.js';
+import IDS from './pecas-ids.js';
+const get = async () => { try { const r = await fetch('../pecas/registro.json', { cache: 'no-store' }); return r.ok ? await r.json() : {}; } catch { return {}; } };
+for (const id of IDS) {
+  if ((await get())[id]) continue;
+  const T = await casar(id);
+  const reg = await get(); if (!reg[id]) { reg[id] = T; await fetch('../pecas/registro.json', { method: 'PUT', body: JSON.stringify(reg) }); }
+  log.textContent += `${id} c=${T.c}\n`;
+}
+log.textContent += 'fim'; window.done = true;
+</script></body></html>

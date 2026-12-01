@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>marcar</title>
+<style>html,body{margin:0;background:#fff}canvas{display:block}#info{display:none;position:fixed;left:0;bottom:0;font:11px monospace;background:#ffffffd0;max-width:100%}</style></head>
+<body><canvas id="cv"></canvas><div id="info"></div>
+<script type="module">
+// Ferramenta de desenvolvimento: marca onde cada número da legenda aponta na foto.
+// Mostra a foto com o esquema numerado encaixado por cima (pecas-casar.js); as coordenadas são passadas
+// em pixels da tela e salvas normalizadas (0..1 na foto) em pecas/marcas.json.
+import { casar } from './pecas-casar.js';
+const load = (u) => new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = er; i.src = u; });
+const get = async (p, d) => { try { const r = await fetch(p, { cache: 'no-store' }); return r.ok ? await r.json() : d; } catch { return d; } };
+const S = { z: 1, id: null, ph: null, dr: null, T: null, view: 'o', marcas: {}, reg: {}, U: null, k: 1, alpha: 0.75 };
+async function abrir(id, view = 'o') {
+  S.id = id; S.view = view;
+  [S.ph, S.dr] = await Promise.all([load(`bassett/${id}-foto.jpg`), load(`bassett/${id}-desenho.jpg`)]);
+  S.reg = await get('../pecas/registro.json', {}); S.marcas = await get('../pecas/marcas.json', {});
+  S.T = S.reg[id] ?? null;
+  if (!S.T) { S.T = await casar(id); S.reg[id] = S.T; await salvarReg(); }
+  draw();
+  return { id, T: S.T, n: (S.marcas[id] && Object.keys(S.marcas[id]).length) || 0 };
+}
+async function salvarReg() { const r = await get('../pecas/registro.json', {}); r[S.id] = S.T; S.reg = r; await fetch('../pecas/registro.json', { method: 'PUT', body: JSON.stringify(r) }); }
+function draw() {
+  const { ph, dr, T } = S, pr = ph.naturalHeight / ph.naturalWidth, dw = dr.naturalWidth, dh = dr.naturalHeight;
+  // caixa que cabe foto e esquema (em unidades da largura da foto: u, v*pr)
+  let x0 = 0, y0 = 0, x1 = 1, y1 = pr;
+  if (S.view !== 'p' && S.view !== 'c') { let u0 = T.bx, u1 = T.bx + T.ax * dw, v0 = T.by, v1 = T.by + T.ay * dh; if (T.rot) [u0, u1, v0, v1] = [1 - u1, 1 - u0, 1 - v1, 1 - v0]; x0 = Math.min(0, u0); y0 = Math.min(0, v0 * pr); x1 = Math.max(1, u1); y1 = Math.max(pr, v1 * pr); }
+  const maxW = innerWidth * S.z - (S.z > 1 ? 0 : 0), maxH = (innerHeight - 4) * S.z, k = Math.min(maxW / (x1 - x0), maxH / (y1 - y0));
+  S.U = { x0, y0 }; S.k = k;
+  cv.width = Math.round((x1 - x0) * k); cv.height = Math.round((y1 - y0) * k);
+  const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  const P = (u, v) => [(u - x0) * k, (v * pr - y0) * k]; // foto normalizada -> tela
+  S.P = P;
+  const [px, py] = P(0, 0);
+  if (S.view !== 'd') x.drawImage(ph, px, py, k, pr * k);
+  if (S.view === 'o' || S.view === 'd') {
+    x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = S.view === 'd' ? 1 : S.alpha;
+    if (T.rot) { const [ox, oy] = P(1, 1); x.translate(ox, oy); x.rotate(Math.PI); x.drawImage(dr, T.bx * k, T.by * pr * k, T.ax * dw * k, T.ay * dh * pr * k); }
+    else { const [qx, qy] = P(T.bx, T.by); x.drawImage(dr, qx, qy, T.ax * dw * k, T.ay * dh * pr * k); }
+    x.restore();
+  }
+  if (S.view === 'c' || S.view === 'o') {
+    for (const [n, pts] of Object.entries(S.marcas[S.id] || {})) for (const [u, v] of pts) {
+      const [X, Y] = P(u, v); const r = 7;
+      x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = S.view === 'c' ? '#ff7a1a' : '#00c8ff'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#000'; x.stroke();
+      x.fillStyle = '#000'; x.font = 'bold 9px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, X, Y + 0.5);
+    }
+  }
+  info.textContent = `${S.id} vista=${S.view} T.c=${S.T.c ?? ''}`;
+}
+// pts: { n: [[sx, sy], ...] } em pixels da tela; acrescenta/substitui esses números
+async function marcar(pts, replaceAll = false) {
+  const pr = S.ph.naturalHeight / S.ph.naturalWidth, m = replaceAll ? {} : { ...(S.marcas[S.id] || {}) };
+  for (const [n, list] of Object.entries(pts)) {
+    if (list === null) { delete m[n]; continue; }
+    m[n] = (Array.isArray(list[0]) ? list : [list]).map(([sx, sy]) => [+((sx + scrollX) / S.k + S.U.x0).toFixed(4), +(((sy + scrollY) / S.k + S.U.y0) / pr).toFixed(4)]);
+  }
+  S.marcas = await get('../pecas/marcas.json', {}); S.marcas[S.id] = m;
+  await fetch('../pecas/marcas.json', { method: 'PUT', body: JSON.stringify(S.marcas) });
+  draw(); return Object.keys(m).length;
+}
+// ajuste manual do encaixe: desloca (px da tela) e escala (em torno do centro da foto)
+async function ajustar(dx = 0, dy = 0, esc = 1, escY = esc) {
+  const pr = S.ph.naturalHeight / S.ph.naturalWidth, T = S.T;
+  T.bx = 0.5 - (0.5 - T.bx) * esc + dx / S.k; T.by = 0.5 - (0.5 - T.by) * escY + dy / S.k / pr; T.ax *= esc; T.ay *= escY; T.c = 'manual';
+  S.reg[S.id] = T; await salvarReg(); draw();
+}
+async function girar() { S.T.rot = !S.T.rot; S.T.c = "manual"; await salvarReg(); draw(); }
+const ver = (v, a, z) => { S.view = v; if (a) S.alpha = a; if (z) S.z = z; draw(); };
+Object.assign(window, { abrir, marcar, ajustar, ver, girar, S });
+const q = new URLSearchParams(location.search);
+if (q.get('id')) abrir(q.get('id'), q.get('v') || 'o').then((r) => { window.pronto = r; });
+</script></body></html>
