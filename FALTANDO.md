@@ -31,6 +31,14 @@ Atualizado em 01/12/2026.
 - Longuíssimo do lombo e intertransversários do tórax e do pescoço (só os laterais do lombo existem)
 - Bainha do músculo reto do abdome e fáscia toracolombar (existem como fáscia, mas ficam de fora para não cobrir os músculos)
 
+## Músculos dos membros
+- Palmar curto
+- Articular do joelho e articular do cotovelo
+- Ligamento da patela e tendão do quadríceps (só o tendão do calcâneo e o do extensor longo dos dedos existem)
+- Aponeurose do bíceps braquial
+- Retináculos dos flexores e extensores (punho e tornozelo), fáscia lata e fáscia da perna: existem como fáscia,
+  mas ficam de fora para não cobrir os músculos
+
 ## Ossos do crânio
 - Acidentes ósseos dos ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas):
   o modelo só traz marcações no frontal, parietal, occipital, temporal e esfenoide

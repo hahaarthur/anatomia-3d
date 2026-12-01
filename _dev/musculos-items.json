@@ -2,282 +2,287 @@
  {
   "id": "m-gluteus-medius-muscle",
   "key": "Gluteus_medius_muscle",
-  "group": "gluteo-medio"
+  "group": "regiao-glutea"
+ },
+ {
+  "id": "m-tensor-fasciae-latae",
+  "key": "Tensor_fasciae_latae",
+  "group": "regiao-glutea"
  },
  {
   "id": "m-iliotibial-tract",
   "key": "Iliotibial_tract",
-  "group": "tensor-fascia-lata"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-gluteus-maximus-muscle",
   "key": "Gluteus_maximus_muscle",
-  "group": "gluteo"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-gluteus-minimus-muscle",
   "key": "Gluteus_minimus_muscle",
-  "group": "gluteo-minimo"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-fibularis-tertius-muscle",
   "key": "Fibularis_tertius_muscle",
-  "group": "extensor-longo-dedos"
+  "group": "perna-anterior"
  },
  {
   "id": "m-extensor-digitorum-longus",
   "key": "Extensor_digitorum_longus",
-  "group": "extensor-longo-dedos"
+  "group": "perna-anterior"
  },
  {
   "id": "m-tendon-of-extensor-digitorum-longus",
   "key": "Tendon_of_extensor_digitorum_longus",
-  "group": "extensor-longo-dedos"
+  "group": "perna-anterior"
  },
  {
   "id": "m-extensor-hallucis-longus",
   "key": "Extensor_hallucis_longus",
-  "group": "extensor-longo-halux"
+  "group": "perna-anterior"
  },
  {
   "id": "m-tibialis-anterior-muscle",
   "key": "Tibialis_anterior_muscle",
-  "group": "tibial-anterior"
+  "group": "perna-anterior"
  },
  {
   "id": "m-flexor-digitorum-brevis",
   "key": "Flexor_digitorum_brevis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-plantar-interossei-muscles",
   "key": "Plantar_interossei_muscles",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-medial-head-of-flexor-hallucis-brevis",
   "key": "Medial_head_of_flexor_hallucis_brevis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-lateral-head-of-flexor-hallucis-brevis",
   "key": "Lateral_head_of_flexor_hallucis_brevis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-flexor-digiti-minimi-of-foot",
   "key": "Flexor_digiti_minimi_of_foot",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-abductor-digiti-minimi-of-foot",
   "key": "Abductor_digiti_minimi_of_foot",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-abductor-hallucis",
   "key": "Abductor_hallucis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-extensor-hallucis-brevis",
   "key": "Extensor_hallucis_brevis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-dorsal-interossei-muscles-of-foot",
   "key": "Dorsal_interossei_muscles_of_foot",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-transverse-head-of-adductor-hallucis",
   "key": "Transverse_head_of_adductor_hallucis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-oblique-head-of-adductor-hallucis",
   "key": "Oblique_head_of_adductor_hallucis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-quadratus-plantae-muscle",
   "key": "Quadratus_plantae_muscle",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-opponens-digiti-minimi-muscle-of-foot",
   "key": "(Opponens_digiti_minimi_muscle_of_foot)",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-lumbrical-muscles-of-foot",
   "key": "Lumbrical_muscles_of_foot",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-extensor-digitorum-brevis",
   "key": "Extensor_digitorum_brevis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-adductor-brevis",
   "key": "Adductor_brevis",
-  "group": "adutores"
+  "group": "coxa-medial"
  },
  {
   "id": "m-adductor-longus",
   "key": "Adductor_longus",
-  "group": "adutores"
+  "group": "coxa-medial"
  },
  {
   "id": "m-gracilis-muscle",
   "key": "Gracilis_muscle",
-  "group": "gracil"
+  "group": "coxa-medial"
  },
  {
   "id": "m-pectineus-muscle",
   "key": "Pectineus_muscle",
-  "group": "adutores"
+  "group": "coxa-medial"
  },
  {
   "id": "m-adductor-magnus",
   "key": "Adductor_magnus",
-  "group": "adutores"
+  "group": "coxa-medial"
  },
  {
   "id": "m-adductor-minimus",
   "key": "(Adductor_minimus)",
-  "group": "adutores"
+  "group": "coxa-medial"
  },
  {
   "id": "m-obturator-externus",
   "key": "Obturator_externus",
-  "group": "rotadores-quadril"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-fibularis-longus-muscle",
   "key": "Fibularis_longus_muscle",
-  "group": "fibulares"
+  "group": "perna-lateral"
  },
  {
   "id": "m-fibularis-brevis-muscle",
   "key": "Fibularis_brevis_muscle",
-  "group": "fibulares"
+  "group": "perna-lateral"
  },
  {
   "id": "m-short-head-of-biceps-femoris",
   "key": "Short_head_of_biceps_femoris",
-  "group": "biceps-femoral"
+  "group": "coxa-posterior"
  },
  {
   "id": "m-semitendinosus-muscle",
   "key": "Semitendinosus_muscle",
-  "group": "semitendinoso"
+  "group": "coxa-posterior"
  },
  {
   "id": "m-semimembranosus-muscle",
   "key": "Semimembranosus_muscle",
-  "group": "semimembranoso"
+  "group": "coxa-posterior"
  },
  {
   "id": "m-long-head-of-biceps-femoris",
   "key": "Long_head_of_biceps_femoris",
-  "group": "biceps-femoral"
+  "group": "coxa-posterior"
  },
  {
   "id": "m-lateral-head-of-gastrocnemius",
   "key": "Lateral_head_of_gastrocnemius",
-  "group": "gastrocnemio"
+  "group": "perna-posterior-superficial"
  },
  {
   "id": "m-soleus-muscle",
   "key": "Soleus_muscle",
-  "group": "soleo"
+  "group": "perna-posterior-superficial"
  },
  {
   "id": "m-plantaris-muscle",
   "key": "Plantaris_muscle",
-  "group": "plantar"
+  "group": "perna-posterior-superficial"
  },
  {
   "id": "m-medial-head-of-gastrocnemius",
   "key": "Medial_head_of_gastrocnemius",
-  "group": "gastrocnemio"
+  "group": "perna-posterior-superficial"
  },
  {
   "id": "m-calcaneal-tendon",
   "key": "Calcaneal_tendon",
-  "group": "soleo"
+  "group": "perna-posterior-superficial"
  },
  {
   "id": "m-popliteus-muscle",
   "key": "Popliteus_muscle",
-  "group": "popliteo"
+  "group": "perna-posterior-profundo"
  },
  {
   "id": "m-tibialis-posterior-muscle",
   "key": "Tibialis_posterior_muscle",
-  "group": "tibial-posterior"
+  "group": "perna-posterior-profundo"
  },
  {
   "id": "m-flexor-digitorum-longus",
   "key": "Flexor_digitorum_longus",
-  "group": "flexor-longo-dedos"
+  "group": "perna-posterior-profundo"
  },
  {
   "id": "m-flexor-hallucis-longus",
   "key": "Flexor_hallucis_longus",
-  "group": "flexor-longo-halux"
+  "group": "perna-posterior-profundo"
  },
  {
   "id": "m-superior-gemellus-muscle",
   "key": "Superior_gemellus_muscle",
-  "group": "rotadores-quadril"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-inferior-gemellus-muscle",
   "key": "Inferior_gemellus_muscle",
-  "group": "rotadores-quadril"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-obturator-internus",
   "key": "Obturator_internus",
-  "group": "rotadores-quadril"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-quadratus-femoris-muscle",
   "key": "Quadratus_femoris_muscle",
-  "group": "rotadores-quadril"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-piriformis-muscle",
   "key": "Piriformis_muscle",
-  "group": "rotadores-quadril"
+  "group": "regiao-glutea"
  },
  {
   "id": "m-vastus-medialis-muscle",
   "key": "Vastus_medialis_muscle",
-  "group": "quadriceps"
+  "group": "coxa-anterior"
  },
  {
   "id": "m-vastus-lateralis-muscle",
   "key": "Vastus_lateralis_muscle",
-  "group": "quadriceps"
+  "group": "coxa-anterior"
  },
  {
   "id": "m-sartorius-muscle",
   "key": "Sartorius_muscle",
-  "group": "sartorio"
+  "group": "coxa-anterior"
  },
  {
   "id": "m-rectus-femoris-muscle",
   "key": "Rectus_femoris_muscle",
-  "group": "quadriceps"
+  "group": "coxa-anterior"
  },
  {
   "id": "m-vastus-intermedius-muscle",
   "key": "Vastus_intermedius_muscle",
-  "group": "quadriceps"
+  "group": "coxa-anterior"
  },
  {
   "id": "m-psoas-major",
@@ -702,267 +707,267 @@
  {
   "id": "m-brachialis-muscle",
   "key": "Brachialis_muscle",
-  "group": "braquial"
+  "group": "braco-anterior"
  },
  {
   "id": "m-short-head-of-biceps-brachii",
   "key": "Short_head_of_biceps_brachii",
-  "group": "biceps"
+  "group": "braco-anterior"
  },
  {
   "id": "m-long-head-of-biceps-brachii",
   "key": "Long_head_of_biceps_brachii",
-  "group": "biceps"
+  "group": "braco-anterior"
  },
  {
   "id": "m-coracobrachialis-muscle",
   "key": "Coracobrachialis_muscle",
-  "group": "coracobraquial"
+  "group": "braco-anterior"
  },
  {
   "id": "m-flexor-digitorum-profundus",
   "key": "Flexor_digitorum_profundus",
-  "group": "flexor-profundo-dedos"
+  "group": "antebraco-anterior-profundo"
  },
  {
   "id": "m-pronator-quadratus",
   "key": "Pronator_quadratus",
-  "group": "pronador-quadrado"
+  "group": "antebraco-anterior-profundo"
  },
  {
   "id": "m-flexor-pollicis-longus",
   "key": "Flexor_pollicis_longus",
-  "group": "flexor-longo-polegar"
+  "group": "antebraco-anterior-profundo"
  },
  {
   "id": "m-humeral-head-of-flexor-carpi-ulnaris",
   "key": "Humeral_head_of_flexor_carpi_ulnaris",
-  "group": "flexor-ulnar-carpo"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-humero-ulnar-head-of-flexor-digitorum-superficialis",
   "key": "Humero-ulnar_head_of_flexor_digitorum_superficialis",
-  "group": "flexor-superficial-dedos"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-superficial-head-of-pronator-teres",
   "key": "Superficial_head_of_pronator_teres",
-  "group": "pronador-redondo"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-radial-head-of-flexor-digitorum-superficialis",
   "key": "Radial_head_of_flexor_digitorum_superficialis",
-  "group": "flexor-superficial-dedos"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-deep-head-of-pronator-teres",
   "key": "Deep_head_of_pronator_teres",
-  "group": "pronador-redondo"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-palmaris-longus-muscle",
   "key": "Palmaris_longus_muscle",
-  "group": "palmar-longo"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-flexor-carpi-radialis",
   "key": "Flexor_carpi_radialis",
-  "group": "flexor-radial-carpo"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-ulnar-head-of-flexor-carpi-ulnaris",
   "key": "Ulnar_head_of_flexor_carpi_ulnaris",
-  "group": "flexor-ulnar-carpo"
+  "group": "antebraco-anterior-superficial"
  },
  {
   "id": "m-anconeus-muscle",
   "key": "Anconeus_muscle",
-  "group": "anconeo"
+  "group": "braco-posterior"
  },
  {
   "id": "m-extensor-carpi-radialis-brevis",
   "key": "Extensor_carpi_radialis_brevis",
-  "group": "extensor-radial-carpo"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-humeral-head-of-extensor-carpi-ulnaris",
   "key": "Humeral_head_of_extensor_carpi_ulnaris",
-  "group": "extensor-ulnar-carpo"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-extensor-carpi-radialis-longus",
   "key": "Extensor_carpi_radialis_longus",
-  "group": "extensor-radial-carpo"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-extensor-digiti-minimi",
   "key": "Extensor_digiti_minimi",
-  "group": "extensor-dedos"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-ulnar-head-of-extensor-carpi-ulnaris",
   "key": "Ulnar_head_of_extensor_carpi_ulnaris",
-  "group": "extensor-ulnar-carpo"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-brachioradialis-muscle",
   "key": "Brachioradialis_muscle",
-  "group": "braquiorradial"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-extensor-digitorum",
   "key": "Extensor_digitorum",
-  "group": "extensor-dedos"
+  "group": "antebraco-posterior-superficial"
  },
  {
   "id": "m-extensor-pollicis-longus",
   "key": "Extensor_pollicis_longus",
-  "group": "musculos-polegar"
+  "group": "antebraco-posterior-profundo"
  },
  {
   "id": "m-extensor-indicis",
   "key": "Extensor_indicis",
-  "group": "musculos-polegar"
+  "group": "antebraco-posterior-profundo"
  },
  {
   "id": "m-extensor-pollicis-brevis",
   "key": "Extensor_pollicis_brevis",
-  "group": "musculos-polegar"
+  "group": "antebraco-posterior-profundo"
  },
  {
   "id": "m-abductor-pollicis-longus",
   "key": "Abductor_pollicis_longus",
-  "group": "musculos-polegar"
+  "group": "antebraco-posterior-profundo"
  },
  {
   "id": "m-supinator",
   "key": "Supinator",
-  "group": "supinador"
+  "group": "antebraco-posterior-profundo"
  },
  {
   "id": "m-supraspinatus-muscle",
   "key": "Supraspinatus_muscle",
-  "group": "supraespinal"
+  "group": "ombro"
  },
  {
   "id": "m-subscapularis-muscle",
   "key": "Subscapularis_muscle",
-  "group": "subescapular"
+  "group": "ombro"
  },
  {
   "id": "m-teres-minor-muscle",
   "key": "Teres_minor_muscle",
-  "group": "redondo-menor"
+  "group": "ombro"
  },
  {
   "id": "m-infraspinatus-muscle",
   "key": "Infraspinatus_muscle",
-  "group": "infraespinal"
+  "group": "ombro"
  },
  {
   "id": "m-clavicular-part-of-deltoid-muscle",
   "key": "Clavicular_part_of_deltoid_muscle",
-  "group": "deltoide"
+  "group": "ombro"
  },
  {
   "id": "m-scapular-spinal-part-of-deltoid-muscle",
   "key": "Scapular_spinal_part_of_deltoid_muscle",
-  "group": "deltoide"
+  "group": "ombro"
  },
  {
   "id": "m-acromial-part-of-deltoid-muscle",
   "key": "Acromial_part_of_deltoid_muscle",
-  "group": "deltoide"
+  "group": "ombro"
  },
  {
   "id": "m-teres-major-muscle",
   "key": "Teres_major_muscle",
-  "group": "redondo-maior"
+  "group": "ombro"
  },
  {
   "id": "m-palmar-interossei-muscles",
   "key": "Palmar_interossei_muscles",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-abductor-digiti-minimi-of-hand",
   "key": "Abductor_digiti_minimi_of_hand",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-superficial-head-of-flexor-pollicis-brevis",
   "key": "Superficial_head_of_flexor_pollicis_brevis",
-  "group": "tenares"
+  "group": "mao"
  },
  {
   "id": "m-flexor-digiti-minimi-of-hand",
   "key": "Flexor_digiti_minimi_of_hand",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-opponens-pollicis-muscle",
   "key": "Opponens_pollicis_muscle",
-  "group": "tenares"
+  "group": "mao"
  },
  {
   "id": "m-lumbrical-muscles-of-hand",
   "key": "Lumbrical_muscles_of_hand",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-deep-head-of-flexor-pollicis-brevis",
   "key": "Deep_head_of_flexor_pollicis_brevis",
-  "group": "tenares"
+  "group": "mao"
  },
  {
   "id": "m-oblique-head-of-adductor-pollicis",
   "key": "Oblique_head_of_adductor_pollicis",
-  "group": "tenares"
+  "group": "mao"
  },
  {
   "id": "m-transverse-head-of-adductor-pollicis",
   "key": "Transverse_head_of_adductor_pollicis",
-  "group": "tenares"
+  "group": "mao"
  },
  {
   "id": "m-opponens-digiti-minimi-muscle-of-hand",
   "key": "Opponens_digiti_minimi_muscle_of_hand",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-abductor-pollicis-brevis",
   "key": "Abductor_pollicis_brevis",
-  "group": "tenares"
+  "group": "mao"
  },
  {
   "id": "m-dorsal-interossei-muscles-of-hand",
   "key": "Dorsal_interossei_muscles_of_hand",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-medial-head-of-triceps-brachii",
   "key": "Medial_head_of_triceps_brachii",
-  "group": "triceps"
+  "group": "braco-posterior"
  },
  {
   "id": "m-lateral-head-of-triceps-brachii",
   "key": "Lateral_head_of_triceps_brachii",
-  "group": "triceps"
+  "group": "braco-posterior"
  },
  {
   "id": "m-long-head-of-triceps-brachii",
   "key": "Long_head_of_triceps_brachii",
-  "group": "triceps"
+  "group": "braco-posterior"
  },
  {
   "id": "m-palmar-aponeurosis",
   "key": "Palmar_aponeurosis",
-  "group": "musculos-mao"
+  "group": "mao"
  },
  {
   "id": "m-plantar-aponeurosis",
   "key": "Plantar_aponeurosis",
-  "group": "musculos-pe"
+  "group": "pe"
  },
  {
   "id": "m-diaphragm",

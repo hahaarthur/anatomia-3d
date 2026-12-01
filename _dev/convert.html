@@ -198,7 +198,7 @@ const isHeadViscus = (n) => G.HEAD_VISCERA_GROUPS.some((g) => g.re.test(n));
 const JOBS = {
   pele: [{ file: 'Regions_of_human_body100.fbx', groups: [{ id: 'pele', re: /./ }], accept: (n) => !/hair|eyelash/i.test(n) }],
   esqueleto: [{ file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS }],
-  musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
+  musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia(?!e_latae)|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
   orgaos: [
     { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS, accept: (n) => !isHeadViscus(n) && !/pleura|omentum/i.test(n), perItem: 'o', keepSide: true },
     // cabeça e sistema nervoso central: cada estrutura separada, com a região como subtítulo

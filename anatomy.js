@@ -562,6 +562,26 @@ Object.assign(REGION_LABELS, {
   'dorso-profundo-curtos': 'Músculos profundos do dorso: interespinais, intertransversários e levantadores das costelas',
   'assoalho-pelvico': 'Diafragma da pelve e esfíncter externo do ânus',
 });
+// músculos dos membros agrupados por região e compartimento (como no Netter)
+Object.assign(REGION_LABELS, {
+  ombro: 'Membro superior: ombro (deltoide e manguito rotador)',
+  'braco-anterior': 'Membro superior: braço, compartimento anterior (flexores)',
+  'braco-posterior': 'Membro superior: braço, compartimento posterior (extensores)',
+  'antebraco-anterior-superficial': 'Membro superior: antebraço anterior, camada superficial',
+  'antebraco-anterior-profundo': 'Membro superior: antebraço anterior, camada profunda',
+  'antebraco-posterior-superficial': 'Membro superior: antebraço posterior, camada superficial',
+  'antebraco-posterior-profundo': 'Membro superior: antebraço posterior, camada profunda',
+  mao: 'Membro superior: mão (tênares, hipotênares, lumbricais e interósseos)',
+  'regiao-glutea': 'Membro inferior: região glútea (glúteos, tensor da fáscia lata e rotadores laterais)',
+  'coxa-anterior': 'Membro inferior: coxa, compartimento anterior',
+  'coxa-medial': 'Membro inferior: coxa, compartimento medial (adutores)',
+  'coxa-posterior': 'Membro inferior: coxa, compartimento posterior (isquiotibiais)',
+  'perna-anterior': 'Membro inferior: perna, compartimento anterior',
+  'perna-lateral': 'Membro inferior: perna, compartimento lateral (fibulares)',
+  'perna-posterior-superficial': 'Membro inferior: perna posterior, camada superficial (tríceps sural)',
+  'perna-posterior-profundo': 'Membro inferior: perna posterior, camada profunda',
+  pe: 'Membro inferior: pé',
+});
 // órgãos do tronco: cada estrutura separada (lobos, segmentos, câmaras, valvas...), a região vira subtítulo
 Object.assign(REGION_LABELS, {
   pulmoes: 'Pulmões (lobos)', bronquios: 'Traqueia e árvore brônquica', coracao: 'Coração (câmaras, valvas e músculos papilares)',
