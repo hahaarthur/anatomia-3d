@@ -134,13 +134,15 @@ function trimCover(keep, trim) {
 // ---------- Conversão: várias fontes -> um GLB por camada ----------
 // Nome-base de um objeto: sem o sufixo de lado (r/l) e sem Left_/Right_ (os dois lados viram uma estrutura só)
 const baseName = (n) => n.replace(/^(Left|Right)_/i, '').replace(/([a-z)\]*])[rl]$/, '$1');
+// só tira o sufixo r/l (os dois rins viram um); Liver/Gallbladder/Bladder terminam em "r" de verdade
+const sideless = (n) => (/^(liver|gallbladder|urinary_bladder)$/i.test(n) ? n : n.replace(/([a-z)\]*])[rl]$/, '$1'));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // o Z-Anatomy tem dois objetos para a mesma estrutura em alguns casos
 const ID_ALIAS = { 'o-central-canal': 'o-central-cana', 'a-insular-branches-of-middle-cerebral-artery-m2-segment': 'a-insular-branches-of-middle-cerebral-artery-m2' };
 
 async function convert(layer, sources) {
   const acc = new Map(); const items = new Map();
-  for (const { file, groups, accept = () => true, perItem } of sources) {
+  for (const { file, groups, accept = () => true, perItem, keepSide } of sources) {
     const fbx = await load(file);
     const unmatched = new Set(); const W = new THREE.Matrix4();
     fbx.traverse((o) => {
@@ -150,7 +152,8 @@ async function convert(layer, sources) {
       // perItem: cada vaso vira uma estrutura própria; o grupo vira só o subtítulo da lista
       let id = gr.id;
       if (perItem) {
-        const key = baseName(o.name); id = `${perItem}-${slug(key)}`;
+        // keepSide: órgãos com lado próprio (ventrículo esquerdo ≠ direito) não juntam Left_/Right_
+        const key = keepSide ? sideless(o.name) : baseName(o.name); id = `${perItem}-${slug(key)}`;
         id = ID_ALIAS[id] || id; // objetos duplicados no Z-Anatomy viram uma estrutura só
         if (!items.has(id)) items.set(id, { id, key, group: gr.id });
       }
@@ -197,12 +200,12 @@ const JOBS = {
   esqueleto: [{ file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS }],
   musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
   orgaos: [
-    { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS, accept: (n) => !isHeadViscus(n) && !/pleura|omentum/i.test(n) },
+    { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS, accept: (n) => !isHeadViscus(n) && !/pleura|omentum/i.test(n), perItem: 'o', keepSide: true },
     // cabeça e sistema nervoso central: cada estrutura separada, com a região como subtítulo
     { file: 'VisceralSystem100.fbx', groups: G.HEAD_VISCERA_GROUPS, accept: isHeadViscus, perItem: 'o' },
     { file: 'SkeletalSystem100.fbx', groups: G.HEAD_CARTILAGE_GROUPS, accept: (n) => G.HEAD_CARTILAGE_GROUPS.some((g) => g.re.test(n)), perItem: 'o' },
     { file: 'NervousSystem100.fbx', groups: [...G.CNS_GROUPS, { id: 'encefalo', re: /./ }], accept: (n) => !isNerve(n) && !/falx|tentorium|dura/i.test(n), perItem: 'o' },
-    { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n) },
+    { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n), perItem: 'o', keepSide: true },
   ],
   nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS, perItem: 'n' }],
   articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS, perItem: 'j' }],

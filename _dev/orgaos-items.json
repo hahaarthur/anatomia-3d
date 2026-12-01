@@ -1,5 +1,390 @@
 [
  {
+  "id": "o-liver",
+  "key": "Liver",
+  "group": "figado"
+ },
+ {
+  "id": "o-papillary-processj",
+  "key": "Papillary_processj",
+  "group": "figado"
+ },
+ {
+  "id": "o-left-medial-segment-of-liver-iv",
+  "key": "Left_medial_segment_of_liver_(IV)",
+  "group": "figado"
+ },
+ {
+  "id": "o-left-anterior-lateral-segment-of-liver-iii",
+  "key": "Left_anterior_lateral_segment_of_liver_(III)",
+  "group": "figado"
+ },
+ {
+  "id": "o-posterior-lateral-segment-of-liver-vii",
+  "key": "Posterior_lateral_segment_of_liver_(VII)",
+  "group": "figado"
+ },
+ {
+  "id": "o-posterior-segment-of-liver-i",
+  "key": "Posterior_segment_of_liver_(I)",
+  "group": "figado"
+ },
+ {
+  "id": "o-anterior-medial-segment-of-liver-v",
+  "key": "Anterior_medial_segment_of_liver_(V)",
+  "group": "figado"
+ },
+ {
+  "id": "o-left-posterior-lateral-segment-of-liver-ii",
+  "key": "Left_posterior_lateral_segment_of_liver_(II)",
+  "group": "figado"
+ },
+ {
+  "id": "o-posterior-medial-segment-of-liver-viii",
+  "key": "Posterior_medial_segment_of_liver_(VIII)",
+  "group": "figado"
+ },
+ {
+  "id": "o-anterior-lateral-segment-of-liver-vi",
+  "key": "Anterior_lateral_segment_of_liver_(VI)",
+  "group": "figado"
+ },
+ {
+  "id": "o-bile-duct",
+  "key": "Bile_duct",
+  "group": "vesicula"
+ },
+ {
+  "id": "o-gallbladder",
+  "key": "Gallbladder",
+  "group": "vesicula"
+ },
+ {
+  "id": "o-pancreas",
+  "key": "Pancreas",
+  "group": "pancreas"
+ },
+ {
+  "id": "o-pancreatic-duct",
+  "key": "Pancreatic_duct",
+  "group": "pancreas"
+ },
+ {
+  "id": "o-accessory-pancreatic-duct",
+  "key": "Accessory_pancreatic_duct",
+  "group": "pancreas"
+ },
+ {
+  "id": "o-jejunum",
+  "key": "Jejunum",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-duodenum",
+  "key": "Duodenum",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-stomach",
+  "key": "Stomach",
+  "group": "estomago"
+ },
+ {
+  "id": "o-ascending-colon",
+  "key": "Ascending_colon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-sigmoid-colon",
+  "key": "Sigmoid_colon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-descending-colon",
+  "key": "Descending_colon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-transverse-colon",
+  "key": "Transverse_colon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-vermiform-appendix",
+  "key": "Vermiform_appendix",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-omental-taenia",
+  "key": "Omental_taenia",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-free-taenia",
+  "key": "Free_taenia",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-mesocolic-taenia",
+  "key": "Mesocolic_taenia",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-oesophagus",
+  "key": "Oesophagus",
+  "group": "esofago"
+ },
+ {
+  "id": "o-mesocolon",
+  "key": "Mesocolon",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-meso-appendix",
+  "key": "Meso-appendix",
+  "group": "intestinos"
+ },
+ {
+  "id": "o-renal-pelvis",
+  "key": "Renal_pelvis",
+  "group": "rins"
+ },
+ {
+  "id": "o-kidney",
+  "key": "Kidney",
+  "group": "rins"
+ },
+ {
+  "id": "o-ureter",
+  "key": "Ureter",
+  "group": "rins"
+ },
+ {
+  "id": "o-urethra",
+  "key": "Urethra",
+  "group": "bexiga"
+ },
+ {
+  "id": "o-urinary-bladder",
+  "key": "Urinary_bladder",
+  "group": "bexiga"
+ },
+ {
+  "id": "o-corpus-spongiosum-of-penis",
+  "key": "Corpus_spongiosum_of_penis",
+  "group": "genitais"
+ },
+ {
+  "id": "o-corpus-cavernosum-of-penis",
+  "key": "Corpus_cavernosum_of_penis",
+  "group": "genitais"
+ },
+ {
+  "id": "o-glans-penis",
+  "key": "Glans_penis",
+  "group": "genitais"
+ },
+ {
+  "id": "o-ductus-deferens",
+  "key": "Ductus_deferens",
+  "group": "genitais"
+ },
+ {
+  "id": "o-testis",
+  "key": "Testis",
+  "group": "genitais"
+ },
+ {
+  "id": "o-epididymis",
+  "key": "Epididymis",
+  "group": "genitais"
+ },
+ {
+  "id": "o-ejaculatory-duct",
+  "key": "Ejaculatory_duct",
+  "group": "genitais"
+ },
+ {
+  "id": "o-seminal-gland",
+  "key": "Seminal_gland",
+  "group": "genitais"
+ },
+ {
+  "id": "o-prostate",
+  "key": "Prostate",
+  "group": "genitais"
+ },
+ {
+  "id": "o-right-main-bronchus",
+  "key": "Right_main_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-intermediate-bronchus",
+  "key": "Intermediate_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-right-inferior-lobar-bronchus",
+  "key": "Right_inferior_lobar_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-lateral-basal-segmental-bronchus-of-right-lung-bix",
+  "key": "Lateral_basal_segmental_bronchus_of_right_lung_(BIX)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-superior-segmental-bronchus-of-right-lung-bvi",
+  "key": "Superior_segmental_bronchus_of_right_lung_(BVI)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-posterior-basal-segmental-bronchus-of-right-lung-bx",
+  "key": "Posterior_basal_segmental_bronchus_of_right_lung_(BX)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-medial-basal-segmental-bronchus-of-right-lung-bvii",
+  "key": "Medial_basal_segmental_bronchus_of_right_lung_(BVII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-anterior-basal-segmental-bronchus-of-right-lung-bviii",
+  "key": "Anterior_basal_segmental_bronchus_of_right_lung_(BVIII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-middle-lobar-bronchus",
+  "key": "Middle_lobar_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-medial-segmental-bronchus-of-right-lung-bv",
+  "key": "Medial_segmental_bronchus_of_right_lung_(BV)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-lateral-segmental-bronchus-of-right-lung-biv",
+  "key": "Lateral_segmental_bronchus_of_right_lung_(BIV)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-right-superior-lobar-bronchus",
+  "key": "Right_superior_lobar_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-apical-segmental-bronchus-of-right-lung-bi",
+  "key": "Apical_segmental_bronchus_of_right_lung_(BI)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-anterior-segmental-bronchus-of-right-lung-biii",
+  "key": "Anterior_segmental_bronchus_of_right_lung_(BIII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-posterior-segmental-bronchus-of-right-lung-bii",
+  "key": "Posterior_segmental_bronchus_of_right_lung_(BII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-left-main-bronchus",
+  "key": "Left_main_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-left-superior-lobar-bronchus",
+  "key": "Left_superior_lobar_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-anterior-segmental-bronchus-of-left-lung-biii",
+  "key": "Anterior_segmental_bronchus_of_left_lung_(BIII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-inferior-lingular-segmental-bronchus-of-left-lung-bv",
+  "key": "Inferior_lingular_segmental_bronchus_of_left_lung_(BV)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-apicoposterior-segmental-bronchus-of-left-lung-bi-bii",
+  "key": "Apicoposterior_segmental_bronchus_of_left_lung_(BI+BII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-superior-lingular-segmental-bronchus-of-left-lung-biv",
+  "key": "Superior_lingular_segmental_bronchus_of_left_lung_(BIV)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-left-inferior-lobar-bronchus",
+  "key": "Left_inferior_lobar_bronchus",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-anteromedial-basal-segmental-bronchus-of-left-lung",
+  "key": "(Anteromedial_basal_segmental_bronchus_of_left_lung)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-anterior-basal-segmental-bronchus-of-left-lung-bviii",
+  "key": "Anterior_basal_segmental_bronchus_of_left_lung_(BVIII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-medial-basal-segmental-bronchus-of-left-lung-bvii",
+  "key": "Medial_basal_segmental_bronchus_of_left_lung_(BVII)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-posterior-basal-segmental-bronchus-of-left-lung-bx",
+  "key": "Posterior_basal_segmental_bronchus_of_left_lung_(BX)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-superior-segmental-bronchus-of-left-lung-bvi",
+  "key": "Superior_segmental_bronchus_of_left_lung_(BVI)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-lateral-basal-segmental-bronchus-of-left-lung-bix",
+  "key": "Lateral_basal_segmental_bronchus_of_left_lung_(BIX)",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-trachea",
+  "key": "Trachea",
+  "group": "bronquios"
+ },
+ {
+  "id": "o-inferior-lobe-of-left-lung",
+  "key": "Inferior_lobe_of_left_lung",
+  "group": "pulmoes"
+ },
+ {
+  "id": "o-superior-lobe-of-left-lung",
+  "key": "Superior_lobe_of_left_lung",
+  "group": "pulmoes"
+ },
+ {
+  "id": "o-inferior-lobe-of-right-lung",
+  "key": "Inferior_lobe_of_right_lung",
+  "group": "pulmoes"
+ },
+ {
+  "id": "o-superior-lobe-of-right-lung",
+  "key": "Superior_lobe_of_right_lung",
+  "group": "pulmoes"
+ },
+ {
+  "id": "o-middle-lobe-of-right-lung",
+  "key": "Middle_lobe_of_right_lung",
+  "group": "pulmoes"
+ },
+ {
   "id": "o-laryngopharynx",
   "key": "Laryngopharynx",
   "group": "faringe-laringe"
@@ -988,5 +1373,90 @@
   "id": "o-vestibule",
   "key": "Vestibule",
   "group": "orelha"
+ },
+ {
+  "id": "o-left-ventricle",
+  "key": "Left_ventricle",
+  "group": "coracao"
+ },
+ {
+  "id": "o-inferior-papillary-muscle-of-left-ventricle",
+  "key": "Inferior_papillary_muscle_of_left_ventricle",
+  "group": "coracao"
+ },
+ {
+  "id": "o-anterior-semilunar-leaflet-of-pulmonary-valve",
+  "key": "Anterior_semilunar_leaflet_of_pulmonary_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-left-semilunar-leaflet-of-pulmonary-valve",
+  "key": "Left_semilunar_leaflet_of_pulmonary_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-right-semilunar-leaflet-of-pulmonary-valve",
+  "key": "Right_semilunar_leaflet_of_pulmonary_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-posterior-leaflet-of-left-atrioventricular-valve",
+  "key": "Posterior_leaflet_of_left_atrioventricular_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-inferior-leaflet-of-right-atrioventricular-valve",
+  "key": "Inferior_leaflet_of_right_atrioventricular_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-septal-leaflet-of-right-atrioventricular-valve",
+  "key": "Septal_leaflet_of_right_atrioventricular_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-left-coronary-leaflet",
+  "key": "Left_coronary_leaflet",
+  "group": "coracao"
+ },
+ {
+  "id": "o-non-coronary-leaflet",
+  "key": "Non-coronary_leaflet",
+  "group": "coracao"
+ },
+ {
+  "id": "o-right-coronary-leaflet",
+  "key": "Right_coronary_leaflet",
+  "group": "coracao"
+ },
+ {
+  "id": "o-left-atrium",
+  "key": "Left_atrium",
+  "group": "coracao"
+ },
+ {
+  "id": "o-right-atrium",
+  "key": "Right_atrium",
+  "group": "coracao"
+ },
+ {
+  "id": "o-right-ventricle",
+  "key": "Right_ventricle",
+  "group": "coracao"
+ },
+ {
+  "id": "o-inferior-papillary-muscle-of-right-ventricle",
+  "key": "Inferior_papillary_muscle_of_right_ventricle",
+  "group": "coracao"
+ },
+ {
+  "id": "o-anterior-papillary-muscle-of-right-ventricle",
+  "key": "Anterior_papillary_muscle_of_right_ventricle",
+  "group": "coracao"
+ },
+ {
+  "id": "o-septal-papillary-muscle-of-right-ventricle",
+  "key": "Septal_papillary_muscle_of_right_ventricle",
+  "group": "coracao"
  }
 ]

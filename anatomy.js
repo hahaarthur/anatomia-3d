@@ -562,6 +562,13 @@ Object.assign(REGION_LABELS, {
   'dorso-profundo-curtos': 'Músculos profundos do dorso: interespinais, intertransversários e levantadores das costelas',
   'assoalho-pelvico': 'Diafragma da pelve e esfíncter externo do ânus',
 });
+// órgãos do tronco: cada estrutura separada (lobos, segmentos, câmaras, valvas...), a região vira subtítulo
+Object.assign(REGION_LABELS, {
+  pulmoes: 'Pulmões (lobos)', bronquios: 'Traqueia e árvore brônquica', coracao: 'Coração (câmaras, valvas e músculos papilares)',
+  figado: 'Fígado (segmentos hepáticos)', vesicula: 'Vesícula biliar e ducto colédoco', pancreas: 'Pâncreas e ductos pancreáticos',
+  esofago: 'Esôfago', estomago: 'Estômago', intestinos: 'Intestinos, tênias e mesocolo', rins: 'Rins e ureteres',
+  bexiga: 'Bexiga urinária e uretra', genitais: 'Órgãos genitais masculinos',
+});
 // órgãos que continuam como peça inteira (tórax, abdome e pelve) ganham um subtítulo próprio
 for (const p of PARTS) if (p.system === 'orgaos' && !p.region) p.region = 'orgaos-tronco';
 const SYSTEM_COLORS = { arterias: [0xc8232c], veias: [0x2f5fbf], nervos: [0xe8c33a], articulacoes: [0xb7cdd6],

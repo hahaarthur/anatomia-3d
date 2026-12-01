@@ -102,6 +102,7 @@ export function applyOrganLook(material, id, region) {
   const p = { ...PRESETS.default, ...(PRESETS[key] || {}) };
   const tex = p.tex && TEXTURES[p.tex];
   if (p.color != null) material.color.setHex(p.color);
+  material.userData.baseColor = material.color.getHex(); // cor que a seleção devolve ao desmarcar
   // Tecido vivo reflete pouca luz: fosco, com só um leve toque úmido (antes parecia plástico)
   material.roughness = Math.min(0.85, p.rough + 0.2);
   material.envMapIntensity = 0.22;
