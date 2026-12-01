@@ -252,17 +252,17 @@
  {
   "id": "v-internal-thoracic-veins",
   "key": "Internal_thoracic_veins",
-  "group": "veias-pescoco"
+  "group": "veias-tronco"
  },
  {
   "id": "v-musculophrenic-veins",
   "key": "Musculophrenic_veins",
-  "group": "veias-pescoco"
+  "group": "veias-tronco"
  },
  {
   "id": "v-superior-epigastric-veins",
   "key": "Superior_epigastric_veins",
-  "group": "veias-pescoco"
+  "group": "veias-tronco"
  },
  {
   "id": "v-vertebral-vein",
@@ -272,7 +272,7 @@
  {
   "id": "v-occipital-vein",
   "key": "Occipital_vein",
-  "group": "veias-pescoco"
+  "group": "veias-face"
  },
  {
   "id": "v-azygos-vein",
@@ -597,12 +597,12 @@
  {
   "id": "v-inferior-ophthalmic-vein",
   "key": "Inferior_ophthalmic_vein",
-  "group": "seios-durais"
+  "group": "veias-orbita"
  },
  {
   "id": "v-superior-ophthalmic-vein",
   "key": "Superior_ophthalmic_vein",
-  "group": "seios-durais"
+  "group": "veias-orbita"
  },
  {
   "id": "v-inferior-vena-cava-thoracic-part",
