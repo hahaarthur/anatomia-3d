@@ -560,11 +560,6 @@
   "group": "eretor-espinha"
  },
  {
-  "id": "m-spinalis-capitis-muscle",
-  "key": "Spinalis_capitis_muscle",
-  "group": "transversoespinais"
- },
- {
   "id": "m-spinalis-thoracis-muscle",
   "key": "Spinalis_thoracis_muscle",
   "group": "eretor-espinha"
@@ -1225,6 +1220,11 @@
   "group": "abdome-anterolateral"
  },
  {
+  "id": "m-posterior-auricular-muscle",
+  "key": "Posterior_auricular_muscle",
+  "group": "epicranio"
+ },
+ {
   "id": "m-ischiocavernosus-muscle",
   "key": "Ischiocavernosus_muscle",
   "group": "perineo"
@@ -1235,14 +1235,39 @@
   "group": "coxa-anterior"
  },
  {
+  "id": "m-superior-auricular-muscle",
+  "key": "Superior_auricular_muscle",
+  "group": "epicranio"
+ },
+ {
   "id": "m-bicipital-aponeurosis",
   "key": "Bicipital_aponeurosis",
   "group": "braco-anterior"
  },
  {
+  "id": "m-tensor-veli-palatini",
+  "key": "Tensor_veli_palatini",
+  "group": "palato-mole"
+ },
+ {
   "id": "m-cremaster-muscle",
   "key": "Cremaster_muscle",
   "group": "abdome-anterolateral"
+ },
+ {
+  "id": "m-vocalis-muscle",
+  "key": "Vocalis_muscle",
+  "group": "laringe"
+ },
+ {
+  "id": "m-stapedius-muscle",
+  "key": "Stapedius_muscle",
+  "group": "orelha-media"
+ },
+ {
+  "id": "m-palatoglossus-muscle",
+  "key": "Palatoglossus_muscle",
+  "group": "palato-mole"
  },
  {
   "id": "m-articularis-cubiti-muscle",
@@ -1270,9 +1295,34 @@
   "group": "mao"
  },
  {
+  "id": "m-superior-longitudinal-muscle-of-tongue",
+  "key": "Superior_longitudinal_muscle_of_tongue",
+  "group": "lingua"
+ },
+ {
+  "id": "m-tensor-tympani-muscle",
+  "key": "Tensor_tympani_muscle",
+  "group": "orelha-media"
+ },
+ {
+  "id": "m-vertical-muscle-of-tongue",
+  "key": "Vertical_muscle_of_tongue",
+  "group": "lingua"
+ },
+ {
   "id": "m-bulbospongiosus-muscle",
   "key": "Bulbospongiosus_muscle",
   "group": "perineo"
+ },
+ {
+  "id": "m-inferior-longitudinal-muscle-of-tongue",
+  "key": "Inferior_longitudinal_muscle_of_tongue",
+  "group": "lingua"
+ },
+ {
+  "id": "m-medial-intertransversarii-lumborum-muscles",
+  "key": "Medial_intertransversarii_lumborum_muscles",
+  "group": "dorso-profundo-curtos"
  },
  {
   "id": "m-external-urethral-sphincter",
@@ -1280,9 +1330,29 @@
   "group": "perineo"
  },
  {
+  "id": "m-depressor-supercilii-muscle",
+  "key": "Depressor_supercilii_muscle",
+  "group": "mimica-olho-nariz"
+ },
+ {
   "id": "m-posterior-intertransversarii-colli-muscles",
   "key": "Posterior_intertransversarii_colli_muscles",
   "group": "dorso-profundo-curtos"
+ },
+ {
+  "id": "m-musculus-uvulae",
+  "key": "Musculus_uvulae",
+  "group": "palato-mole"
+ },
+ {
+  "id": "m-transverse-muscle-of-tongue",
+  "key": "Transverse_muscle_of_tongue",
+  "group": "lingua"
+ },
+ {
+  "id": "m-anterior-auricular-muscle",
+  "key": "Anterior_auricular_muscle",
+  "group": "epicranio"
  },
  {
   "id": "m-subcostales-muscles",
@@ -1305,9 +1375,19 @@
   "group": "coxa-anterior"
  },
  {
+  "id": "m-styloglossus-muscle",
+  "key": "Styloglossus_muscle",
+  "group": "lingua"
+ },
+ {
   "id": "m-psoas-minor",
   "key": "Psoas_minor",
   "group": "abdome-posterior"
+ },
+ {
+  "id": "m-spinalis-capitis-muscle",
+  "key": "Spinalis_capitis_muscle",
+  "group": "transversoespinais"
  },
  {
   "id": "m-puborectalis-muscle",
@@ -1318,5 +1398,10 @@
   "id": "m-deep-transverse-perineal-muscle",
   "key": "Deep_transverse_perineal_muscle",
   "group": "perineo"
+ },
+ {
+  "id": "m-levator-veli-palatini",
+  "key": "Levator_veli_palatini",
+  "group": "palato-mole"
  }
 ]

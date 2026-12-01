@@ -1048,5 +1048,60 @@
   "id": "j-internal-intercostal-membrane",
   "key": "Internal_intercostal_membrane",
   "group": "articulacoes-costelas"
+ },
+ {
+  "id": "j-pterygospinous-ligament",
+  "key": "Pterygospinous_ligament",
+  "group": "atm"
+ },
+ {
+  "id": "j-sagittal-suture",
+  "key": "Sagittal_suture",
+  "group": "suturas"
+ },
+ {
+  "id": "j-tectorial-membrane",
+  "key": "Tectorial_membrane",
+  "group": "lig-craniovertebrais"
+ },
+ {
+  "id": "j-squamous-suture",
+  "key": "Squamous_suture",
+  "group": "suturas"
+ },
+ {
+  "id": "j-posterior-atlanto-occipital-membrane",
+  "key": "Posterior_atlanto-occipital_membrane",
+  "group": "lig-craniovertebrais"
+ },
+ {
+  "id": "j-alar-ligament",
+  "key": "Alar_ligament",
+  "group": "lig-craniovertebrais"
+ },
+ {
+  "id": "j-lambdoid-suture",
+  "key": "Lambdoid_suture",
+  "group": "suturas"
+ },
+ {
+  "id": "j-cruciform-ligament-of-atlas",
+  "key": "Cruciform_ligament_of_atlas",
+  "group": "lig-craniovertebrais"
+ },
+ {
+  "id": "j-coronal-suture",
+  "key": "Coronal_suture",
+  "group": "suturas"
+ },
+ {
+  "id": "j-apical-ligament-of-dens",
+  "key": "Apical_ligament_of_dens",
+  "group": "lig-craniovertebrais"
+ },
+ {
+  "id": "j-anterior-atlanto-occipital-membrane",
+  "key": "Anterior_atlanto-occipital_membrane",
+  "group": "lig-craniovertebrais"
  }
 ]

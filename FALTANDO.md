@@ -1,71 +1,35 @@
 # O que está faltando no atlas
 
-Estruturas que o modelo Z-Anatomy não tem (só aparece o nome do grupo no arquivo, sem a malha 3D),
-ou que têm uma malha tão simples que não serve. Para entrarem no app, precisariam de outra fonte de modelo 3D
-com licença compatível (CC BY / CC BY-SA) ou ser modeladas à mão.
+Atualizado em 01/12/2026. Todas as estruturas que o Z-Anatomy não tinha como modelo 3D já foram modeladas no Blender
+(lista no fim). O que sobra abaixo não é modelo que falta: são escolhas de exibição, marcações de texto ou coisas
+que não se aplicam a este corpo.
 
-Atualizado em 01/12/2026.
+## Não se aplicam a este modelo
+- Órgãos genitais femininos (útero, ovários, tubas uterinas, vagina) e mamas: o corpo do atlas é masculino;
+  precisariam de um segundo modelo, de mulher
+- Cartilagens costais da 11ª e 12ª costelas: não existem de fato (são costelas flutuantes, com ponta cartilaginosa mínima)
 
-## Veias da cabeça
-- Veias do encéfalo (veia cerebral magna, veias cerebrais superficiais e profundas)
-- Plexo pterigóideo
-- Veias emissárias e diploicas
+## Existem, mas ficam de fora de propósito (cobririam outras estruturas)
+- Fáscias: bainha do músculo reto do abdome, fáscia toracolombar, retináculos dos flexores e extensores (punho e
+  tornozelo), fáscia lata e fáscia da perna
+- Pleura e omentos maior e menor (cobririam os pulmões e o intestino)
+- Meninges do crânio: dura-máter, foice do cérebro e tentório do cerebelo (cobririam o encéfalo)
 
-## Músculos da cabeça e do pescoço
-- Músculos do palato mole: levantador do véu palatino, tensor do véu palatino, músculo da úvula, palatoglosso
-- Estiloglosso
-- Músculos intrínsecos da língua (longitudinais, transverso, vertical)
-- Músculos auriculares (anterior, superior, posterior)
-- Músculo vocal
-- Músculos da orelha média: estapédio e tensor do tímpano
-- Abaixador do supercílio
+## Marcações de acidentes ósseos (pontos com nome, não são modelos 3D)
+- Ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas): o modelo só traz marcações no
+  frontal, parietal, occipital, temporal e esfenoide
+- Vértebras e costelas: cada acidente vem marcado em um exemplar só (atlas, áxis, C4, T8, L2, L3, sacro, cóccix,
+  6ª costela, manúbrio e corpo do esterno); as outras aparecem sem pontos
+- Mão e pé: marcações em um exemplar só (3º metacarpal, 3º metatarsal, falanges do 3º dedo, escafoide, trapézio,
+  hamato, navicular, cuboide)
+- Clavícula, escápula, úmero, fêmur e patela: só as marcações que o modelo traz (não foram revisadas uma a uma)
 
-## Músculos do tronco
-- Intertransversários mediais do lombo (só os laterais existem)
-- Semiespinal da cabeça: só a parte de cima existe (o Z-Anatomy a chama de "espinal da cabeça" e o app já mostra
-  com o nome certo); falta a origem nas vértebras torácicas, onde quase não há espaço livre no modelo
-- O longuíssimo do lombo não falta: vem junto com o longuíssimo do tórax (parte lombar), como na nomenclatura atual
-- Bainha do músculo reto do abdome e fáscia toracolombar (existem como fáscia, mas ficam de fora para não cobrir os músculos)
-
-## Músculos dos membros
-- Retináculos dos flexores e extensores (punho e tornozelo), fáscia lata e fáscia da perna: existem como fáscia,
-  mas ficam de fora para não cobrir os músculos
-
-## Ossos do crânio
-- Acidentes ósseos dos ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas):
-  o modelo só traz marcações no frontal, parietal, occipital, temporal e esfenoide
-
-## Ossos do tronco
-- Acidentes ósseos: o modelo marca cada acidente em um exemplar só. Têm marcações o atlas, o áxis, a C4,
-  a T8, a L2, a L3, o sacro, o cóccix, a 6ª costela, o manúbrio e o corpo do esterno; as outras vértebras e costelas
-  aparecem sem pontos (os acidentes são os mesmos dos exemplares)
-- Ílio, ísquio e púbis vêm fundidos no osso do quadril (não dá para separar)
-- Cartilagens costais da 11ª e 12ª costelas (não existem de fato: são costelas flutuantes, com ponta cartilaginosa mínima)
-
-## Ossos dos membros
-- Acidentes da mão e do pé marcados em um exemplar só (3º metacarpal, 3º metatarsal, falanges do 3º dedo,
-  escafoide, trapézio, hamato, navicular, cuboide); os outros ossos da mão e do pé aparecem sem pontos
-- Acidentes da clavícula, escápula, úmero, fêmur e patela: só os que o modelo traz (não foram revisados um a um)
-- Ossos sesamoides da mão
-
-## Ligamentos e articulações da cabeça
-- Suturas do crânio (coronal, sagital, lambdóidea, escamosa)
-- Ligamentos entre o crânio e a coluna: alares, apical do dente, cruciforme do atlas, membrana tectória,
-  membranas atlanto-occipitais
-- Ligamento pterigoespinhoso: existe, mas com só 12 triângulos (parece uma linha de rótulo), então fica de fora
-
-## Órgãos do tronco
-- Linfonodos e os outros vasos linfáticos (troncos linfáticos, ducto linfático direito)
-- Órgãos genitais femininos (útero, ovários, tubas uterinas, vagina) e mamas: o modelo é masculino
-- Coração: faltam algumas partes das valvas (cúspide anterior da mitral e da tricúspide, músculo papilar anterior
-  do ventrículo esquerdo) e o septo. As peças de nome ilegível do arquivo não são essas: "????????" é um ramo colado
-  à artéria coronária direita e os dois "?x" ficam no rosto
-- Pleura e omentos maior e menor: existem no modelo, mas ficam de fora para não cobrir os pulmões e o intestino
-
-## Órgãos da cabeça
-- Nariz externo (pele e partes moles) e conchas nasais superior e média (só a cavidade nasal como um todo)
-- Orelha externa (pavilhão e meato acústico externo) e canais semicirculares separados
-- Meninges: a dura-máter, a foice e o tentório existem no modelo, mas ficam de fora para não cobrir o encéfalo
+## Observações
+- O longuíssimo do lombo vem junto com o longuíssimo do tórax (parte lombar), como na nomenclatura atual
+- O "espinal da cabeça" do Z-Anatomy é o semiespinal da cabeça (o app mostra com o nome certo; a parte torácica foi
+  completada no Blender)
+- As peças de nome ilegível do arquivo não são partes do coração: "????????" é um ramo colado à artéria coronária
+  direita e os dois "?x" ficam no rosto
 
 ## Modelados por nós (Blender)
 Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos órgãos vizinhos
@@ -102,3 +66,21 @@ Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos
 - Músculos e tendões dos membros (01/12/2026): o tendão do quadríceps e o ligamento da patela já vinham dentro do
   "reto femoral" do Z-Anatomy e foram separados; articular do joelho, articular do cotovelo, aponeurose do bíceps
   (sobre os flexores, na fossa cubital) e palmar curto (sobre a eminência hipotenar) modelados
+- Cabeça e pescoço (01/12/2026):
+  ligamentos alares, do ápice do dente, cruciforme do atlas, membrana tectória e membranas atlantoccipitais;
+  suturas coronal, sagital, lambdóidea e escamosas (tiradas da linha de contato entre os ossos);
+  ligamento pterigoespinhoso refeito;
+  músculos do palato mole (levantador e tensor do véu palatino, músculo da úvula, palatoglosso), estiloglosso,
+  intrínsecos da língua (longitudinais superior e inferior, transverso, vertical), vocal, estapédio, tensor do
+  tímpano, abaixador do supercílio e auriculares anterior, superior e posterior;
+  veias cerebrais superiores, cerebral média superficial, anastomóticas superior e inferior, cerebrais internas,
+  basais e cerebral magna; plexo pterigóideo; veias emissárias e diploicas (dentro da díploe);
+  orelha externa (pavilhão, montado a partir das partes da pele do Z-Anatomy) e meato acústico externo;
+  canais semicirculares anterior, posterior e lateral (separados do "vestíbulo"); nariz externo (a partir da pele);
+  conchas nasais superior e média
+- Tronco (01/12/2026): linfonodos cervicais profundos, submandibulares, axilares, traqueobronquiais, lombares,
+  mesentéricos superiores, ilíacos e inguinais; troncos jugular, subclávio, broncomediastinal, lombar e intestinal
+  e ducto linfático direito; septo interventricular, cúspides anteriores das valvas mitral e tricúspide e músculo
+  papilar anterior do ventrículo esquerdo; intertransversários mediais do lombo; parte torácica do semiespinal da cabeça
+- Ossos (01/12/2026): osso do quadril dividido em ílio, ísquio e púbis (pelas linhas da cartilagem trirradiada, que
+  se encontram no acetábulo; os acidentes ósseos foram redistribuídos); sesamoides da mão (dois, na cabeça do 1º metacarpal)

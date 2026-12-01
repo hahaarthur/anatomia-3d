@@ -1355,11 +1355,6 @@
   "group": "orelha"
  },
  {
-  "id": "o-vestibule",
-  "key": "Vestibule",
-  "group": "orelha"
- },
- {
   "id": "o-left-ventricle",
   "key": "Left_ventricle",
   "group": "coracao"
@@ -1445,8 +1440,103 @@
   "group": "coracao"
  },
  {
+  "id": "o-subclavian-lymphatic-trunk",
+  "key": "Subclavian_lymphatic_trunk",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-external-nose",
+  "key": "External_nose",
+  "group": "nariz-externo"
+ },
+ {
+  "id": "o-jugular-lymphatic-trunk",
+  "key": "Jugular_lymphatic_trunk",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-superior-mesenteric-lymph-nodes",
+  "key": "Superior_mesenteric_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
   "id": "o-thoracic-duct",
   "key": "Thoracic_duct",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-iliac-lymph-nodes",
+  "key": "Iliac_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-lateral-semicircular-canal",
+  "key": "Lateral_semicircular_canal",
+  "group": "orelha"
+ },
+ {
+  "id": "o-middle-nasal-concha",
+  "key": "Middle_nasal_concha",
+  "group": "cavidade-nasal"
+ },
+ {
+  "id": "o-vestibule",
+  "key": "Vestibule",
+  "group": "orelha"
+ },
+ {
+  "id": "o-superior-nasal-concha",
+  "key": "Superior_nasal_concha",
+  "group": "cavidade-nasal"
+ },
+ {
+  "id": "o-right-lymphatic-duct",
+  "key": "Right_lymphatic_duct",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-anterior-leaflet-of-left-atrioventricular-valve",
+  "key": "Anterior_leaflet_of_left_atrioventricular_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-deep-cervical-lymph-nodes",
+  "key": "Deep_cervical_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-anterior-semicircular-canal",
+  "key": "Anterior_semicircular_canal",
+  "group": "orelha"
+ },
+ {
+  "id": "o-interventricular-septum",
+  "key": "Interventricular_septum",
+  "group": "coracao"
+ },
+ {
+  "id": "o-tracheobronchial-lymph-nodes",
+  "key": "Tracheobronchial_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-external-acoustic-meatus",
+  "key": "External_acoustic_meatus",
+  "group": "orelha"
+ },
+ {
+  "id": "o-axillary-lymph-nodes",
+  "key": "Axillary_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-anterior-leaflet-of-right-atrioventricular-valve",
+  "key": "Anterior_leaflet_of_right_atrioventricular_valve",
+  "group": "coracao"
+ },
+ {
+  "id": "o-inguinal-lymph-nodes",
+  "key": "Inguinal_lymph_nodes",
   "group": "sistema-linfatico"
  },
  {
@@ -1460,6 +1550,11 @@
   "group": "intestinos"
  },
  {
+  "id": "o-intestinal-lymphatic-trunk",
+  "key": "Intestinal_lymphatic_trunk",
+  "group": "sistema-linfatico"
+ },
+ {
   "id": "o-anal-canal",
   "key": "Anal_cana",
   "group": "intestinos"
@@ -1470,9 +1565,19 @@
   "group": "intestinos"
  },
  {
+  "id": "o-auricle",
+  "key": "Auricle",
+  "group": "orelha"
+ },
+ {
   "id": "o-jejunum",
   "key": "Jejunum",
   "group": "intestinos"
+ },
+ {
+  "id": "o-lumbar-lymphatic-trunk",
+  "key": "Lumbar_lymphatic_trunk",
+  "group": "sistema-linfatico"
  },
  {
   "id": "o-spleen",
@@ -1495,8 +1600,33 @@
   "group": "intestinos"
  },
  {
+  "id": "o-anterior-papillary-muscle-of-left-ventricle",
+  "key": "Anterior_papillary_muscle_of_left_ventricle",
+  "group": "coracao"
+ },
+ {
+  "id": "o-submandibular-lymph-nodes",
+  "key": "Submandibular_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-lumbar-lymph-nodes",
+  "key": "Lumbar_lymph_nodes",
+  "group": "sistema-linfatico"
+ },
+ {
   "id": "o-cisterna-chyli",
   "key": "Cisterna_chyli",
+  "group": "sistema-linfatico"
+ },
+ {
+  "id": "o-posterior-semicircular-canal",
+  "key": "Posterior_semicircular_canal",
+  "group": "orelha"
+ },
+ {
+  "id": "o-bronchomediastinal-trunk",
+  "key": "Bronchomediastinal_trunk",
   "group": "sistema-linfatico"
  },
  {

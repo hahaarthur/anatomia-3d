@@ -79,6 +79,21 @@ for (const [k, v] of Object.entries(info)) {
   v[0] = bone; limb[bone] = (limb[bone] || 0) + 1;
 }
 log(`membros divididos: ${JSON.stringify(limb)} | sem osso: ${limbUnsure.join(', ') || 'nenhum'}`);
+// Osso do quadril dividido em ílio, ísquio e púbis: pelo nome quando ele diz o osso, senão o mais perto.
+const PELVIS_BY_NAME = [
+  [/ilium|iliac|ala_of|gluteal_line|auricular_surface|arcuate_line|iliopubic|tubercle_of_iliac/i, 'ilio'],
+  [/ischi|lesser_sciatic/i, 'isquio'],
+  [/pubi|pubic|pecten|symphys|obturator_crest|obturator_groove/i, 'pubis'],
+];
+const pelvis = {}, pelvisUnsure = [];
+for (const [k, v] of Object.entries(info)) {
+  if (v[0] !== 'pelve') continue;
+  const rule = PELVIS_BY_NAME.find(([re]) => re.test(k));
+  const bone = rule ? rule[1] : nearBone[k];
+  if (!bone || bone === 'pelve') { pelvisUnsure.push(k); continue; }
+  v[0] = bone; pelvis[bone] = (pelvis[bone] || 0) + 1;
+}
+log(`quadril dividido: ${JSON.stringify(pelvis)} | sem osso: ${pelvisUnsure.join(', ') || 'nenhum'}`);
 const used = new Set(Object.values(pos).flat().map((x) => x.key));
 const missing = [...used].filter((k) => !info[k]);
 const perBone = {};

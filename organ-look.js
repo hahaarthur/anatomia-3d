@@ -47,6 +47,8 @@ const PRESETS = {
   encefalo:   { veins: 0.55, veinScale: 9, color: 0xc89e98, freq: 320, amp: 0.08, bump: 0.00030, coat: 0.30, coatRough: 0.12, rough: 0.55, sss: 0.25, tint: 0xe08a84, cav: 0.85, sheen: 0.35 },
   'sistema-linfatico': { color: 0xe3c98a, freq: 220, amp: 0.06, bump: 0.00020, coat: 0.45, coatRough: 0.08, rough: 0.45, sss: 0.30, tint: 0xf0d890, cav: 0.45, sheen: 0.30 },
   'o-thymus':   { tex: 'carne', texScale: 22, texBump: 0.35, texColor: 0.35, color: 0xd8a088, freq: 360, amp: 0.18, bump: 0.00055, coat: 0.30, coatRough: 0.12, rough: 0.58, sss: 0.28, tint: 0xf0b090, cav: 0.70, sheen: 0.35 },
+  'o-auricle':  { color: 0xd9a892, freq: 220, amp: 0.05, bump: 0.00020, coat: 0.30, coatRough: 0.15, rough: 0.55, sss: 0.45, tint: 0xf0b8a0, cav: 0.55, sheen: 0.30 },
+  'o-external-nose': { color: 0xd9a892, freq: 220, amp: 0.05, bump: 0.00020, coat: 0.30, coatRough: 0.15, rough: 0.55, sss: 0.45, tint: 0xf0b8a0, cav: 0.45, sheen: 0.30 },
   'o-pericardium': { color: 0xe6dccb, freq: 160, amp: 0.05, bump: 0.00020, coat: 0.65, coatRough: 0.06, rough: 0.40, sss: 0.20, tint: 0xf0e0d0, cav: 0.40, sheen: 0.20 },
   baco:       { tex: 'carne', texScale: 18, texBump: 0.40, texColor: 0.5, veins: 0.15, color: 0x5a1a24, freq: 260, amp: 0.08, bump: 0.00020, coat: 0.40, coatRough: 0.08, rough: 0.45, sss: 0.22, tint: 0x9a2a3a, cav: 0.50, sheen: 0.25 },
   rins:       { tex: 'carne', texScale: 18, texBump: 0.45, texColor: 0.5, color: 0x6e2723, freq: 240, amp: 0.10, bump: 0.00025, coat: 0.40, coatRough: 0.08, rough: 0.45, sss: 0.22, tint: 0xb03a2e, cav: 0.55, sheen: 0.25 },

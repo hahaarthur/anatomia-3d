@@ -693,5 +693,55 @@
   "id": "v-hepatic-veins",
   "key": "Hepatic_veins",
   "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-emissary-veins",
+  "key": "Emissary_veins",
+  "group": "veias-diploicas-emissarias"
+ },
+ {
+  "id": "v-superior-cerebral-veins",
+  "key": "Superior_cerebral_veins",
+  "group": "veias-encefalo"
+ },
+ {
+  "id": "v-superficial-middle-cerebral-vein",
+  "key": "Superficial_middle_cerebral_vein",
+  "group": "veias-encefalo"
+ },
+ {
+  "id": "v-diploic-veins",
+  "key": "Diploic_veins",
+  "group": "veias-diploicas-emissarias"
+ },
+ {
+  "id": "v-inferior-anastomotic-vein",
+  "key": "Inferior_anastomotic_vein",
+  "group": "veias-encefalo"
+ },
+ {
+  "id": "v-internal-cerebral-vein",
+  "key": "Internal_cerebral_vein",
+  "group": "veias-encefalo"
+ },
+ {
+  "id": "v-pterygoid-plexus",
+  "key": "Pterygoid_plexus",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-superior-anastomotic-vein",
+  "key": "Superior_anastomotic_vein",
+  "group": "veias-encefalo"
+ },
+ {
+  "id": "v-basal-vein",
+  "key": "Basal_vein",
+  "group": "veias-encefalo"
+ },
+ {
+  "id": "v-great-cerebral-vein",
+  "key": "Great_cerebral_vein",
+  "group": "veias-encefalo"
  }
 ]

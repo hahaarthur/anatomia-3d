@@ -198,18 +198,22 @@ const isNerve = (n) => G.NERVE_GROUPS.some((g) => g.re.test(n));
 const isHeadViscus = (n) => G.HEAD_VISCERA_GROUPS.some((g) => g.re.test(n));
 const JOBS = {
   pele: [{ file: 'Regions_of_human_body100.fbx', groups: [{ id: 'pele', re: /./ }], accept: (n) => !/hair|eyelash/i.test(n) }],
-  esqueleto: [{ file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS }],
+  esqueleto: [
+    { file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS, accept: (n) => !/^hip_bone[rl]$/i.test(n) },
+    // osso do quadril dividido em ílio, ísquio e púbis e sesamoides da mão (Extras.fbx)
+    { file: 'modelos/Extras.fbx', groups: G.BONE_GROUPS, accept: (n) => /^(ilium|ischium|pubis|sesamoid_bones_of_hand)[rl]$/i.test(n) },
+  ],
   musculos: [
-    { file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia(?!e_latae)|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) && !/^rectus_femoris_muscle[rl]$/i.test(n) },
+    { file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia(?!e_latae)|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) && !/^rectus_femoris_muscle[rl]$|^spinalis_capitis_muscle[rl]$/i.test(n) },
     // músculos que modelamos no Blender (Extras.fbx)
-    { file: 'modelos/Extras.fbx', groups: G.BODY_MUSCLE_GROUPS, perItem: 'm', accept: (n) => G.BODY_MUSCLE_GROUPS.some((g) => g.re.test(n)) },
+    { file: 'modelos/Extras.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS].some((g) => g.re.test(n)) },
   ],
   orgaos: [
     { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS, accept: (n) => !isHeadViscus(n) && !/pleura|omentum/i.test(n) && !/^(sigmoid_colon|ascending_colon|jejunum)$/i.test(n), perItem: 'o', keepSide: true },
     // cabeça e sistema nervoso central: cada estrutura separada, com a região como subtítulo
     { file: 'VisceralSystem100.fbx', groups: G.HEAD_VISCERA_GROUPS, accept: isHeadViscus, perItem: 'o' },
     { file: 'SkeletalSystem100.fbx', groups: G.HEAD_CARTILAGE_GROUPS, accept: (n) => G.HEAD_CARTILAGE_GROUPS.some((g) => g.re.test(n)), perItem: 'o' },
-    { file: 'NervousSystem100.fbx', groups: [...G.CNS_GROUPS, { id: 'encefalo', re: /./ }], accept: (n) => !isNerve(n) && !/falx|tentorium|dura/i.test(n), perItem: 'o' },
+    { file: 'NervousSystem100.fbx', groups: [...G.CNS_GROUPS, { id: 'encefalo', re: /./ }], accept: (n) => !isNerve(n) && !/falx|tentorium|dura/i.test(n) && !/^vestibule[rl]$/i.test(n), perItem: 'o' },
     { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n), perItem: 'o', keepSide: true },
     { file: 'modelos/Extras.fbx', groups: G.EXTRA_ORGAN_GROUPS, accept: (n) => !/^controle/i.test(n) && G.EXTRA_ORGAN_GROUPS.some((g) => g.re.test(n)), perItem: 'o', keepSide: true },
   ],
@@ -218,9 +222,15 @@ const JOBS = {
     { file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS, perItem: 'n', accept: (n) => !/^(median|ulnar)_nerve[rl]$|^intercostal_nerves[rl]$/i.test(n) },
     { file: 'modelos/Extras.fbx', groups: G.NERVE_GROUPS, perItem: 'n', accept: (n) => isNerve(n) },
   ],
-  articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS, perItem: 'j' }],
+  articulacoes: [
+    { file: 'Joints100.fbx', groups: G.JOINT_GROUPS, perItem: 'j', accept: (n) => !/pterygospinous/i.test(n) },
+    { file: 'modelos/Extras.fbx', groups: G.JOINT_GROUPS, perItem: 'j', accept: (n) => /_suture|alar_ligament|apical_ligament_of_dens|cruciform_ligament_of_atlas|tectorial_membrane|atlanto-occipital_membrane|pterygospinous/i.test(n) },
+  ],
   arterias: [{ file: 'CardioVascular41.fbx', groups: G.ARTERY_GROUPS, accept: (n) => !G.IS_VEIN.test(n), perItem: 'a' }],
-  veias: [{ file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n), perItem: 'v' }],
+  veias: [
+    { file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n), perItem: 'v' },
+    { file: 'modelos/Extras.fbx', groups: G.VEIN_GROUPS, accept: (n) => /cerebral_vein|anastomotic_vein|basal_vein|pterygoid_plexus|emissary_veins|diploic_veins/i.test(n), perItem: 'v' },
+  ],
 };
 // ---------- Acidentes ósseos: linhas de rótulo do Z-Anatomy ----------
 // Cada rótulo é uma linha fina com sufixo de lado (j = direito, i = esquerdo). A ponta mais próxima
@@ -233,8 +243,13 @@ async function landmarksAll() {
   const CELL = 1.0; // cm
   const grid = new Map(); const ck = (x, y, z) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)},${Math.floor(z / CELL)}`;
   const labels = [];
-  skel.traverse((o) => {
-    if (!o.isMesh) return;
+  // o osso do quadril inteiro sai: no lugar entram ílio, ísquio e púbis do Extras.fbx
+  const extras = await load('modelos/Extras.fbx');
+  const extraBones = [];
+  extras.traverse((o) => { if (o.isMesh && /^(ilium|ischium|pubis|sesamoid_bones_of_hand)[rl]$/i.test(o.name)) extraBones.push(o); });
+  const boneMeshes = [];
+  skel.traverse((o) => { if (o.isMesh && !/^hip_bone[rl]$/i.test(o.name)) boneMeshes.push(o); });
+  for (const o of [...boneMeshes, ...extraBones]) {
     const bi = G.BONE_GROUPS.findIndex((g) => g.re.test(o.name));
     if (bi >= 0 && !isLabelLine(o)) {
       const P = o.geometry.attributes.position, p = new THREE.Vector3();
@@ -243,7 +258,7 @@ async function landmarksAll() {
         const k = ck(p.x, p.y, p.z); let c = grid.get(k); if (!c) grid.set(k, (c = [])); c.push(bi, p.x, p.y, p.z);
       }
     } else if (bi < 0 && isLabelLine(o)) labels.push(o);
-  });
+  }
   const nearest = (p) => { // osso mais perto de p (busca nas células vizinhas)
     let best = Infinity, bone = -1; const cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL), cz = Math.floor(p.z / CELL);
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
@@ -256,7 +271,7 @@ async function landmarksAll() {
   const result = {}, keys = {}; let skipped = 0;
   for (const line of labels) {
     const base = line.name.replace(/[ji]$/, '');
-    if (isBoneName(base) || isBoneName(base + 'r')) continue;
+    if (isBoneName(base) || isBoneName(base + 'r') || /^hip_bone/i.test(base)) continue;
     const P = line.geometry.attributes.position, pts = [];
     for (let i = 0; i < P.count; i++) pts.push(new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(line.matrixWorld));
     let a = pts[0], b = pts[0], far = -1;

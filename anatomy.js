@@ -55,6 +55,8 @@ function NERVES_JOINTS() {
     j('lig-coluna', 'Ligamentos da coluna', 'Ligamenta columnae vertebralis', 'Ligamentos longitudinais anterior e posterior, amarelos, interespinais, supraespinal e nucal, que mantêm as vértebras unidas.'),
     j('atm', 'Articulação temporomandibular', 'Articulatio temporomandibularis', 'Articulação da mandíbula com o osso temporal: cápsula, disco articular e ligamento lateral, mais os ligamentos acessórios esfenomandibular e estilomandibular. Permite abrir a boca, mastigar e falar.'),
     j('lig-laringe', 'Ligamentos do hioide e da laringe', 'Ligamenta laryngis', 'Ligamento estilo-hióideo, que suspende o hioide do crânio, ligamentos tireo-hióideos, cricotireóideo mediano, cricofaríngeo e membrana quadrangular, que unem as cartilagens da laringe entre si, ao hioide e à faringe.'),
+    j('lig-craniovertebrais', 'Ligamentos entre o crânio e a coluna', 'Ligamenta craniovertebralia', 'Ligamentos alares e apical do dente, ligamento cruciforme do atlas, membrana tectória e membranas atlanto-occipitais anterior e posterior. Prendem o dente do áxis e o atlas ao occipital e permitem o "sim" e o "não" da cabeça sem lesar a medula.'),
+    j('suturas', 'Suturas do crânio', 'Suturae cranii', 'Articulações fibrosas entre os ossos da calvária: coronal (frontal e parietais), sagital (entre os parietais), lambdóidea (parietais e occipital) e escamosas (temporal e parietal). No recém-nascido ainda estão abertas, com as fontanelas.'),
     j('articulacoes-costelas', 'Articulações das costelas', 'Articulationes costovertebrales', 'Ligamentos que prendem as costelas às vértebras (radiado e costotransversário) e as membranas intercostais.'),
   ];
 }
@@ -176,6 +178,8 @@ function VESSELS() {
     vei('seios-durais', 'Seios da dura-máter', 'Sinus durae matris', 'Canais venosos entre as camadas da dura-máter (sagital superior, transverso, sigmoide, cavernoso…). Drenam o sangue do encéfalo para as veias jugulares internas.'),
     vei('veias-face', 'Veias da face e do couro cabeludo', 'Venae faciei et capitis', 'Veia facial, retromandibular, temporais superficiais, maxilares, auricular posterior e occipital. Drenam a face e o couro cabeludo para as jugulares.'),
     vei('veias-orbita', 'Veias oftálmicas (órbita)', 'Venae ophthalmicae', 'Veias oftálmicas superior e inferior: drenam o olho e a órbita para o seio cavernoso e se comunicam com a veia facial, por isso infecções da face podem chegar ao crânio.'),
+    vei('veias-encefalo', 'Veias do encéfalo', 'Venae cerebri', 'Veias cerebrais superiores, que sobem pela superfície do cérebro até o seio sagital superior; veia cerebral média superficial e veias anastomóticas superior e inferior; e as veias profundas (cerebrais internas e basais), que se juntam na veia cerebral magna, embaixo do esplênio do corpo caloso.'),
+    vei('veias-diploicas-emissarias', 'Veias diploicas e emissárias', 'Venae diploicae et emissariae', 'Veias diploicas correm por dentro da díploe dos ossos do crânio; veias emissárias atravessam o crânio (mastóidea, condilar, parietal, do forame oval) e ligam os seios da dura às veias de fora, um caminho por onde infecções do couro cabeludo podem chegar ao crânio.'),
     vei('veias-renais-gonadais', 'Veias renais e testiculares', 'Venae renales et testiculares', 'As veias renais levam o sangue filtrado pelos rins à cava inferior; as testiculares drenam as gônadas (a esquerda desemboca na veia renal esquerda).'),
     vei('veias-pescoco', 'Veias do pescoço (jugulares e braquiocefálicas)', 'Venae colli', 'Jugulares interna, externa e anterior, vertebral, tireóidea superior, lingual, subclávia e braquiocefálica. A jugular interna drena o encéfalo e se une à subclávia formando a braquiocefálica; as duas braquiocefálicas formam a cava superior.'),
     vei('veias-membro-superior', 'Veias do membro superior', 'Venae membri superioris', 'Veias profundas (braquiais, radiais, ulnares) e superficiais (cefálica, basílica e mediana do cotovelo, muito usada para coletar sangue).'),
@@ -317,7 +321,9 @@ function MORE_MUSCLES() {
     ['mimica-boca', 'Músculos da expressão facial: boca', 'Musculi faciei (oris)', 'Orbicular da boca, zigomáticos maior e menor, risório, levantadores do lábio e do ângulo da boca, abaixadores, mentual e bucinador. Fazem o sorriso, a tristeza, o assobio e mantêm o alimento entre os dentes. Inervados pelo nervo facial.'],
     ['mastigacao', 'Músculos da mastigação', 'Musculi masticatorii', 'Temporal, masseter (partes superficial e profunda) e pterigóideos medial e lateral. Fecham, abrem e movem a mandíbula para os lados. Inervados pelo nervo mandibular (V3).'],
     ['musculos-olho', 'Músculos extrínsecos do bulbo do olho', 'Musculi externi bulbi oculi', 'Retos superior, inferior, medial e lateral, oblíquos superior (com a tróclea) e inferior, levantador da pálpebra superior e o anel tendíneo comum onde os retos se originam. Movem o olho em todas as direções.'],
-    ['lingua', 'Músculos da língua', 'Musculi linguae', 'Genioglosso e hioglosso, que projetam, recolhem e abaixam a língua para falar e engolir. Inervados pelo nervo hipoglosso.'],
+    ['lingua', 'Músculos da língua', 'Musculi linguae', 'Extrínsecos (genioglosso, hioglosso e estiloglosso), que movem a língua, e intrínsecos (longitudinais superior e inferior, transverso e vertical), que mudam a sua forma para falar e engolir. Inervados pelo nervo hipoglosso.'],
+    ['palato-mole', 'Músculos do palato mole', 'Musculi palati mollis', 'Levantador e tensor do véu palatino, músculo da úvula e palatoglosso. Elevam e tensionam o palato ao engolir e falar, fechando a passagem para o nariz, e abrem a tuba auditiva (tensor do véu palatino).'],
+    ['orelha-media', 'Músculos da orelha média', 'Musculi ossiculorum auditus', 'Estapédio (no estribo) e tensor do tímpano (no martelo), os menores músculos esqueléticos do corpo. Contraem com sons fortes e amortecem a vibração dos ossículos.'],
     ['faringe', 'Músculos da faringe', 'Musculi pharyngis', 'Constritores superior, médio e inferior, estilofaríngeo e palatofaríngeo. Empurram o alimento para o esôfago ao engolir.'],
     ['laringe', 'Músculos da laringe', 'Musculi laryngis', 'Cricotireóideo, cricoaritenóideos, tireoaritenóideo e aritenóideos. Abrem, fecham e tensionam as pregas vocais para respirar e falar.'],
     ['supra-hioideos', 'Músculos supra-hióideos', 'Musculi suprahyoidei', 'Digástrico (ventres anterior e posterior e tendão intermédio), estilo-hióideo, milo-hióideo e genio-hióideo. Elevam o hioide ao engolir e ajudam a abrir a boca.'],
@@ -392,9 +398,24 @@ const PARTS = [
   },
   ...LIMB_BONES('superior'),
   {
-    id: 'pelve', name: 'Pelve', latin: 'Pelvis', system: 'esqueleto', color: 0xe9dfc8,
-    desc: 'Anel ósseo formado pelos ossos do quadril, sacro e cóccix. Transfere o peso do tronco para as pernas e protege os órgãos pélvicos.',
+    id: 'ilio', name: 'Ílio', latin: 'Os ilium', system: 'esqueleto', color: 0xe9dfc8,
+    desc: 'Parte superior e mais larga do osso do quadril, com a asa e a crista ilíaca (o "osso da cintura"). Forma a parte de cima do acetábulo e se articula com o sacro. No adulto está fundido ao ísquio e ao púbis.',
     build: pelvis,
+  },
+  {
+    id: 'isquio', name: 'Ísquio', latin: 'Os ischii', system: 'esqueleto', color: 0xe9dfc8,
+    desc: 'Parte posterior e inferior do osso do quadril. Seu túber isquiático é o osso em que nos sentamos e dá origem aos músculos posteriores da coxa. No adulto está fundido ao ílio e ao púbis.',
+    build: () => [],
+  },
+  {
+    id: 'pubis', name: 'Púbis', latin: 'Os pubis', system: 'esqueleto', color: 0xe9dfc8,
+    desc: 'Parte anterior do osso do quadril, com os ramos superior e inferior em volta do forame obturado. Os dois púbis se unem na sínfise púbica. No adulto está fundido ao ílio e ao ísquio.',
+    build: () => [],
+  },
+  {
+    id: 'sesamoides-mao', name: 'Ossos sesamoides da mão', latin: 'Ossa sesamoidea manus', system: 'esqueleto', color: 0xe9dfc8,
+    desc: 'Dois pequenos ossos na face palmar da cabeça do 1º metacarpal, dentro dos tendões do flexor curto e do adutor do polegar, de cada lado do tendão do flexor longo do polegar. Aumentam a alavanca e protegem os tendões.',
+    build: () => [],
   },
   {
     id: 'femur', name: 'Fêmur', latin: 'Femur', system: 'esqueleto', color: 0xe9dfc8,
@@ -557,12 +578,12 @@ const HEAD_BONES = /^(osso-(frontal|parietal|occipital|temporal|esfenoide|etmoid
 REGION_LABELS['ossos-cabeca'] = 'Cabeça';
 REGION_LABELS['ossos-corpo'] = 'Cinturas, membros e pelve';
 Object.assign(REGION_LABELS, { 'coluna-cervical': 'Coluna cervical', 'coluna-toracica': 'Coluna torácica', 'coluna-lombar': 'Coluna lombar', 'sacro-coccix': 'Sacro e cóccix', costelas: 'Costelas e cartilagens costais', esterno: 'Esterno' });
-const LIMB_REGION = { clavicula: 'cintura-escapular', escapula: 'cintura-escapular', umero: 'braco-osso', pelve: 'cintura-pelvica', femur: 'coxa-ossos', patela: 'coxa-ossos' };
+const LIMB_REGION = { clavicula: 'cintura-escapular', escapula: 'cintura-escapular', umero: 'braco-osso', ilio: 'cintura-pelvica', isquio: 'cintura-pelvica', pubis: 'cintura-pelvica', 'sesamoides-mao': 'metacarpo', femur: 'coxa-ossos', patela: 'coxa-ossos' };
 for (const p of PARTS) if (p.system === 'esqueleto' && !p.region) p.region = HEAD_BONES.test(p.id) ? 'ossos-cabeca' : LIMB_REGION[p.id] || 'ossos-corpo';
 Object.assign(REGION_LABELS, {
   'cintura-escapular': 'Membro superior: cíngulo do membro superior (clavícula e escápula)', 'braco-osso': 'Membro superior: braço (úmero)',
   'antebraco-ossos': 'Membro superior: antebraço (rádio e ulna)', carpo: 'Membro superior: carpo (punho)', metacarpo: 'Membro superior: metacarpo (palma)',
-  'falanges-mao': 'Membro superior: falanges da mão', 'cintura-pelvica': 'Membro inferior: osso do quadril', 'coxa-ossos': 'Membro inferior: coxa e joelho (fêmur e patela)',
+  'falanges-mao': 'Membro superior: falanges da mão', 'cintura-pelvica': 'Membro inferior: osso do quadril (ílio, ísquio e púbis)', 'coxa-ossos': 'Membro inferior: coxa e joelho (fêmur e patela)',
   'perna-ossos': 'Membro inferior: perna (tíbia e fíbula)', tarso: 'Membro inferior: tarso', metatarso: 'Membro inferior: metatarso e sesamoides', 'falanges-pe': 'Membro inferior: falanges do pé',
 });
 // órgãos da cabeça e sistema nervoso: estruturas separadas, agrupadas por região
@@ -628,7 +649,7 @@ Object.assign(REGION_LABELS, {
   pulmoes: 'Pulmões (lobos)', bronquios: 'Traqueia e árvore brônquica', coracao: 'Coração (câmaras, valvas e músculos papilares)',
   figado: 'Fígado (segmentos hepáticos)', vesicula: 'Vesícula biliar e ducto colédoco', pancreas: 'Pâncreas e ductos pancreáticos',
   esofago: 'Esôfago', estomago: 'Estômago', intestinos: 'Intestinos, tênias e mesocolo', rins: 'Rins e ureteres',
-  bexiga: 'Bexiga urinária e uretra', genitais: 'Órgãos genitais masculinos', baco: 'Baço', 'sistema-linfatico': 'Sistema linfático (timo, ducto torácico, cisterna do quilo)',
+  bexiga: 'Bexiga urinária e uretra', genitais: 'Órgãos genitais masculinos', baco: 'Baço', 'sistema-linfatico': 'Sistema linfático (timo, linfonodos, troncos e ductos linfáticos)', 'nariz-externo': 'Nariz externo',
 });
 // órgãos que continuam como peça inteira (tórax, abdome e pelve) ganham um subtítulo próprio
 for (const p of PARTS) if (p.system === 'orgaos' && !p.region) p.region = 'orgaos-tronco';
