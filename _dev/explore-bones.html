@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Explorar ossos</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script></head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out">carregando…</pre>
+<script type="module">
+// Ferramenta de desenvolvimento: deixa as malhas do esqueleto em window.V (por osso e lado) para testar
+// as regras de face-landmarks.js no console.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('../models/esqueleto.glb');
+gltf.scene.updateMatrixWorld(true);
+const V = {};
+gltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const P = o.geometry.attributes.position, d = { all: [], r: [], l: [] };
+  for (let i = 0; i < P.count; i++) { const p = new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); d.all.push(p); (p.x < 0 ? d.r : d.l).push(p); }
+  V[o.name] = d;
+});
+Object.assign(window, { V, THREE, gltf });
+// primeira batida de um raio (origem e direção em cm) contra um osso; devolve o ponto em cm ou null
+const rc = new THREE.Raycaster();
+window.hit = (bone, o, d) => {
+  rc.set(new THREE.Vector3(...o).multiplyScalar(0.01), new THREE.Vector3(...d).normalize());
+  const h = rc.intersectObject(gltf.scene.getObjectByName(bone), true)[0];
+  return h ? h.point.toArray().map((x) => +(x * 100).toFixed(2)) : null;
+};
+// visualizador: show('maxila', [pontos {p, label}], direção da câmera [x,y,z])
+const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+const W = innerWidth - 20, H = innerHeight - 20;
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+renderer.domElement.style.position = 'absolute'; renderer.domElement.style.left = '0'; renderer.domElement.style.top = '0';
+const overlay = document.createElement('div'); Object.assign(overlay.style, { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px', pointerEvents: 'none', font: '12px sans-serif' }); document.body.appendChild(overlay);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x202428);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2)); const dl = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(dl);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.001, 10);
+const controls = new OrbitControls(camera, renderer.domElement);
+const shown = new THREE.Group(); scene.add(shown);
+gltf.scene.traverse((o) => { if (o.isMesh) o.geometry.computeVertexNormals(); if (o.isMesh) o.material =new THREE.MeshStandardMaterial({ color: 0xe9dfc8, roughness: 0.8 }); });
+let labels = [];
+window.show = (bones, pts = [], dir = [0, 0, 1], zoom = 1) => {
+  shown.clear(); labels.forEach((l) => l.el.remove()); labels = [];
+  const box = new THREE.Box3();
+  for (const b of [].concat(bones)) { const o = gltf.scene.getObjectByName(b); const c = o.clone(); shown.add(c); box.expandByObject(o); }
+  pts.forEach((t, i) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.0012 * zoom, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff5a00, depthTest: false })); m.renderOrder = 9; m.position.copy(t.p); shown.add(m);
+    const el = document.createElement('div'); el.textContent = `${i + 1} ${t.label}`; Object.assign(el.style, { position: 'absolute', color: '#ffd27a', textShadow: '0 0 3px #000', whiteSpace: 'nowrap' }); overlay.appendChild(el); labels.push({ el, p: t.p });
+  });
+  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / zoom;
+  controls.target.copy(c); camera.position.copy(c).addScaledVector(new THREE.Vector3(...dir).normalize(), r * 2.2); camera.lookAt(c);
+  dl.position.copy(camera.position); controls.update(); draw();
+};
+function draw() {
+  renderer.render(scene, camera);
+  for (const l of labels) { const v = l.p.clone().project(camera); l.el.style.left = ((v.x + 1) / 2) * W + 4 + 'px'; l.el.style.top = ((1 - v.y) / 2) * H - 8 + 'px'; }
+}
+controls.addEventListener('change', () => { dl.position.copy(camera.position); draw(); });
+// pontos das regras de um osso
+const nearest = (bone, p) => { const q = new THREE.Vector3(...p).multiplyScalar(0.01); let b = null, bd = Infinity; for (const v of V[bone].all) { const d = v.distanceToSquared(q); if (d < bd) { bd = d; b = v; } } return b.toArray().map((x) => x * 100); };
+window.facePts = (bone, side = 'r') => {
+  const out = [];
+  for (const f of window.FACE.filter((x) => x.bone === bone)) {
+    const c = window.place(f, f.side === 'm' ? 'm' : side, { hit: window.hit, nearest });
+    if (c) out.push({ p: new THREE.Vector3(...c).multiplyScalar(0.01), label: f.key }); else console.warn('sem ponto', f.key);
+  }
+  return out;
+};
+window.reloadFace = async () => { const m = await import(`./face-landmarks.js?t=${Date.now()}`); window.FACE = m.default; window.place = m.place; };
+await window.reloadFace();
+document.getElementById('out').textContent = '';
+window.ready = true;
+</script>
+</body>
+</html>

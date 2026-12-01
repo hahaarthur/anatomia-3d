@@ -16,13 +16,19 @@ que não se aplicam a este corpo.
 - Meninges do crânio: dura-máter, foice do cérebro e tentório do cerebelo (cobririam o encéfalo)
 
 ## Marcações de acidentes ósseos (pontos com nome, não são modelos 3D)
-- Ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas): o modelo só traz marcações no
-  frontal, parietal, occipital, temporal e esfenoide
-- Vértebras e costelas: cada acidente vem marcado em um exemplar só (atlas, áxis, C4, T8, L2, L3, sacro, cóccix,
-  6ª costela, manúbrio e corpo do esterno); as outras aparecem sem pontos
-- Mão e pé: marcações em um exemplar só (3º metacarpal, 3º metatarsal, falanges do 3º dedo, escafoide, trapézio,
-  hamato, navicular, cuboide)
-- Clavícula, escápula, úmero, fêmur e patela: só as marcações que o modelo traz (não foram revisadas uma a uma)
+Feitas em 01/12/2026 (`_dev/landmarks-extra.html` gera `models/landmarks-extra.json`):
+- Propagadas para todos os ossos equivalentes: o Z-Anatomy marca cada acidente num exemplar só (C4, T8, L2, L3,
+  6ª costela, 3º metacarpal, 3º metatarsal, falanges do 3º dedo). O osso de origem é encaixado no de destino (ICP) e o
+  ponto é colado na superfície; cada osso recebe só o que ele tem (ex.: fóveas costais só nas torácicas, com fóvea única
+  na T11–T12; tubérculo carótico na C6; o áxis só com o arco; costelas 1, 11 e 12 sem as partes que não têm)
+- Novas, posicionadas na malha: maxila, zigomático, nasal, lacrimal, palatino, concha nasal inferior, vômer, etmoide,
+  ramo da mandíbula e patela
+- Revisão: marcações cuja ponta caía no osso vizinho (cabeça do rádio na ulna, face auricular do ílio no sacro, face
+  articular inferior da tíbia no tálus...) foram coladas no próprio osso; sulcos do poplíteo, do subclávio e do fibular
+  longo e o tubérculo do adutor, que o filtro de "inserção muscular" escondia, voltaram
+
+Sem pontos de propósito: semilunar, piramidal, pisiforme, trapezoide, capitato, cuneiformes, cartilagens costais e
+sesamoides não têm acidentes com nome próprio na Terminologia Anatômica
 
 ## Observações
 - O longuíssimo do lombo vem junto com o longuíssimo do tórax (parte lombar), como na nomenclatura atual

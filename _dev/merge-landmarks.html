@@ -8,7 +8,7 @@
 // e confere se toda chave usada em landmarks.json tem tradução.
 const out = document.getElementById('out'); const log = (s) => { out.textContent += s + '\n'; };
 const info = {};
-for (const n of [1, 2, 3, 4, 5]) {
+for (const n of [1, 2, 3, 4, 5, 6]) {
   try { const m = await import(`./lm-pt-${n}.js?t=${Date.now()}`); Object.assign(info, m.default); log(`lm-pt-${n}.js: ${Object.keys(m.default).length}`); }
   catch (e) { log(`lm-pt-${n}.js: ERRO ${e.message}`); }
 }
@@ -16,7 +16,9 @@ for (const n of [1, 2, 3, 4, 5]) {
 const MUSCLE_MARK = /muscle|^(flexor|extensor|abductor|adductor|levator|scalenus|splenius|transverse_head|oblique_head)/i;
 const GROUP = /^(bones_of|skeleton|cranium$|teeth$|ribs?$|true_ribs|false_ribs|floating_ribs|costal_cartilages|costal_arch|vertebral_column|(cervical|thoracic|lumbar)_vertebrae|carpal_bones|metacarpal_bones|phalanges_of|tarsal_bones|metatarsal_bones|ilium$|ischium$|pubis$|pelvic_girdle|auditory_ossicles|mandibular_dental_arch|maxillary_dental_arch)|_skeleton$/i;
 let dropped = 0;
-for (const [k, v] of Object.entries(info)) if (v[0] && (MUSCLE_MARK.test(k) || GROUP.test(k))) { info[k] = [null, ...v.slice(1)]; dropped++; }
+// ...menos os acidentes do próprio osso que têm "músculo" no nome (sulcos e o tubérculo do adutor)
+const BONE_MARK = /^groove_for_|^adductor_tubercle$/i;
+for (const [k, v] of Object.entries(info)) if (v[0] && !BONE_MARK.test(k) && (MUSCLE_MARK.test(k) || GROUP.test(k))) { info[k] = [null, ...v.slice(1)]; dropped++; }
 log(`descartados (inserção muscular / grupo): ${dropped}`);
 // correções de nome conferidas no Netter (name-fixes.json: { chave: { para } })
 const fixes = await fetch('name-fixes.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -81,6 +83,7 @@ for (const [k, v] of Object.entries(info)) {
 log(`membros divididos: ${JSON.stringify(limb)} | sem osso: ${limbUnsure.join(', ') || 'nenhum'}`);
 // Osso do quadril dividido em ílio, ísquio e púbis: pelo nome quando ele diz o osso, senão o mais perto.
 const PELVIS_BY_NAME = [
+  [/^acetabular_notch$/i, 'isquio'], // borda inferior do acetábulo (o osso mais perto engana: é a cabeça do fêmur)
   [/ilium|iliac|ala_of|gluteal_line|auricular_surface|arcuate_line|iliopubic|tubercle_of_iliac/i, 'ilio'],
   [/ischi|lesser_sciatic/i, 'isquio'],
   [/pubi|pubic|pecten|symphys|obturator_crest|obturator_groove/i, 'pubis'],

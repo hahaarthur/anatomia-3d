@@ -9,11 +9,20 @@ export function createLandmarks({ scene, camera, viewport, onPick, reservedBotto
   // landmarks.json: posições por osso (atribuídas por proximidade)
   // landmarks-info.json: { chave: [osso correto, nome, latim, descrição] } — o osso daqui é o que vale
   let data = null;
-  const loading = Promise.all([getJson('models/landmarks.json'), getJson('models/landmarks-info.json')]).then(([pos, info]) => {
+  // landmarks-extra.json: [{ bone, key, side, anchor, tip }] — marcações propagadas para os ossos equivalentes
+  // (cada vértebra, costela, metacarpal...) e acidentes novos; o osso vem no próprio item
+  const loading = Promise.all([getJson('models/landmarks.json'), getJson('models/landmarks-info.json'), getJson('models/landmarks-extra.json')]).then(([pos, info, extra]) => {
     data = {};
     for (const list of Object.values(pos)) for (const lm of list) {
       const i = info[lm.key]; if (!i || !i[0]) continue;
       (data[i[0]] ??= []).push({ ...lm, info: i.slice(1) });
+    }
+    for (const lm of Array.isArray(extra) ? extra : []) {
+      const i = info[lm.key]; if (!i || !i[1]) continue;
+      const list = (data[lm.bone] ??= []);
+      // correção ("fix"): a marcação original apontava para fora do osso; troca o ponto
+      const orig = lm.fix && list.find((l) => l.key === lm.key && l.side === lm.side);
+      if (orig) orig.anchor = lm.anchor; else if (!lm.fix) list.push({ ...lm, info: i.slice(1) });
     }
     // O modelo é simétrico (metade espelhada): marcação que só existe de um lado ganha a cópia espelhada no outro
     let mirrored = 0;

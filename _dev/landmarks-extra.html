@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Acidentes ósseos extras</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script></head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento: gera models/landmarks-extra.json.
+// 1) Propaga os acidentes que o Z-Anatomy marca num osso só (C4, T8, L3, 6ª costela, 3º metacarpal...) para os ossos
+//    equivalentes: encaixa a malha do osso de origem na do destino (ICP com rotação e escala) e cola o ponto na superfície.
+// 2) Acidentes novos nos ossos que não tinham marcação (face, mandíbula...), definidos em face-landmarks.js.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import FACE, { place } from './face-landmarks.js';
+const out = document.getElementById('out'); const log = (s) => { out.textContent += s + '\n'; };
+
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('../models/esqueleto.glb');
+gltf.scene.updateMatrixWorld(true);
+const V = {}; // id -> { all, r, l, m } listas de Vector3 (metros, referencial do app)
+gltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const P = o.geometry.attributes.position, d = { all: [], r: [], l: [] };
+  for (let i = 0; i < P.count; i++) {
+    const p = new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld);
+    d.all.push(p); (p.x < 0 ? d.r : d.l).push(p);
+  }
+  V[o.name] = d;
+});
+const pos = await (await fetch('../models/landmarks.json')).json();
+const info = await (await fetch('../models/landmarks-info.json', { cache: 'no-store' })).json();
+
+// pontos de origem: { osso: { chave: { r|l|m: Vector3 } } } (o osso é o de landmarks-info.json)
+const SRC = {};
+for (const list of Object.values(pos)) for (const lm of list) {
+  const b = info[lm.key]?.[0]; if (!b) continue;
+  const e = ((SRC[b] ??= {})[lm.key] ??= {});
+  e[lm.side] = new THREE.Vector3(...lm.anchor);
+}
+// lado que falta = espelho (o modelo é simétrico)
+for (const keys of Object.values(SRC)) for (const e of Object.values(keys)) {
+  if (e.r && !e.l) e.l = new THREE.Vector3(-e.r.x, e.r.y, e.r.z);
+  if (e.l && !e.r) e.r = new THREE.Vector3(-e.l.x, e.l.y, e.l.z);
+}
+
+// ---------- registro (ICP com semelhança: rotação + escala + translação) ----------
+const sample = (arr, n) => { const s = Math.max(1, Math.floor(arr.length / n)); return arr.filter((_, i) => i % s === 0); };
+function grid(points, cell) {
+  const g = new Map(), k = (x, y, z) => `${x},${y},${z}`;
+  for (const p of points) { const key = k(Math.floor(p.x / cell), Math.floor(p.y / cell), Math.floor(p.z / cell)); let c = g.get(key); if (!c) g.set(key, (c = [])); c.push(p); }
+  return (q) => {
+    const cx = Math.floor(q.x / cell), cy = Math.floor(q.y / cell), cz = Math.floor(q.z / cell);
+    for (let r = 1; r <= 6; r++) {
+      let best = null, bd = Infinity;
+      for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) for (let dz = -r; dz <= r; dz++) {
+        const c = g.get(k(cx + dx, cy + dy, cz + dz)); if (!c) continue;
+        for (const p of c) { const d = p.distanceToSquared(q); if (d < bd) { bd = d; best = p; } }
+      }
+      if (best && Math.sqrt(bd) <= r * cell) return best;
+    }
+    let best = points[0], bd = Infinity; for (const p of points) { const d = p.distanceToSquared(q); if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+}
+// autovetor do maior autovalor de uma matriz 4x4 simétrica (Jacobi)
+function maxEigen4(A) {
+  const a = A.map((r) => r.slice()), v = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+  for (let sweep = 0; sweep < 50; sweep++) {
+    let off = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) off += a[i][j] ** 2;
+    if (off < 1e-22) break;
+    for (let p = 0; p < 4; p++) for (let q = p + 1; q < 4; q++) {
+      if (Math.abs(a[p][q]) < 1e-30) continue;
+      const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+      const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < 4; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; }
+      for (let k = 0; k < 4; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; }
+      for (let k = 0; k < 4; k++) { const vkp = v[k][p], vkq = v[k][q]; v[k][p] = c * vkp - s * vkq; v[k][q] = s * vkp + c * vkq; }
+    }
+  }
+  let m = 0; for (let i = 1; i < 4; i++) if (a[i][i] > a[m][m]) m = i;
+  return [v[0][m], v[1][m], v[2][m], v[3][m]];
+}
+// melhor semelhança que leva A em B (pares), método de Horn
+function similarity(A, B) {
+  const ca = new THREE.Vector3(), cb = new THREE.Vector3();
+  A.forEach((p) => ca.add(p)); B.forEach((p) => cb.add(p)); ca.divideScalar(A.length); cb.divideScalar(B.length);
+  let S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], sa = 0, sb = 0;
+  for (let i = 0; i < A.length; i++) {
+    const a = [A[i].x - ca.x, A[i].y - ca.y, A[i].z - ca.z], b = [B[i].x - cb.x, B[i].y - cb.y, B[i].z - cb.z];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) S[r][c] += a[r] * b[c];
+    sa += a[0] ** 2 + a[1] ** 2 + a[2] ** 2; sb += b[0] ** 2 + b[1] ** 2 + b[2] ** 2;
+  }
+  const [[xx, xy, xz], [yx, yy, yz], [zx, zy, zz]] = S;
+  const N = [[xx + yy + zz, yz - zy, zx - xz, xy - yx], [yz - zy, xx - yy - zz, xy + yx, zx + xz], [zx - xz, xy + yx, -xx + yy - zz, yz + zy], [xy - yx, zx + xz, yz + zy, -xx - yy + zz]];
+  const [w, x, y, z] = maxEigen4(N);
+  const q = new THREE.Quaternion(x, y, z, w).normalize();
+  const s = Math.sqrt(sb / sa);
+  const M = new THREE.Matrix4().compose(new THREE.Vector3(), q, new THREE.Vector3(s, s, s));
+  const t = cb.clone().sub(ca.clone().applyMatrix4(M));
+  return new THREE.Matrix4().makeTranslation(t.x, t.y, t.z).multiply(M);
+}
+function icp(src, dst, T0, iters = 40) {
+  const S = sample(src, 900), D = sample(dst, 900);
+  const nnD = grid(dst, 0.003), nnS = grid(src, 0.003);
+  let T = T0.clone(), err = Infinity;
+  for (let it = 0; it < iters; it++) {
+    const inv = T.clone().invert(), A = [], B = [];
+    let e = 0;
+    for (const p of S) { const q = p.clone().applyMatrix4(T), n = nnD(q); A.push(p); B.push(n); e += q.distanceTo(n); }
+    for (const p of D) { const q = p.clone().applyMatrix4(inv), n = nnS(q); A.push(n); B.push(p); e += n.clone().applyMatrix4(T).distanceTo(p); }
+    err = e / (S.length + D.length);
+    T = similarity(A, B);
+  }
+  return { T, err };
+}
+const centroid = (arr) => arr.reduce((c, p) => c.add(p), new THREE.Vector3()).divideScalar(arr.length);
+// eixo longo (PCA) apontando para longe de "ref" (proximal -> distal)
+function longAxis(arr, ref) {
+  const c = centroid(arr); const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const p of arr) { const d = [p.x - c.x, p.y - c.y, p.z - c.z]; for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) C[r][k] += d[r] * d[k]; }
+  let v = new THREE.Vector3(1, 1, 1).normalize();
+  for (let i = 0; i < 60; i++) v = new THREE.Vector3(C[0][0] * v.x + C[0][1] * v.y + C[0][2] * v.z, C[1][0] * v.x + C[1][1] * v.y + C[1][2] * v.z, C[2][0] * v.x + C[2][1] * v.y + C[2][2] * v.z).normalize();
+  if (v.dot(c.clone().sub(ref)) < 0) v.negate();
+  let lo = Infinity, hi = -Infinity; for (const p of arr) { const t = p.clone().sub(c).dot(v); lo = Math.min(lo, t); hi = Math.max(hi, t); }
+  return { c, v, len: hi - lo };
+}
+// encaixe de osso longo: alinha os eixos (proximal->distal) e testa 8 giros em volta do eixo
+function fitLong(src, dst, ref) {
+  const a = longAxis(src, ref), b = longAxis(dst, ref), s = b.len / a.len;
+  let best = null;
+  for (let k = 0; k < 8; k++) {
+    const q = new THREE.Quaternion().setFromAxisAngle(b.v, (k * Math.PI) / 4).multiply(new THREE.Quaternion().setFromUnitVectors(a.v, b.v));
+    const R = new THREE.Matrix4().compose(new THREE.Vector3(), q, new THREE.Vector3(s, s, s));
+    const t = b.c.clone().sub(a.c.clone().applyMatrix4(R));
+    const r = icp(src, dst, new THREE.Matrix4().makeTranslation(t.x, t.y, t.z).multiply(R), 25);
+    if (!best || r.err < best.err) best = r;
+  }
+  return best;
+}
+const fitNear = (src, dst) => { const t = centroid(dst).sub(centroid(src)); return icp(src, dst, new THREE.Matrix4().makeTranslation(t.x, t.y, t.z)); };
+const snap = (p, arr) => { let b = arr[0], bd = Infinity; for (const q of arr) { const d = q.distanceToSquared(p); if (d < bd) { bd = d; b = q; } } return { p: b.clone(), d: Math.sqrt(bd) }; };
+
+// ---------- regras de propagação ----------
+const OUT = []; const stats = [];
+const emit = (bone, key, side, anchor, arr) => {
+  const c = centroid(arr), dir = anchor.clone().sub(c).normalize();
+  const r4 = (v) => v.toArray().map((x) => +x.toFixed(4));
+  OUT.push({ bone, key, side, anchor: r4(anchor), tip: r4(anchor.clone().addScaledVector(dir, 0.02)) });
+};
+const sideOf = (p) => (Math.abs(p.x) < 0.005 ? 'm' : p.x < 0 ? 'r' : 'l');
+
+// Coluna e costelas: cadeia de vizinho em vizinho (cada passo encaixa ossos quase iguais).
+// keysFor(bone) = chaves que existem naquele osso (+ renomeações).
+function chain(srcBone, path, keysFor, bilateral) {
+  const sides = bilateral ? ['r', 'l'] : ['all'];
+  for (const sd of sides) {
+    let cur = {}; // chave -> pontos (para ossos ímpares: r/l/m; para pares: o lado sd)
+    for (const [k, e] of Object.entries(SRC[srcBone])) cur[k] = bilateral ? { [sd]: e[sd] } : { ...e };
+    let prev = srcBone;
+    for (const bone of path) {
+      const A = V[prev][sd], B = V[bone][sd];
+      const { T, err } = fitNear(A, B);
+      const next = {}; let maxd = 0;
+      for (const [k, e] of Object.entries(cur)) {
+        next[k] = {};
+        for (const [s, p] of Object.entries(e)) { if (!p) continue; const m = snap(p.clone().applyMatrix4(T), B); next[k][s] = m.p; maxd = Math.max(maxd, m.d); }
+      }
+      cur = next; prev = bone;
+      const want = keysFor(bone); let n = 0;
+      for (const [k, e] of Object.entries(cur)) {
+        const name = want[k]; if (!name) continue;
+        for (const [s, p] of Object.entries(e)) { emit(bone, name, bilateral ? s : sideOf(p), p, B); n++; }
+      }
+      stats.push(`${srcBone} -> ${bone}${bilateral ? ' ' + sd : ''}: erro ${(err * 1000).toFixed(2)} mm, maior ajuste ${(maxd * 1000).toFixed(1)} mm, ${n} pontos`);
+    }
+  }
+}
+const pick = (...ks) => Object.fromEntries(ks.map((k) => (Array.isArray(k) ? k : [k, k])));
+
+// Vértebras: as marcações gerais (L3 e L2) vão para todas as vértebras de C3 a L5 (e o áxis, as que ele tem)
+// (as duas da L2 seguem numa cadeia própria, a partir da L2)
+const VGEN = ['Lamina_of_vertebral_arch', 'Superior_articular_facet_of_vertebra', 'Superior_vertebral_notch', 'Vertebral_foramen', 'Spinous_process', 'Pars_interarticularis_of_vertebral_arch', 'Inferior_articular_facet_of_vertebra', 'Pedicle_of_vertebral_arch', 'Inferior_vertebral_notch', 'Intervertebral_surface', 'Transverse_process', 'Vertebral_arch', 'Vertebral_body', 'Annular_epiphysis', 'Intervertebral_foramen', 'Superior_articular_process_of_vertebra'];
+const LUMBAR = ['Costal_part_of_transverse_process', 'Lateral_part_of_transverse_process'];
+const AXIS_KEYS = ['Lamina_of_vertebral_arch', 'Spinous_process', 'Inferior_articular_facet_of_vertebra', 'Pedicle_of_vertebral_arch', 'Inferior_vertebral_notch', 'Transverse_process', 'Vertebral_arch', 'Vertebral_foramen'];
+const vkeys = (bone) => {
+  if (bone === 'axis') return pick(...AXIS_KEYS);
+  const ks = [...VGEN]; if (/^vertebra-l/.test(bone)) ks.push(...LUMBAR);
+  if (/^vertebra-c/.test(bone)) return pick(...ks.filter((k) => k !== 'Transverse_process'), ['Transverse_process', 'Transverse_process']);
+  return pick(...ks);
+};
+const Ts = (a, b) => Array.from({ length: Math.abs(b - a) + 1 }, (_, i) => `vertebra-t${a + Math.sign(b - a) * i}`);
+chain('vertebra-l3', ['vertebra-l4', 'vertebra-l5'], vkeys, false);
+chain('vertebra-l3', ['vertebra-l2', 'vertebra-l1', ...Ts(12, 1), 'vertebra-c7', 'vertebra-c6', 'vertebra-c5', 'vertebra-c4', 'vertebra-c3', 'axis'], vkeys, false);
+chain('vertebra-l2', ['vertebra-l3', 'vertebra-l4', 'vertebra-l5'], vkeys, false);
+chain('vertebra-l2', ['vertebra-l1', ...Ts(12, 1), 'vertebra-c7', 'vertebra-c6', 'vertebra-c5', 'vertebra-c4', 'vertebra-c3'], vkeys, false);
+// Cervicais típicas (marcações da C4)
+const ckeys = (bone) => bone === 'vertebra-c7'
+  ? pick('Foramen_transversarium', 'Uncinate_process_of_vertebra', 'Groove_for_spinal_nerve', 'Posterior_tubercle_of_transverse_process')
+  : bone === 'vertebra-c6'
+    ? pick('Foramen_transversarium', 'Uncinate_process_of_vertebra', 'Groove_for_spinal_nerve', 'Posterior_tubercle_of_transverse_process', ['Anterior_tubercle_of_transverse_process', 'Carotid_tubercle'])
+    : pick('Foramen_transversarium', 'Uncinate_process_of_vertebra', 'Groove_for_spinal_nerve', 'Posterior_tubercle_of_transverse_process', 'Anterior_tubercle_of_transverse_process');
+chain('vertebra-c4', ['vertebra-c3'], ckeys, false);
+chain('vertebra-c4', ['vertebra-c5', 'vertebra-c6', 'vertebra-c7'], ckeys, false);
+// Torácicas (fóveas costais da T8)
+const tkeys = (bone) => {
+  const n = +bone.split('-t')[1];
+  if (n >= 11) return pick(['Superior_costal_facet', 'Costal_facet']);
+  if (n === 10) return pick('Superior_costal_facet', 'Transverse_costal_facet');
+  return pick('Superior_costal_facet', 'Inferior_costal_facet', 'Transverse_costal_facet');
+};
+chain('vertebra-t8', Ts(7, 1), tkeys, false);
+chain('vertebra-t8', Ts(9, 12), tkeys, false);
+// Costelas (6ª costela)
+const RIB_ALL = ['Crest_of_head_of_rib', 'Angle_of_rib', 'Body_of_rib', 'Crest_of_neck_of_rib', 'Tubercle_of_rib', 'Costal_groove', 'Head_of_rib', 'Articular_facet_of_tubercle_of_rib', 'Articular_facets_of_head_of_rib', 'Neck_of_rib'];
+const rkeys = (bone) => {
+  const n = +bone.split('-')[1];
+  if (n === 1) return pick('Head_of_rib', 'Neck_of_rib', 'Tubercle_of_rib', 'Body_of_rib', 'Articular_facet_of_tubercle_of_rib', 'Articular_facets_of_head_of_rib');
+  if (n === 11) return pick('Head_of_rib', 'Articular_facets_of_head_of_rib', 'Neck_of_rib', 'Body_of_rib', 'Angle_of_rib', 'Costal_groove');
+  if (n === 12) return pick('Head_of_rib', 'Articular_facets_of_head_of_rib', 'Neck_of_rib', 'Body_of_rib');
+  return pick(...RIB_ALL);
+};
+chain('costela-6', [5, 4, 3, 2, 1].map((n) => `costela-${n}`), rkeys, true);
+chain('costela-6', [7, 8, 9, 10, 11, 12].map((n) => `costela-${n}`), rkeys, true);
+
+// Mão e pé: encaixe direto pelo eixo longo (o 1º metacarpal é girado em relação aos outros)
+function direct(srcBone, targets, keys, refBone) {
+  for (const sd of ['r', 'l']) {
+    const ref = centroid(V[refBone][sd]);
+    for (const bone of targets) {
+      if (!V[bone]) { stats.push(`  sem malha: ${bone}`); continue; }
+      const A = V[srcBone][sd], B = V[bone][sd];
+      const { T, err } = fitLong(A, B, ref);
+      let n = 0, maxd = 0;
+      for (const [k, name] of Object.entries(keys(bone))) {
+        const p = SRC[srcBone][k]?.[sd]; if (!p) continue;
+        const m = snap(p.clone().applyMatrix4(T), B); maxd = Math.max(maxd, m.d);
+        emit(bone, name, sd, m.p, B); n++;
+      }
+      stats.push(`${srcBone} -> ${bone} ${sd}: erro ${(err * 1000).toFixed(2)} mm, maior ajuste ${(maxd * 1000).toFixed(1)} mm, ${n} pontos`);
+    }
+  }
+}
+const ALL_PH = (k) => () => pick(...k);
+direct('metacarpal-3', ['metacarpal-1', 'metacarpal-2', 'metacarpal-4', 'metacarpal-5'], ALL_PH(['Head_of_metacarpal_bone', 'Metacarpal_base', 'Body_of_metacarpal_bone']), 'osso-capitato');
+direct('falange-proximal-mao-3', [1, 2, 4, 5].map((n) => `falange-proximal-mao-${n}`).concat([2, 3, 4, 5].map((n) => `falange-media-mao-${n}`)), ALL_PH(['Head_of_phalanx_of_hand', 'Base_of_phalanx_of_hand', 'Body_of_phalanx_of_hand', 'Trochlea_of_phalanx_of_hand']), 'osso-capitato');
+direct('falange-proximal-mao-3', [1, 2, 3, 4, 5].map((n) => `falange-distal-mao-${n}`), ALL_PH(['Base_of_phalanx_of_hand', 'Body_of_phalanx_of_hand']), 'osso-capitato');
+SRC['falange-distal-mao-3'] && direct('falange-distal-mao-3', [1, 2, 4, 5].map((n) => `falange-distal-mao-${n}`), ALL_PH(['Tuberosity_of_distal_phalanx_of_hand']), 'osso-capitato');
+direct('metatarsal-3', ['metatarsal-1', 'metatarsal-2', 'metatarsal-4', 'metatarsal-5'], ALL_PH(['Head_of_metatarsal_bone', 'Base_of_metatarsal_bone', 'Body_of_metatarsal_bone']), 'talus');
+direct('falange-proximal-pe-3', [1, 2, 4, 5].map((n) => `falange-proximal-pe-${n}`).concat([2, 3, 4, 5].map((n) => `falange-media-pe-${n}`)), ALL_PH(['Head_of_phalanx_of_foot', 'Base_of_phalanx_of_foot', 'Body_of_phalanx_of_foot', 'Trochlea_of_phalanx_of_foot']), 'talus');
+direct('falange-proximal-pe-3', [1, 2, 3, 4, 5].map((n) => `falange-distal-pe-${n}`), ALL_PH(['Base_of_phalanx_of_foot', 'Body_of_phalanx_of_foot']), 'talus');
+direct('falange-distal-pe-3', [1, 2, 4, 5].map((n) => `falange-distal-pe-${n}`), ALL_PH(['Tuberosity_of_distal_phalanx_of_foot']), 'talus');
+for (const s of stats) log(s);
+log(`propagados: ${OUT.length}`);
+
+// ---------- acidentes novos (face-landmarks.js): raio ou ponto sobre a malha do osso ----------
+const rc = new THREE.Raycaster();
+const ctx = {
+  hit: (bone, o, d) => {
+    rc.set(new THREE.Vector3(...o).multiplyScalar(0.01), new THREE.Vector3(...d).normalize());
+    const h = rc.intersectObject(gltf.scene.getObjectByName(bone), true)[0];
+    return h ? h.point.toArray().map((x) => x * 100) : null;
+  },
+  nearest: (bone, p) => snap(new THREE.Vector3(...p).multiplyScalar(0.01), V[bone].all).p.toArray().map((x) => x * 100),
+};
+let nNew = 0;
+for (const f of FACE) {
+  for (const sd of f.side === 'm' ? ['m'] : ['r', 'l']) {
+    const c = place(f, sd, ctx); if (!c) { log(`  não achou ${f.key} ${sd}`); continue; }
+    emit(f.bone, f.key, sd, new THREE.Vector3(...c).multiplyScalar(0.01), V[f.bone][sd === 'm' ? 'all' : sd]); nNew++;
+  }
+}
+log(`novos: ${nNew}`);
+
+// ---------- revisão das marcações do Z-Anatomy: ponto fora do próprio osso ----------
+// Algumas linhas de rótulo apontam para o osso vizinho (ex.: "cabeça do rádio" tocando a ulna, "face auricular do ílio"
+// no sacro). Se o ponto está a mais de 2 mm da superfície do osso ao qual pertence, ele vai para o ponto mais perto
+// dessa superfície (entra como correção, "fix", que landmarks.js aplica sobre a marcação original).
+// Forames, canais e aberturas são espaços: ficam onde estão.
+const SPACE = /foramen|foramina|canal|hiatus|aperture|inlet|outlet|space/i;
+const tris = {}; // osso -> { r, l, all } listas de triângulos [a,b,c]
+gltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const P = o.geometry.attributes.position, I = o.geometry.index, t = { r: [], l: [], all: [] };
+  const vtx = (i) => new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld);
+  const n = I ? I.count : P.count;
+  for (let i = 0; i < n; i += 3) {
+    const tri = new THREE.Triangle(vtx(I ? I.getX(i) : i), vtx(I ? I.getX(i + 1) : i + 1), vtx(I ? I.getX(i + 2) : i + 2));
+    t.all.push(tri); (tri.a.x + tri.b.x + tri.c.x < 0 ? t.r : t.l).push(tri);
+  }
+  tris[o.name] = t;
+});
+const closest = (p, list) => { const q = new THREE.Vector3(); let best = null, bd = Infinity; for (const t of list) { t.closestPointToPoint(p, q); const d = q.distanceToSquared(p); if (d < bd) { bd = d; best = q.clone(); } } return { p: best, d: Math.sqrt(bd) }; };
+const fixes = []; let checked = 0;
+for (const list of Object.values(pos)) for (const lm of list) {
+  const b = info[lm.key]?.[0]; if (!b || !tris[b] || SPACE.test(lm.key)) continue;
+  checked++;
+  const a = new THREE.Vector3(...lm.anchor), c = closest(a, tris[b][lm.side === 'm' ? 'all' : lm.side]);
+  if (!c.p || c.d < 0.002) continue;
+  const r4 = (v) => v.toArray().map((x) => +x.toFixed(4));
+  OUT.push({ bone: b, key: lm.key, side: lm.side, anchor: r4(c.p), tip: lm.tip, fix: true });
+  fixes.push(`${b} ${lm.key} ${lm.side}: ${(c.d * 1000).toFixed(1)} mm`);
+}
+log(`revisadas: ${checked}, corrigidas (fora do osso > 2 mm): ${fixes.length}`);
+for (const f of fixes) log('  ' + f);
+await fetch('../models/landmarks-extra.json', { method: 'PUT', body: JSON.stringify(OUT) });
+log('landmarks-extra.json salvo');
+window.done = true;
+</script>
+</body>
+</html>
