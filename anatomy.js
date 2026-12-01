@@ -59,6 +59,35 @@ function NERVES_JOINTS() {
   ];
 }
 
+// Ossos do tronco, um por estrutura (região = subtítulo da lista)
+function TRUNK_BONES() {
+  const b = (id, name, latin, desc, region) => ({ id, name, latin, desc, region, system: 'esqueleto', color: 0xe9dfc8, build: () => [] });
+  const ORD = ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta', 'Sétima', 'Oitava', 'Nona', 'Décima', 'Décima primeira', 'Décima segunda'];
+  const LAT = ['prima', 'secunda', 'tertia', 'quarta', 'quinta', 'sexta', 'septima', 'octava', 'nona', 'decima', 'undecima', 'duodecima'];
+  const ribKind = (n) => (n <= 7 ? 'Costela verdadeira: sua cartilagem se articula direto com o esterno.' : n <= 10 ? 'Costela falsa: sua cartilagem se une à cartilagem da costela de cima, sem chegar ao esterno.' : 'Costela flutuante: a ponta anterior fica livre na parede do abdome.');
+  const ribExtra = { 1: ' É a mais curta, larga e curva; a artéria e a veia subclávias passam sobre ela.', 2: ' Tem a tuberosidade para o músculo serrátil anterior.', 11: '', 12: ' É a mais curta das flutuantes; serve de referência para o rim.' };
+  const CERV = { 3: 'Vértebra cervical típica: corpo pequeno, forame transversário (por onde passa a artéria vertebral) e processo espinhoso bífido.',
+    6: 'Vértebra cervical típica; o tubérculo anterior do processo transverso (tubérculo carótico) serve de referência para comprimir a artéria carótida.',
+    7: 'Vértebra proeminente: tem o processo espinhoso mais longo do pescoço, fácil de palpar na base da nuca.' };
+  return [
+    b('atlas', 'Atlas (C1)', 'Atlas', 'Primeira vértebra cervical: um anel sem corpo e sem processo espinhoso, com massas laterais que sustentam o crânio. A articulação com o occipital permite o movimento de "sim".', 'coluna-cervical'),
+    b('axis', 'Áxis (C2)', 'Axis', 'Segunda vértebra cervical, com o dente do áxis, um pino que sobe dentro do anel do atlas. A articulação entre os dois permite girar a cabeça (movimento de "não").', 'coluna-cervical'),
+    ...[3, 4, 5, 6, 7].map((n) => b(`vertebra-c${n}`, `Vértebra C${n}`, `Vertebra cervicalis ${['', '', '', 'III', 'IV', 'V', 'VI', 'VII'][n]}`, CERV[n] || CERV[3], 'coluna-cervical')),
+    ...Array.from({ length: 12 }, (_, i) => b(`vertebra-t${i + 1}`, `Vértebra T${i + 1}`, `Vertebra thoracica ${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][i]}`,
+      'Vértebra torácica: tem fóveas costais no corpo e no processo transverso, onde se articulam as costelas, e processo espinhoso longo e inclinado para baixo.' + (i === 0 ? ' A T1 recebe a primeira costela inteira.' : i >= 10 ? ' Já se parece com uma vértebra lombar e se articula só com a cabeça da sua costela.' : ''), 'coluna-toracica')),
+    ...Array.from({ length: 5 }, (_, i) => b(`vertebra-l${i + 1}`, `Vértebra L${i + 1}`, `Vertebra lumbalis ${['I', 'II', 'III', 'IV', 'V'][i]}`,
+      'Vértebra lombar: corpo grande e robusto, que suporta o peso do tronco, e processo espinhoso curto e quadrado.' + (i === 3 ? ' A linha entre as cristas ilíacas passa na altura do processo espinhoso de L4 (referência para a punção lombar).' : i === 4 ? ' Articula-se com o sacro; é o nível mais comum de hérnia de disco junto com L4.' : ''), 'coluna-lombar')),
+    b('sacro', 'Sacro', 'Os sacrum', 'Cinco vértebras sacrais fundidas em um osso triangular, encaixado entre os ossos do quadril. Transmite o peso da coluna para a pelve.', 'sacro-coccix'),
+    b('coccix', 'Cóccix', 'Os coccygis', 'Três a cinco vértebras rudimentares fundidas na ponta da coluna. Ponto de fixação de músculos e ligamentos do assoalho pélvico.', 'sacro-coccix'),
+    ...ORD.map((o, i) => b(`costela-${i + 1}`, `${o} costela`, `Costa ${LAT[i]}`, ribKind(i + 1) + (ribExtra[i + 1] || ''), 'costelas')),
+    ...ORD.slice(0, 10).map((o, i) => b(`cartilagem-costal-${i + 1}`, `Cartilagem costal da ${o.toLowerCase()} costela`, `Cartilago costalis costae ${LAT[i]}`,
+      i < 7 ? 'Cartilagem hialina que liga a costela ao esterno e dá elasticidade à caixa torácica na respiração.' : 'Cartilagem hialina que se une à cartilagem de cima, formando o arco costal (a borda inferior da caixa torácica).', 'costelas')),
+    b('manubrio', 'Manúbrio do esterno', 'Manubrium sterni', 'Parte superior do esterno, onde se articulam as clavículas e as primeiras costelas. Tem a incisura jugular no topo.', 'esterno'),
+    b('corpo-esterno', 'Corpo do esterno', 'Corpus sterni', 'Parte média e mais longa do esterno, onde se prendem as cartilagens da 2ª à 7ª costela. A junção com o manúbrio forma o ângulo do esterno, na altura da 2ª costela.', 'esterno'),
+    b('processo-xifoide', 'Processo xifoide', 'Processus xiphoideus', 'Ponta inferior do esterno, cartilaginosa no jovem e ossificada no adulto. Referência para a massagem cardíaca, que deve ser feita acima dele.', 'esterno'),
+  ];
+}
+
 // Ossos e órgãos que só existem no modelo real (Z-Anatomy)
 function EXTRA_BONES_ORGANS() {
   const b = (id, name, latin, desc) => ({ id, name, latin, desc, system: 'esqueleto', color: 0xe9dfc8, build: () => [] });
@@ -300,21 +329,8 @@ const PARTS = [
     desc: 'Único osso móvel do crânio. Articula-se com o osso temporal (articulação temporomandibular) e permite mastigar e falar.',
     build: () => [ellipsoid([0, 1.575, 0.035], 0.065, [1, 0.45, 0.9])],
   },
-  {
-    id: 'coluna', name: 'Coluna vertebral', latin: 'Columna vertebralis', system: 'esqueleto', color: 0xe9dfc8,
-    desc: 'Eixo do corpo formado por 33 vértebras: 7 cervicais, 12 torácicas, 5 lombares, sacro e cóccix. Protege a medula espinal.',
-    build: spine,
-  },
-  {
-    id: 'costelas', name: 'Costelas', latin: 'Costae', system: 'esqueleto', color: 0xe9dfc8,
-    desc: '12 pares que formam a caixa torácica: 7 verdadeiras, 3 falsas e 2 flutuantes. Protegem o coração e os pulmões.',
-    build: ribs,
-  },
-  {
-    id: 'esterno', name: 'Esterno', latin: 'Sternum', system: 'esqueleto', color: 0xe9dfc8,
-    desc: 'Osso plano no centro do tórax, onde se prendem as costelas verdadeiras. Dividido em manúbrio, corpo e processo xifoide.',
-    build: () => [ellipsoid([0, 1.33, 0.1], 0.1, [0.22, 1, 0.08])],
-  },
+  // tronco: cada vértebra, par de costelas, cartilagem costal e parte do esterno é uma estrutura própria
+  ...TRUNK_BONES(),
   {
     id: 'clavicula', name: 'Clavícula', latin: 'Clavicula', system: 'esqueleto', color: 0xe9dfc8,
     desc: 'Liga o membro superior ao tronco, entre o esterno e a escápula. É um dos ossos mais fraturados do corpo.',
@@ -519,7 +535,8 @@ export const REGION_LABELS = Object.fromEntries([...VESSELS(), ...PARTS].map((v)
 // esqueleto: subtítulos "Cabeça" (ossos do crânio juntos) e "Tronco e membros"
 const HEAD_BONES = /^(osso-(frontal|parietal|occipital|temporal|esfenoide|etmoide|zigomatico|nasal|lacrimal|palatino)|maxila|concha-nasal-inferior|vomer|mandibula|dentes|hioide|ossiculos)$/;
 REGION_LABELS['ossos-cabeca'] = 'Cabeça';
-REGION_LABELS['ossos-corpo'] = 'Tronco e membros';
+REGION_LABELS['ossos-corpo'] = 'Cinturas, membros e pelve';
+Object.assign(REGION_LABELS, { 'coluna-cervical': 'Coluna cervical', 'coluna-toracica': 'Coluna torácica', 'coluna-lombar': 'Coluna lombar', 'sacro-coccix': 'Sacro e cóccix', costelas: 'Costelas e cartilagens costais', esterno: 'Esterno' });
 for (const p of PARTS) if (p.system === 'esqueleto' && !p.region) p.region = HEAD_BONES.test(p.id) ? 'ossos-cabeca' : 'ossos-corpo';
 // órgãos da cabeça e sistema nervoso: estruturas separadas, agrupadas por região
 Object.assign(REGION_LABELS, {

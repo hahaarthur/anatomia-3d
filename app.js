@@ -281,7 +281,9 @@ const landmarks = createLandmarks({
 landmarks.ready.then(renderInfo);
 
 // ossos no centro do corpo: mostrados inteiros (sem corte nem botão de lado)
-const MIDLINE_BONES = new Set(['osso-frontal', 'osso-occipital', 'osso-esfenoide', 'osso-etmoide', 'vomer', 'mandibula', 'coluna', 'esterno', 'hioide', 'dentes']);
+const MIDLINE_BONES = new Set(['osso-frontal', 'osso-occipital', 'osso-esfenoide', 'osso-etmoide', 'vomer', 'mandibula', 'hioide', 'dentes',
+  'atlas', 'axis', 'sacro', 'coccix', 'manubrio', 'corpo-esterno', 'processo-xifoide', ...['c3', 'c4', 'c5', 'c6', 'c7'].map((v) => 'vertebra-' + v),
+  ...Array.from({ length: 12 }, (_, i) => 'vertebra-t' + (i + 1)), ...Array.from({ length: 5 }, (_, i) => 'vertebra-l' + (i + 1))]);
 async function startLandmarks(p) {
   state.lmPart = p; state.lmItem = null;
   state.isolated = p; applyLayers(); // osso sozinho para enxergar os pontos

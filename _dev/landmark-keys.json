@@ -178,97 +178,28 @@
   "Supra-acetabular_groove",
   "Symphysial_surface_of_pubis"
  ],
- "coluna": [
-  "(Canal_for_vertebral_artery)",
+ "sacro": [
   "Ala_of_sacrum",
-  "Annular_epiphysis",
-  "Anterior_arch_of_atlas",
-  "Anterior_articular_facet_of_dens_axis",
   "Anterior_sacral_foramina",
-  "Anterior_tubercle_of_atlas",
-  "Anterior_tubercle_of_transverse_process",
-  "Anterolateral_surface_of_arytenoid_cartilage",
-  "Apex_of_arytenoid_cartilage",
-  "Apex_of_coccyx",
-  "Apex_of_dens_axis",
   "Apex_of_sacrum",
-  "Arcuate_crest",
-  "Articular_surface_of_arytenoid_cartilage",
-  "Arytenoid_articular_surface",
-  "Atlas",
   "Auricular_surface_of_ilium",
-  "Base_of_arytenoid_cartilage",
-  "Base_of_coccyx",
   "Base_of_sacrum",
-  "Bones_of_vertebral_column",
-  "Cervical_vertebra",
-  "Cervical_vertebrae",
-  "Coccygeal_horn",
-  "Colliculus_of_arytenoid_cartilage",
-  "Costal_part_of_transverse_process",
-  "Dens_axis",
   "Dorsal_surface_of_sacrum",
-  "Facet_for_dens",
-  "Foramen_magnum",
-  "Foramen_transversarium",
   "Greater_sciatic_foramen",
-  "Groove_for_spinal_nerve",
-  "Groove_for_vertebral_artery",
-  "Inferior_articular_facet_of_vertebra",
-  "Inferior_articular_surface_of_atlas",
-  "Inferior_horn_of_thyroid_cartilage",
-  "Inferior_vertebral_notch",
   "Intermediate_sacral_crest",
-  "Intervertebral_foramen",
   "Intervertebral_foramina",
-  "Intervertebral_surface",
-  "Lamina_of_cricoid_cartilage",
-  "Lamina_of_vertebral_arch",
-  "Lateral_mass",
   "Lateral_part_of_sacrum",
-  "Lateral_part_of_transverse_process",
   "Lateral_sacral_crest",
-  "Lumbar_vertebrae",
-  "Medial_surface_of_arytenoid_cartilage",
   "Median_sacral_crest",
-  "Muscular_process",
-  "Oblong_fovea",
-  "Pars_interarticularis_of_vertebral_arch",
-  "Pedicle_of_vertebral_arch",
   "Pelvic_surface_of_sacrum",
-  "Posterior_arch_of_atlas",
-  "Posterior_articular_facet_of_dens_axis",
   "Posterior_sacral_foramina",
-  "Posterior_surface_of_arytenoid_cartilage",
-  "Posterior_tubercle_of_atlas",
-  "Posterior_tubercle_of_transverse_process",
   "Promontory",
   "Sacral_canal",
   "Sacral_hiatus",
   "Sacral_horn",
   "Sacral_tuberosity",
-  "Spinous_process",
-  "Superior_articular_facet_of_vertebra",
   "Superior_articular_process_of_sacrum",
-  "Superior_articular_process_of_vertebra",
-  "Superior_costal_facet",
-  "Superior_horn_of_thyroid_cartilage",
-  "Superior_vertebral_notch",
-  "Thoracic_vertebra",
-  "Thoracic_vertebrae",
-  "Thyroid_articular_surface",
-  "Transverse_costal_facet",
-  "Transverse_ligament_tubercle",
-  "Transverse_process",
-  "Transverse_ridges",
-  "Triangular_fovea",
-  "Uncinate_process_of_first_thoracic_vertebra",
-  "Uncinate_process_of_vertebra",
-  "Vertebra",
-  "Vertebral_arch",
-  "Vertebral_body",
-  "Vertebral_column",
-  "Vertebral_foramen"
+  "Transverse_ridges"
  ],
  "umero": [
   "Anatomical_neck_of_humerus",
@@ -333,6 +264,36 @@
   "Teeth",
   "Vestibular_surface_of_tooth"
  ],
+ "atlas": [
+  "(Canal_for_vertebral_artery)",
+  "Anterior_arch_of_atlas",
+  "Anterior_articular_facet_of_dens_axis",
+  "Anterior_tubercle_of_atlas",
+  "Atlas",
+  "Foramen_magnum",
+  "Groove_for_vertebral_artery",
+  "Lateral_mass",
+  "Posterior_arch_of_atlas",
+  "Posterior_tubercle_of_atlas",
+  "Transverse_ligament_tubercle"
+ ],
+ "axis": [
+  "Apex_of_dens_axis",
+  "Dens_axis",
+  "Facet_for_dens",
+  "Inferior_articular_surface_of_atlas",
+  "Posterior_articular_facet_of_dens_axis"
+ ],
+ "vertebra-c4": [
+  "Anterior_tubercle_of_transverse_process",
+  "Cervical_vertebra",
+  "Cervical_vertebrae",
+  "Foramen_transversarium",
+  "Groove_for_spinal_nerve",
+  "Posterior_tubercle_of_transverse_process",
+  "Superior_horn_of_thyroid_cartilage",
+  "Uncinate_process_of_vertebra"
+ ],
  "osso-occipital": [
   "(External_occipital_crest)",
   "(Internal_occipital_crest)",
@@ -365,32 +326,51 @@
   "Superior_nuchal_line",
   "Supreme_nuchal_line"
  ],
- "costelas": [
-  "Angle_of_rib",
-  "Articular_facet_of_tubercle_of_rib",
-  "Articular_facets_of_head_of_rib",
-  "Axial_skeleton",
-  "Body_of_rib",
-  "Clavicular_notch",
-  "Costal_arch",
-  "Costal_cartilages",
-  "Costal_groove",
-  "Costal_notches",
-  "Crest_of_head_of_rib",
-  "Crest_of_neck_of_rib",
+ "vertebra-t7": [
+  "Bones_of_vertebral_column",
+  "Uncinate_process_of_first_thoracic_vertebra"
+ ],
+ "vertebra-l3": [
+  "Annular_epiphysis",
+  "Costal_part_of_transverse_process",
+  "Inferior_articular_facet_of_vertebra",
+  "Inferior_vertebral_notch",
+  "Intervertebral_surface",
+  "Lamina_of_vertebral_arch",
+  "Lateral_part_of_transverse_process",
+  "Lumbar_vertebrae",
+  "Pars_interarticularis_of_vertebral_arch",
+  "Pedicle_of_vertebral_arch",
+  "Spinous_process",
+  "Superior_articular_facet_of_vertebra",
+  "Superior_vertebral_notch",
+  "Transverse_process",
+  "Vertebra",
+  "Vertebral_arch",
+  "Vertebral_body",
+  "Vertebral_foramen"
+ ],
+ "vertebra-l2": [
+  "Intervertebral_foramen",
+  "Superior_articular_process_of_vertebra"
+ ],
+ "vertebra-t8": [
+  "Superior_costal_facet",
+  "Thoracic_vertebra",
+  "Thoracic_vertebrae",
+  "Transverse_costal_facet"
+ ],
+ "costela-9": [
   "False_ribs",
-  "Floating_ribs",
-  "Head_of_rib",
-  "Impression_for_costoclavicular_ligament",
-  "Inferior_costal_facet",
-  "Inferior_thoracic_aperture",
-  "Intercostal_space",
-  "Neck_of_rib",
-  "Rib",
-  "Ribs",
-  "Superior_thoracic_aperture",
-  "True_ribs",
-  "Tubercle_of_rib"
+  "Inferior_costal_facet"
+ ],
+ "coccix": [
+  "Apex_of_coccyx",
+  "Base_of_coccyx",
+  "Coccygeal_horn"
+ ],
+ "vertebra-t6": [
+  "Vertebral_column"
  ],
  "hioide": [
   "Body_of_hyoid_bone",
@@ -547,11 +527,73 @@
  "vomer": [
   "Septum_of_sphenoidal_sinuses"
  ],
- "esterno": [
+ "vertebra-c5": [
+  "Anterolateral_surface_of_arytenoid_cartilage",
+  "Apex_of_arytenoid_cartilage",
+  "Arcuate_crest",
+  "Articular_surface_of_arytenoid_cartilage",
+  "Arytenoid_articular_surface",
+  "Base_of_arytenoid_cartilage",
+  "Colliculus_of_arytenoid_cartilage",
+  "Medial_surface_of_arytenoid_cartilage",
+  "Muscular_process",
+  "Oblong_fovea",
+  "Posterior_surface_of_arytenoid_cartilage",
+  "Triangular_fovea"
+ ],
+ "vertebra-c6": [
+  "Inferior_horn_of_thyroid_cartilage",
+  "Lamina_of_cricoid_cartilage",
+  "Thyroid_articular_surface"
+ ],
+ "costela-7": [
+  "Axial_skeleton"
+ ],
+ "cartilagem-costal-7": [
+  "Costal_cartilages"
+ ],
+ "cartilagem-costal-8": [
+  "Costal_arch",
+  "Intercostal_space"
+ ],
+ "costela-6": [
+  "Angle_of_rib",
+  "Articular_facet_of_tubercle_of_rib",
+  "Articular_facets_of_head_of_rib",
+  "Body_of_rib",
+  "Costal_groove",
+  "Crest_of_head_of_rib",
+  "Crest_of_neck_of_rib",
+  "Head_of_rib",
+  "Neck_of_rib",
+  "Rib",
+  "Ribs",
+  "Tubercle_of_rib"
+ ],
+ "costela-5": [
+  "True_ribs"
+ ],
+ "costela-12": [
+  "Floating_ribs"
+ ],
+ "corpo-esterno": [
   "Bones_of_thorax",
   "Sternal_angle",
   "Sternum",
   "Thoracic_skeleton"
+ ],
+ "cartilagem-costal-1": [
+  "Clavicular_notch",
+  "Impression_for_costoclavicular_ligament"
+ ],
+ "cartilagem-costal-5": [
+  "Costal_notches"
+ ],
+ "costela-1": [
+  "Superior_thoracic_aperture"
+ ],
+ "cartilagem-costal-10": [
+  "Inferior_thoracic_aperture"
  ],
  "radio-ulna": [
   "Anterior_border_of_radius",

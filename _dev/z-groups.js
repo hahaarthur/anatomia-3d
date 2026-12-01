@@ -4,6 +4,8 @@
 // nome exato (com sufixo de lado opcional r/l)
 const x = (alts) => new RegExp(`^(${alts})[rl]?$`, 'i');
 
+const RIB_ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth'];
+
 // ---------- Esqueleto (SkeletalSystem100.fbx) ----------
 // Nomes exatos: o mesmo arquivo tem áreas de inserção muscular e rótulos, que NÃO são ossos.
 export const BONE_GROUPS = [
@@ -25,9 +27,19 @@ export const BONE_GROUPS = [
   { id: 'dentes', re: x('(Upper|Lower)_(medial|lateral)_incisor|(Upper|Lower)_canine|(Upper|Lower)_(first|second)_premolar|(Upper|Lower)_(first|second)_molar_tooth') },
   { id: 'hioide', re: x('Hyoid_bone') },
   { id: 'ossiculos', re: x('Malleus|Incus|Stapes') },
-  { id: 'coluna', re: x('Vertebra_[CTL]\\d+|Atlas_\\(C1\\)|Axis_\\(C2\\)|Sacrum|Coccyx') },
-  { id: 'costelas', re: x('(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth)_rib|Costal_cartilage_of_\\w+_rib') },
-  { id: 'esterno', re: x('Manubrium_of_sternum|Body_of_sternum|Xiphoid_process') },
+  // tronco: cada vértebra, costela (par), cartilagem costal (par) e parte do esterno é uma estrutura própria
+  { id: 'atlas', re: x('Atlas_\\(C1\\)') },
+  { id: 'axis', re: x('Axis_\\(C2\\)') },
+  ...[3, 4, 5, 6, 7].map((n) => ({ id: `vertebra-c${n}`, re: x(`Vertebra_C${n}`) })),
+  ...Array.from({ length: 12 }, (_, i) => ({ id: `vertebra-t${i + 1}`, re: x(`Vertebra_T${i + 1}`) })),
+  ...Array.from({ length: 5 }, (_, i) => ({ id: `vertebra-l${i + 1}`, re: x(`Vertebra_L${i + 1}`) })),
+  { id: 'sacro', re: x('Sacrum') },
+  { id: 'coccix', re: x('Coccyx') },
+  ...RIB_ORD.map((o, i) => ({ id: `costela-${i + 1}`, re: x(`${o}_rib`) })),
+  ...RIB_ORD.map((o, i) => ({ id: `cartilagem-costal-${i + 1}`, re: x(`Costal_cartilage_of_${o}_rib`) })),
+  { id: 'manubrio', re: x('Manubrium_of_sternum') },
+  { id: 'corpo-esterno', re: x('Body_of_sternum') },
+  { id: 'processo-xifoide', re: x('Xiphoid_process') },
   { id: 'clavicula', re: x('Clavicle') },
   { id: 'escapula', re: x('Scapula') },
   { id: 'umero', re: x('Humerus') },

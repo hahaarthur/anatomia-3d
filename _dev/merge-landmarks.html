@@ -44,6 +44,26 @@ for (const [k, v] of Object.entries(info)) {
   v[0] = bone; cranio[bone] = (cranio[bone] || 0) + 1;
 }
 log(`crânio dividido: ${JSON.stringify(cranio)} | sem osso: ${unsure.join(', ') || 'nenhum'}`);
+// Tronco dividido (cada vértebra, costela e parte do esterno): cada marcação vai para o osso onde ela está.
+// Rótulos que são só o nome do osso inteiro ("Vertebra", "Sternum"...) saem.
+const BONE_LABEL = /^(atlas|vertebra|cervical_vertebra|thoracic_vertebra|lumbar_vertebra|sternum)$/i;
+// o nome manda quando o osso mais perto engana (ex.: face do atlas encostada no côndilo occipital)
+const TRUNK_BY_NAME = [
+  [/^facet_for_dens$/i, 'atlas'], [/dens_axis/i, 'axis'], [/atlas/i, 'atlas'], [/sacr|promontory/i, 'sacro'], [/cocc/i, 'coccix'],
+  [/^clavicular_notch$/i, 'manubrio'], [/^costal_notches$/i, 'corpo-esterno'], [/^inferior_costal_facet$/i, 'vertebra-t8'],
+  [/^uncinate_process_of_first_thoracic_vertebra$/i, null], // a marcação está na altura de T7, longe da T1
+];
+const trunk = {}, trunkUnsure = [];
+for (const [k, v] of Object.entries(info)) {
+  if (!['coluna', 'costelas', 'esterno'].includes(v[0])) continue;
+  if (BONE_LABEL.test(k)) { v[0] = null; continue; }
+  const rule = TRUNK_BY_NAME.find(([re]) => re.test(k));
+  const bone = rule ? rule[1] : nearBone[k];
+  if (bone === null) { v[0] = null; continue; } // marcação longe do próprio osso
+  if (!bone || ['coluna', 'costelas', 'esterno'].includes(bone)) { trunkUnsure.push(k); continue; }
+  v[0] = bone; trunk[bone] = (trunk[bone] || 0) + 1;
+}
+log(`tronco dividido: ${JSON.stringify(trunk)} | sem osso: ${trunkUnsure.join(', ') || 'nenhum'}`);
 const used = new Set(Object.values(pos).flat().map((x) => x.key));
 const missing = [...used].filter((k) => !info[k]);
 const perBone = {};

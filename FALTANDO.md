@@ -35,6 +35,13 @@ Atualizado em 01/12/2026.
 - Acidentes ósseos dos ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas):
   o modelo só traz marcações no frontal, parietal, occipital, temporal e esfenoide
 
+## Ossos do tronco
+- Acidentes ósseos: o modelo marca cada acidente em um exemplar só. Têm marcações o atlas, o áxis, a C4,
+  a T8, a L2, a L3, o sacro, o cóccix, a 6ª costela, o manúbrio e o corpo do esterno; as outras vértebras e costelas
+  aparecem sem pontos (os acidentes são os mesmos dos exemplares)
+- Ílio, ísquio e púbis vêm fundidos no osso do quadril (não dá para separar)
+- Cartilagens costais da 11ª e 12ª costelas (não existem de fato: são costelas flutuantes, com ponta cartilaginosa mínima)
+
 ## Ligamentos e articulações da cabeça
 - Suturas do crânio (coronal, sagital, lambdóidea, escamosa)
 - Ligamentos entre o crânio e a coluna: alares, apical do dente, cruciforme do atlas, membrana tectória,
