@@ -132,9 +132,18 @@ async function auto(lista) {
   for (const k of Object.keys(pts)) out.push(k + ':' + pts[k].map((p) => p.join(',')).join('|'));
   await marcar(pts); return out.join(' ');
 }
+// ajusta o encaixe e leva junto as bolinhas já marcadas (elas vieram do esquema)
+async function ajustarTudo(dx = 0, dy = 0, esc = 1, escY = esc) {
+  const pr = S.ph.naturalHeight / S.ph.naturalWidth;
+  const m = S.marcas[S.id] || {};
+  for (const n in m) m[n] = m[n].map(([u, v]) => [+(0.5 - (0.5 - u) * esc + dx / S.k).toFixed(4), +(0.5 - (0.5 - v) * escY + dy / S.k / pr).toFixed(4)]);
+  const all = await get('../pecas/marcas.json', {}); all[S.id] = m; S.marcas = all;
+  await fetch('../pecas/marcas.json', { method: 'PUT', body: JSON.stringify(all) });
+  await ajustar(dx, dy, esc, escY);
+}
 async function girar() { S.T.rot = !S.T.rot; S.T.c = "manual"; await salvarReg(); draw(); }
 const ver = (v, a, z) => { S.view = v; if (a) S.alpha = a; if (z) S.z = z; draw(); };
-Object.assign(window, { abrir, marcar, ajustar, ver, girar, recasar, seguir, auto, achar, buscar, S });
+Object.assign(window, { abrir, marcar, ajustar, ver, girar, recasar, seguir, auto, achar, buscar, ajustarTudo, S });
 const q = new URLSearchParams(location.search);
 if (q.get('id')) abrir(q.get('id'), q.get('v') || 'o').then((r) => { window.pronto = r; });
 </script></body></html>
