@@ -21,7 +21,7 @@ async function salvarFoto(ph, id, rot) {
 const feitas = JSON.parse(localStorage.getItem('girou') || '{}');
 for (const [id, m] of Object.entries(marcas)) {
   const rot = !!reg[id]?.rot;
-  pontos[id] = Object.fromEntries(Object.entries(m).map(([n, list]) => [n, list.map(([u, v]) => (rot ? [+(1 - u).toFixed(4), +(1 - v).toFixed(4)] : [u, v]))]));
+  pontos[id] = Object.fromEntries(Object.entries(m).map(([n, list]) => [n, list.map(([u, v]) => (rot ? [1 - u, 1 - v] : [u, v])).map(([u, v]) => [+Math.min(0.985, Math.max(0.015, u)).toFixed(4), +Math.min(0.985, Math.max(0.015, v)).toFixed(4)])]));
   if (rot !== !!feitas[id]) { await salvarFoto(await load(`bassett/${id}-foto.jpg`), id, rot); feitas[id] = rot; girou++; }
 }
 localStorage.setItem('girou', JSON.stringify(feitas));
