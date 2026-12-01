@@ -284,6 +284,7 @@ function renderInfo() {
   $('#info-name').textContent = lm ? lm.info[0] : p.name;
   $('#info-latin').textContent = lm ? lm.info[1] : p.latin;
   $('#info-desc').textContent = lm ? lm.info[2] : p.desc;
+  $('#btn-focus').textContent = !lm && focusing() ? 'Tirar foco' : 'Focar'; // liga/desliga o modo foco
   $('#btn-isolate').hidden = !!state.lmPart;
   $('#btn-isolate').textContent = state.isolated === p ? 'Mostrar tudo' : 'Isolar';
   $('#btn-landmarks').hidden = !landmarks.has(p.id);
@@ -511,9 +512,12 @@ $('#btn-focus').addEventListener('click', () => {
   if (state.lmItem) { // aproxima do acidente ósseo
     const a = state.lmItem.anchor, dir = camera.position.clone().sub(controls.target).normalize();
     animateTo(a.clone().add(dir.multiplyScalar(0.18)), a.clone());
+  } else if (focusing()) { // já em foco: volta à vista normal (resto opaco), mantendo a estrutura escolhida e a câmera
+    state.ghost = false; applyLayers(); renderInfo();
   } else if (state.selected) {
     if (!state.lmPart) { state.ghost = true; applyLayers(); }
     focusOn(state.selected);
+    renderInfo();
   }
 });
 $('#btn-isolate').addEventListener('click', () => {
