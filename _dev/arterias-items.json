@@ -672,57 +672,57 @@
  {
   "id": "a-ophthalmic-artery",
   "key": "Ophthalmic_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-long-posterior-ciliary-arteries",
   "key": "Long_posterior_ciliary_arteries",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-anterior-ethmoidal-artery",
   "key": "Anterior_ethmoidal_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-anterior-septal-branches-of-anterior-ethmoidal-artery",
   "key": "Anterior_septal_branches_of_anterior_ethmoidal_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-short-posterior-ciliary-arteries",
   "key": "Short_posterior_ciliary_arteries",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-supratrochlear-artery",
   "key": "Supratrochlear_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-lacrimal-artery",
   "key": "Lacrimal_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-posterior-ethmoidal-artery",
   "key": "Posterior_ethmoidal_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-septal-branches-of-posterior-ethmoidal-artery",
   "key": "Septal_branches_of_posterior_ethmoidal_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-supra-orbital-artery",
   "key": "Supra-orbital_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-central-retinal-artery",
   "key": "Central_retinal_artery",
-  "group": "arterias-cerebrais"
+  "group": "arterias-orbita"
  },
  {
   "id": "a-anterior-spinal-artery",
@@ -1050,13 +1050,13 @@
   "group": "arterias-tronco"
  },
  {
-  "id": "a-insular-branches-of-middle-cerebral-artery-m2-segment",
-  "key": "Insular_branches_of_middle_cerebral_artery_(M2-segment)",
+  "id": "a-posterior-communicating-artery",
+  "key": "Posterior_communicating_artery",
   "group": "arterias-cerebrais"
  },
  {
-  "id": "a-posterior-communicating-artery",
-  "key": "Posterior_communicating_artery",
+  "id": "a-anterior-communicating-artery",
+  "key": "Anterior_communicating_artery",
   "group": "arterias-cerebrais"
  },
  {

@@ -120,6 +120,11 @@
   "group": "nervos-cranianos"
  },
  {
+  "id": "n-motor-root-of-trigeminal-nerve",
+  "key": "Motor_root_of_trigeminal_nerve",
+  "group": "nervos-cranianos"
+ },
+ {
   "id": "n-optic-nerve-ii",
   "key": "Optic_nerve_(II)",
   "group": "nervos-cranianos"

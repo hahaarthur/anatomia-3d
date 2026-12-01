@@ -123,7 +123,7 @@ export const VISCERA_GROUPS = [ // VisceralSystem100.fbx
   { id: 'genitais', re: /penis|ductus_deferens|^testis|^epididymis|ejaculatory|seminal_gland|^prostate/i },
 ];
 export const EYE_GROUPS = [ // NervousSystem100.fbx
-  { id: 'olhos', re: /^(cornea|iris|lens|sclera|retina|vitreous_body)[rl]?$|segment_of_eyeball|chamber_of_eyeball|suspensory_ligament_of_eyeball/i },
+  { id: 'olhos', re: /^(cornea|iris|lens|sclera|retina|vitreous_body)[rl]?$|segment_of_eyeball|chamber_of_eyeball|suspensory_ligament_of_eyeball|zonular_fibres/i },
 ];
 export const HEART_GROUPS = [ // CardioVascular41.fbx
   { id: 'coracao', re: /ventricle|atrium|leaflet|papillary_muscle|valve/i },
@@ -179,6 +179,7 @@ export const ARTERY_GROUPS = [
   { id: 'arterias-pulmonares', re: /pulmonary_trunk|pulmonary_artery|lobar_artery|segmental_artery|lingular_artery/i },
   { id: 'aorta', re: /^(ascending_aorta|aortic_arch|thoracic_aorta|abdominal_aorta)$/i },
   { id: 'carotidas', re: /common_carotid|^internal_carotid|^external_carotid|brachiocephalic_trunk/i },
+  { id: 'arterias-orbita', re: /ophthalmic|ciliary|ethmoidal|supratrochlear|lacrimal_artery|supra-orbital|central_retinal/i },
   { id: 'arterias-cerebrais', re: /cerebral|cerebellar|communicating_artery|basilar|vertebral_artery|pericallosal|callosomarginal|frontobasal|prefrontal|parietal_artery|(medial|lateral)_occipital_artery|parieto-occipital|precentral_sulcus|central_sulcus|postcentral|angular_gyrus|striate|temporal_branch|temporo-occipital|insular|spinal_artery|pontine|ophthalmic|ciliary|ethmoidal|supratrochlear|lacrimal_artery|supra-orbital|central_retinal|orbitofrontal/i },
   { id: 'arterias-face', re: /superficial_temporal|transverse_facial|occipital_artery|ascending_pharyngeal|facial_artery|labial_artery|submental|angular_artery|maxillary_artery|infra-orbital|alveolar|pterygoid_canal|sphenopalatine|deep_temporal|buccal_artery|meningeal|palatine_artery|mental_branch|mylohyoid_branch/i },
   { id: 'arterias-ombro', re: /subclavian_artery|axillary_artery|subscapular_artery|circumflex_scapular|thoracodorsal_artery|thoraco-acromial|lateral_thoracic_artery|thyrocervical|suprascapular_artery|transverse_cervical|inferior_thyroid|internal_thoracic_artery|musculophrenic|superior_epigastric|costocervical|supreme_intercostal|deep_cervical/i },
