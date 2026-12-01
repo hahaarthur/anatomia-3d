@@ -25,13 +25,32 @@
     <div class="search">
       <input id="search" type="search" placeholder="Buscar estrutura…" autocomplete="off" aria-label="Buscar estrutura">
     </div>
-    <div class="modes" role="group" aria-label="Modo">
-      <button id="mode-explore" class="active" type="button">Explorar</button>
-      <button id="mode-quiz" type="button">Quiz</button>
-    </div>
   </header>
 
   <main class="layout">
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab active" type="button" data-mode="explore" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z M4 7.2l8 4.4 8-4.4 M12 11.6v9.6"/></svg>
+        <span>3D</span>
+      </button>
+      <button class="tab" type="button" data-mode="quiz">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.4"/><circle cx="12" cy="17.3" r=".6"/></svg>
+        <span>Quiz</span>
+      </button>
+      <button class="tab" type="button" data-mode="pecas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.4h6.4L16.8 8H20v11H4z"/><circle cx="12" cy="13.3" r="3.4"/></svg>
+        <span>Peças reais</span>
+      </button>
+    </nav>
+
+    <section id="pecas" class="pecas" hidden>
+      <div class="pecas-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.4h6.4L16.8 8H20v11H4z"/><circle cx="12" cy="13.3" r="3.4"/></svg>
+        <h1>Peças reais</h1>
+        <p>Fotos de peças anatômicas reais, com as estruturas identificadas. Em construção.</p>
+      </div>
+    </section>
+
     <div class="viewport">
       <canvas id="scene" aria-label="Modelo anatômico 3D"></canvas>
       <div id="tooltip" class="tooltip" hidden></div>

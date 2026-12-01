@@ -546,9 +546,17 @@ function closeSheet() {
 function setMode(m) {
   state.mode = m;
   document.body.dataset.mode = m;
-  $('#mode-explore').classList.toggle('active', m === 'explore');
-  $('#mode-quiz').classList.toggle('active', m === 'quiz');
+  for (const b of document.querySelectorAll('.tab')) {
+    const on = b.dataset.mode === m;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
   $('#quizbar').hidden = m !== 'quiz';
+  // Peças reais: tela própria, o 3D fica escondido
+  $('#pecas').hidden = m !== 'pecas';
+  viewport.hidden = panel.hidden = m === 'pecas';
+  $('.search').style.visibility = m === 'pecas' ? 'hidden' : '';
+  closeSheet();
   tip.hidden = true;
   state.selected = null;
   state.ghost = false;
@@ -560,8 +568,7 @@ function setMode(m) {
     nextQuestion();
   }
 }
-$('#mode-explore').addEventListener('click', () => setMode('explore'));
-$('#mode-quiz').addEventListener('click', () => setMode('quiz'));
+for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => { if (b.dataset.mode !== state.mode) setMode(b.dataset.mode); });
 
 function quizPool() {
   return parts.filter((p) => p.system !== 'pele' && isPickable(p));
@@ -655,6 +662,7 @@ function tick(now) {
     controls.target.lerpVectors(a.t0, a.t1, k);
     if (k >= 1) state.anim = null;
   }
+  if (state.mode === 'pecas') { requestAnimationFrame(tick); return; } // 3D escondido: não desenha
   processHover();
   controls.update();
   landmarks.update(now);
