@@ -1,5 +1,30 @@
 [
  {
+  "id": "j-cricopharyngeal-ligament",
+  "key": "Cricopharyngeal_ligament",
+  "group": "lig-laringe"
+ },
+ {
+  "id": "j-quadrangular-membrane",
+  "key": "Quadrangular_membrane",
+  "group": "lig-laringe"
+ },
+ {
+  "id": "j-median-cricothyroid-ligament",
+  "key": "Median_cricothyroid_ligament",
+  "group": "lig-laringe"
+ },
+ {
+  "id": "j-lateral-thyrohyoid-ligament",
+  "key": "Lateral_thyrohyoid_ligament",
+  "group": "lig-laringe"
+ },
+ {
+  "id": "j-median-thyrohyoid-ligament",
+  "key": "Median_thyrohyoid_ligament",
+  "group": "lig-laringe"
+ },
+ {
   "id": "j-sacrospinous-ligament",
   "key": "Sacrospinous_ligament",
   "group": "lig-pelve"
@@ -38,6 +63,11 @@
   "id": "j-interpubic-disc",
   "key": "Interpubic_disc",
   "group": "lig-pelve"
+ },
+ {
+  "id": "j-triradiate-cartilage",
+  "key": "Triradiate_cartilage",
+  "group": "quadril"
  },
  {
   "id": "j-anterior-sacro-iliac-ligament",
@@ -457,7 +487,7 @@
  {
   "id": "j-stylohyoid-ligament",
   "key": "Stylohyoid_ligament",
-  "group": "atm"
+  "group": "lig-laringe"
  },
  {
   "id": "j-interosseous-membrane-of-forearm",

@@ -53,7 +53,8 @@ function NERVES_JOINTS() {
     j('tornozelo-pe', 'Ligamentos do tornozelo e do pé', 'Ligamenta tarsi et pedis', 'Ligamentos laterais e medial (deltoide) do tornozelo, tibiofibulares, ligamentos do tarso, metatarso e dedos, e a membrana interóssea da perna.'),
     j('discos-intervertebrais', 'Discos intervertebrais', 'Disci intervertebrales', 'Almofadas entre as vértebras, com anel fibroso por fora e núcleo pulposo por dentro. Absorvem impacto; a "hérnia de disco" é o núcleo escapando.', 0xc9d8de),
     j('lig-coluna', 'Ligamentos da coluna', 'Ligamenta columnae vertebralis', 'Ligamentos longitudinais anterior e posterior, amarelos, interespinais, supraespinal e nucal, que mantêm as vértebras unidas.'),
-    j('atm', 'Articulação temporomandibular', 'Articulatio temporomandibularis', 'Articulação da mandíbula com o crânio, com disco articular e ligamentos; permite abrir a boca, mastigar e falar.'),
+    j('atm', 'Articulação temporomandibular', 'Articulatio temporomandibularis', 'Articulação da mandíbula com o osso temporal: cápsula, disco articular e ligamento lateral, mais os ligamentos acessórios esfenomandibular e estilomandibular. Permite abrir a boca, mastigar e falar.'),
+    j('lig-laringe', 'Ligamentos do hioide e da laringe', 'Ligamenta laryngis', 'Ligamento estilo-hióideo, que suspende o hioide do crânio, ligamentos tireo-hióideos, cricotireóideo mediano, cricofaríngeo e membrana quadrangular, que unem as cartilagens da laringe entre si, ao hioide e à faringe.'),
     j('articulacoes-costelas', 'Articulações das costelas', 'Articulationes costovertebrales', 'Ligamentos que prendem as costelas às vértebras (radiado e costotransversário) e as membranas intercostais.'),
   ];
 }

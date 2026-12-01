@@ -228,10 +228,11 @@ export const JOINT_GROUPS = [
   { id: 'tornozelo-pe', re: /foot|metatars|tarsometatars|talocalcaneal|talonavicular|calcane|cuneo|cuboid|navicular|plantar|intercuneiform|intersesamoid|great_toe|tibiofibular|interosseous_membrane_of_leg|fibular_head|talofibular|tibiotalar|tibionavicular/i },
   { id: 'cotovelo', re: /elbow|annular_ligament|^radial_collateral_ligament[rl]?$|^ulnar_collateral_ligament[rl]?$|interosseous_membrane_of_forearm|radio-ulnar/i },
   { id: 'punho-mao', re: /carp|metacarp|interphalangeal|_of_hand|scapho|triquetr|pisotriquetral|ulnocarpal|ulnocapitate|ulnolunate|radioscaphocapitate|wrist/i },
-  { id: 'quadril', re: /hip_joint|iliofemoral|pubofemoral|ischiofemoral|acetabular|head_of_femur|zona_orbicularis|frenula_capsulae/i },
+  { id: 'quadril', re: /hip_joint|iliofemoral|pubofemoral|ischiofemoral|acetabular|head_of_femur|zona_orbicularis|frenula_capsulae|triradiate_cartilage/i },
   { id: 'lig-pelve', re: /sacrospinous|sacrotuberous|sacro-iliac|iliolumbar|pubic|obturator_membrane|interpubic|sacrococcygeal/i },
   { id: 'discos-intervertebrais', re: /intervertebral_disc|nucleus_pulposus/i },
   { id: 'lig-coluna', re: /longitudinal_ligament|ligamenta_flava|interspinous|supraspinous|nuchal|intertransverse|intercornual/i },
-  { id: 'atm', re: /temporomandibular|stylomandibular|sphenomandibular|stylohyoid/i },
+  { id: 'atm', re: /temporomandibular|stylomandibular|sphenomandibular/i },
+  { id: 'lig-laringe', re: /stylohyoid_ligament|thyrohyoid_ligament|cricothyroid_ligament|cricopharyngeal_ligament|quadrangular_membrane/i },
   { id: 'articulacoes-costelas', re: /costotransverse|head_of_rib|intercostal_membrane/i },
 ];
