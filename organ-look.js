@@ -45,6 +45,7 @@ const PRESETS = {
   estomago:   { tex: 'intestino', texScale: 16, texBump: 0.55, texColor: 0.55, veins: 0.30, color: 0xbb6f60, freq: 190, amp: 0.08, bump: 0.00050, coat: 0.40, coatRough: 0.08, rough: 0.50, sss: 0.28, tint: 0xe07060, cav: 0.60, sheen: 0.35 },
   esofago:    { tex: 'intestino', texScale: 22, texBump: 0.45, texColor: 0.45, color: 0xb46a5e, freq: 200, amp: 0.08, bump: 0.00045, coat: 0.35, coatRough: 0.10, rough: 0.50, sss: 0.25, tint: 0xd86858, cav: 0.55, sheen: 0.35 },
   encefalo:   { veins: 0.55, veinScale: 9, color: 0xc89e98, freq: 320, amp: 0.08, bump: 0.00030, coat: 0.30, coatRough: 0.12, rough: 0.55, sss: 0.25, tint: 0xe08a84, cav: 0.85, sheen: 0.35 },
+  baco:       { tex: 'carne', texScale: 18, texBump: 0.40, texColor: 0.5, veins: 0.15, color: 0x5a1a24, freq: 260, amp: 0.08, bump: 0.00020, coat: 0.40, coatRough: 0.08, rough: 0.45, sss: 0.22, tint: 0x9a2a3a, cav: 0.50, sheen: 0.25 },
   rins:       { tex: 'carne', texScale: 18, texBump: 0.45, texColor: 0.5, color: 0x6e2723, freq: 240, amp: 0.10, bump: 0.00025, coat: 0.40, coatRough: 0.08, rough: 0.45, sss: 0.22, tint: 0xb03a2e, cav: 0.55, sheen: 0.25 },
   bexiga:     { color: 0xc89c7c, freq: 200, amp: 0.10, bump: 0.00035, coat: 0.35, coatRough: 0.10, rough: 0.50, sss: 0.28, tint: 0xe8a07a, cav: 0.50, sheen: 0.35 },
   pancreas:   { color: 0xcd9f6a, freq: 380, amp: 0.20, bump: 0.00070, coat: 0.30, coatRough: 0.12, rough: 0.60, sss: 0.25, tint: 0xe8b070, cav: 0.70, sheen: 0.40 },

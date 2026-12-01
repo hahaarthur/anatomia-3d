@@ -72,7 +72,6 @@ Atualizado em 01/12/2026.
 - Ligamento pterigoespinhoso: existe, mas com só 12 triângulos (parece uma linha de rótulo), então fica de fora
 
 ## Órgãos do tronco
-- Baço
 - Timo
 - Íleo, ceco, reto e canal anal (o intestino vem com jejuno, duodeno, colos e apêndice)
 - Pericárdio, linfonodos e vasos linfáticos (ducto torácico, cisterna do quilo)
@@ -85,3 +84,8 @@ Atualizado em 01/12/2026.
 - Nariz externo (pele e partes moles) e conchas nasais superior e média (só a cavidade nasal como um todo)
 - Orelha externa (pavilhão e meato acústico externo) e canais semicirculares separados
 - Meninges: a dura-máter, a foice e o tentório existem no modelo, mas ficam de fora para não cobrir o encéfalo
+
+## Modelados por nós (Blender)
+Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos órgãos vizinhos
+(arquivo `_dev/modelos/Extras.fbx`, ligado no conversor como mais uma fonte).
+- Baço (01/12/2026): moldado como um balão no espaço livre entre estômago, rim, cólon e diafragma, até ~160 ml

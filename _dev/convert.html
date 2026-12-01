@@ -27,7 +27,8 @@ window.done = false;
 
 const cache = new Map();
 async function load(file) {
-  if (!cache.has(file)) { const f = await new FBXLoader().loadAsync('z-anatomy/' + file); f.updateMatrixWorld(true); cache.set(file, f); }
+  // arquivos com pasta (ex.: modelos/Extras.fbx) são nossos, feitos no Blender; o resto vem do Z-Anatomy
+  if (!cache.has(file)) { const f = await new FBXLoader().loadAsync(file.includes('/') ? file : 'z-anatomy/' + file); f.updateMatrixWorld(true); cache.set(file, f); }
   return cache.get(file);
 }
 const trisOf = (o) => (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
@@ -206,6 +207,7 @@ const JOBS = {
     { file: 'SkeletalSystem100.fbx', groups: G.HEAD_CARTILAGE_GROUPS, accept: (n) => G.HEAD_CARTILAGE_GROUPS.some((g) => g.re.test(n)), perItem: 'o' },
     { file: 'NervousSystem100.fbx', groups: [...G.CNS_GROUPS, { id: 'encefalo', re: /./ }], accept: (n) => !isNerve(n) && !/falx|tentorium|dura/i.test(n), perItem: 'o' },
     { file: 'CardioVascular41.fbx', groups: G.HEART_GROUPS, accept: (n) => !/artery|vein|aorta|trunk|sinus/i.test(n), perItem: 'o', keepSide: true },
+    { file: 'modelos/Extras.fbx', groups: G.EXTRA_ORGAN_GROUPS, accept: (n) => !/^controle/i.test(n) && G.EXTRA_ORGAN_GROUPS.some((g) => g.re.test(n)), perItem: 'o', keepSide: true },
   ],
   nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS, perItem: 'n' }],
   articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS, perItem: 'j' }],

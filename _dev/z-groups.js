@@ -289,3 +289,9 @@ export const JOINT_GROUPS = [
   { id: 'lig-laringe', re: /stylohyoid_ligament|thyrohyoid_ligament|cricothyroid_ligament|cricopharyngeal_ligament|quadrangular_membrane/i },
   { id: 'articulacoes-costelas', re: /costotransverse|head_of_rib|intercostal_membrane/i },
 ];
+
+// ---------- Modelos nossos (feitos no Blender, _dev/modelos/Extras.fbx) ----------
+// Estruturas que o Z-Anatomy não tem (ver FALTANDO.md). "Controle ..." são cópias usadas só para conferir o alinhamento.
+export const EXTRA_ORGAN_GROUPS = [
+  { id: 'baco', re: /^spleen/i },
+];

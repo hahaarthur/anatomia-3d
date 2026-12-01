@@ -1458,5 +1458,10 @@
   "id": "o-septal-papillary-muscle-of-right-ventricle",
   "key": "Septal_papillary_muscle_of_right_ventricle",
   "group": "coracao"
+ },
+ {
+  "id": "o-spleen",
+  "key": "Spleen",
+  "group": "baco"
  }
 ]
