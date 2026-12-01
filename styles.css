@@ -65,8 +65,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* List */
 .list { list-style: none; margin: 0; padding: 0; }
-.list-group { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-.list-subgroup { font-size: 11px; color: var(--accent); margin: 8px 0 2px 8px; text-transform: uppercase; letter-spacing: .04em; }
+/* árvore recolhível: camada › área do corpo › região */
+.tree-head { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; border: 0; background: none;
+  border-radius: 8px; padding: 7px 8px; min-height: 36px; }
+.tree-head:hover { background: var(--panel-2); }
+.tree-head .caret { width: 0; height: 0; flex: none; border-left: 5px solid var(--muted); border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent; transition: transform .15s; }
+.tree-head.open .caret { transform: rotate(90deg); }
+.th-label { flex: 1; min-width: 0; }
+.th-count { font-size: 12px; color: var(--muted); }
+.tree-head.lvl-0 { font-weight: 650; margin-top: 4px; background: var(--panel-2); }
+.tree-head.lvl-1 { padding-left: 20px; font-weight: 550; }
+.tree-head.lvl-2 { padding-left: 34px; font-size: 13px; color: var(--accent); }
+.list-item.lvl-2 { padding-left: 34px; }
+.list-item.lvl-3 { padding-left: 48px; }
 .list-item { width: 100%; display: grid; grid-template-columns: 10px 1fr; column-gap: 8px; align-items: center; text-align: left;
   padding: 6px 8px; border: 0; background: none; border-radius: 8px; }
 .list-item:hover { background: var(--panel-2); }
@@ -157,6 +169,6 @@ body[data-mode=quiz] .note { display: none; }
   .panel-body { padding-top: 0; }
   .info { top: auto; bottom: 10px; right: 10px; left: 10px; width: auto; }
   .view-tools { top: 10px; bottom: auto; left: 10px; }
-  .note { top: 16px; bottom: auto; right: 10px; }
+  .note { top: 16px; bottom: auto; right: 10px; left: 70px; text-align: right; } /* não passa por cima do botão da câmera */
   .quizbar { bottom: 10px; width: calc(100% - 20px); }
 }

@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { SYSTEMS, buildParts, REGION_LABELS } from './anatomy.js';
+import { SYSTEMS, buildParts, REGION_LABELS, BODY_AREAS, AREA_OF_REGION, regionShort } from './anatomy.js';
 import { prepareMuscleGeometry, applyMuscleMaterial } from './muscle-look.js';
 import { createLandmarks } from './landmarks.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
@@ -71,6 +71,7 @@ const state = {
   selected: null,
   hovered: null,
   isolated: null,
+  ghost: false, // modo foco: a estrutura escolhida inteira e o resto translúcido em volta
   mode: 'explore',
   quiz: { target: null, hits: 0, total: 0, misses: 0, locked: false },
   anim: null,
@@ -149,18 +150,25 @@ function ensureLayer(sys) {
 }
 
 // ---------- Camadas e destaque ----------
+// Modo foco: o que está em volta fica com esta opacidade (dá para ver onde a estrutura está e o que tem perto)
+const GHOST_OPACITY = 0.08; // baixo porque várias camadas translúcidas se somam na frente
+const focusing = () => state.ghost && !!state.selected && !state.isolated;
 function applyLayers() {
   for (const s of SYSTEMS) if (state.layers[s.id].visible || state.isolated?.system === s.id) ensureLayer(s.id);
+  const focus = focusing();
   for (const p of parts) {
     const L = state.layers[p.system];
-    p.group.visible = state.isolated ? p === state.isolated : L.visible;
-    const op = state.isolated ? 1 : L.opacity;
+    const isSel = p === state.selected;
+    p.group.visible = state.isolated ? p === state.isolated : L.visible || (focus && isSel);
+    let op = state.isolated ? 1 : L.opacity;
+    if (focus) op = isSel ? 1 : Math.min(op, GHOST_OPACITY);
+    const changed = p.material.opacity !== op || p.material.transparent !== op < 1;
     p.material.opacity = op;
     p.material.transparent = op < 1;
     p.material.depthWrite = op >= 0.6;
-    p.material.needsUpdate = true;
+    if (changed) p.material.needsUpdate = true;
   }
-  $('#show-all').hidden = !state.isolated;
+  $('#show-all').hidden = !state.isolated && !focus;
 }
 
 // cor de seleção: ciano elétrico, que se destaca de músculo (vermelho), osso (marfim), nervo (amarelo) e órgãos
@@ -191,7 +199,19 @@ function pick(x, y) {
   const r = canvas.getBoundingClientRect();
   ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  for (const h of ray.intersectObjects(parts.map((p) => p.group), true)) {
+  const hits = ray.intersectObjects(parts.map((p) => p.group), true);
+  // no modo foco, as estruturas translúcidas em volta também respondem ao toque (para explorar a vizinhança),
+  // mas a escolhida tem prioridade mesmo estando atrás delas
+  if (focusing()) {
+    let first = null;
+    for (const h of hits) {
+      const p = h.object.userData.part; if (!p || !p.group.visible) continue;
+      if (p === state.selected) return p;
+      first ??= p;
+    }
+    return first;
+  }
+  for (const h of hits) {
     const p = h.object.userData.part;
     if (p && isPickable(p)) return p;
   }
@@ -237,9 +257,15 @@ function processHover() {
 }
 
 // ---------- Seleção e ficha ----------
+// focus: aproxima a câmera e liga o modo foco (resto translúcido)
 function select(p, { focus = false } = {}) {
   if (state.lmPart && p !== state.lmPart) stopLandmarks();
+  const wasGhost = state.ghost;
   state.selected = p;
+  if (!p) state.ghost = false;
+  else if (focus) state.ghost = true;
+  if (p) openGroupsOf(p);
+  if (state.ghost || wasGhost) applyLayers();
   paint();
   renderInfo();
   renderList();
@@ -345,7 +371,7 @@ function focusOn(p) {
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3()).length();
   const dir = camera.position.clone().sub(controls.target).normalize();
-  const dist = THREE.MathUtils.clamp(size * 1.6 + 0.35, 0.45, 4);
+  const dist = THREE.MathUtils.clamp(size * 1.5 + 0.15, 0.3, 4); // estruturas pequenas: chega bem perto
   animateTo(center.clone().add(dir.multiplyScalar(dist)), center);
 }
 
@@ -393,45 +419,76 @@ function matches() {
   return parts.filter((p) => !q || norm(`${p.name} ${p.latin}`).includes(q));
 }
 
+// Lista em árvore recolhível: camada › área do corpo › região › estruturas.
+// Fica aberto só o que a pessoa abriu (lembrado no aparelho); na busca, abre tudo o que achou.
+const AREA_LABEL = Object.fromEntries([...BODY_AREAS, ['outras', 'Outras']]);
+const AREA_ORDER = [...BODY_AREAS.map(([id]) => id), 'outras'];
+const areaOf = (p) => (p.region ? AREA_OF_REGION[p.region] || 'varias' : 'outras');
+const keysOf = (p) => [p.system, `${p.system}/${areaOf(p)}`, `${p.system}/${areaOf(p)}/${p.region || ''}`];
+const openGroups = (() => { try { return new Set(JSON.parse(localStorage.getItem('lista-aberta') || '[]')); } catch { return new Set(); } })();
+const saveOpen = () => { try { localStorage.setItem('lista-aberta', JSON.stringify([...openGroups])); } catch { /* sem armazenamento */ } };
+function openGroupsOf(p) { for (const k of keysOf(p)) openGroups.add(k); saveOpen(); }
+
 function renderList() {
   const ul = $('#list');
   ul.innerHTML = '';
   const list = matches();
+  const searching = !!$('#search').value.trim();
   $('#count').textContent = list.length;
+  const head = (key, level, label, n, swatch) => {
+    const open = searching || openGroups.has(key);
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `tree-head lvl-${level}` + (open ? ' open' : '');
+    b.setAttribute('aria-expanded', open);
+    b.innerHTML = `<span class="caret" aria-hidden="true"></span>${swatch ? `<span class="swatch" style="--swatch:${swatch}"></span>` : ''}<span class="th-label"></span><span class="th-count">${n}</span>`;
+    b.querySelector('.th-label').textContent = label;
+    b.addEventListener('click', () => {
+      if (searching) return;
+      if (openGroups.has(key)) openGroups.delete(key); else openGroups.add(key);
+      saveOpen(); renderList();
+    });
+    li.appendChild(b); ul.appendChild(li);
+    return open;
+  };
+  const item = (p, s, level) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `list-item lvl-${level}` + (p === state.selected ? ' selected' : '');
+    b.innerHTML = `<span class="swatch" style="--swatch:${s.swatch}"></span><span class="li-name"></span><span class="li-latin"></span>`;
+    b.querySelector('.li-name').textContent = p.name;
+    b.querySelector('.li-latin').textContent = p.latin;
+    b.addEventListener('click', () => { openPart(p); closeSheet(); });
+    li.appendChild(b); ul.appendChild(li);
+  };
+  const byName = (a, b) => a.name.localeCompare(b.name, 'pt', { numeric: true });
   for (const s of SYSTEMS) {
-      // camada ainda não baixada: lista tudo; depois de baixada, só o que tem modelo
+    // camada ainda não baixada: lista tudo; depois de baixada, só o que tem modelo
     const items = list.filter((p) => p.system === s.id && (p.group.children.length || !layerDone[s.id]));
     if (!items.length) continue;
-    const h = document.createElement('li');
-    h.className = 'list-group';
-    h.textContent = s.label;
-    ul.appendChild(h);
-    // subtítulos por região (ex.: "Artérias do abdome") quando a estrutura tem região
-    const sorted = items.some((p) => p.region)
-      ? [...items].sort((a, b) => (REGION_LABELS[a.region] || '').localeCompare(REGION_LABELS[b.region] || '', 'pt') || a.name.localeCompare(b.name, 'pt'))
-      : items;
-    let lastRegion = null;
-    for (const p of sorted) {
-      if (p.region && p.region !== lastRegion) {
-        lastRegion = p.region;
-        const sh = document.createElement('li');
-        sh.className = 'list-subgroup';
-        sh.textContent = REGION_LABELS[p.region] || p.region;
-        ul.appendChild(sh);
+    if (!head(s.id, 0, s.label, items.length, s.swatch)) continue;
+    for (const area of AREA_ORDER) {
+      const inArea = items.filter((p) => areaOf(p) === area);
+      if (!inArea.length) continue;
+      if (!head(`${s.id}/${area}`, 1, AREA_LABEL[area], inArea.length)) continue;
+      const regions = [...new Set(inArea.map((p) => p.region || ''))]
+        .sort((a, b) => regionShort(REGION_LABELS[a] || '').localeCompare(regionShort(REGION_LABELS[b] || ''), 'pt'));
+      if (regions.length === 1) { inArea.sort(byName).forEach((p) => item(p, s, 2)); continue; } // região única: sem mais um nível
+      for (const r of regions) {
+        const inReg = inArea.filter((p) => (p.region || '') === r);
+        if (!head(`${s.id}/${area}/${r}`, 2, regionShort(REGION_LABELS[r] || r || 'Outras'), inReg.length)) continue;
+        inReg.sort(byName).forEach((p) => item(p, s, 3));
       }
-      const li = document.createElement('li');
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'list-item' + (p === state.selected ? ' selected' : '');
-      b.innerHTML = `<span class="swatch" style="--swatch:${s.swatch}"></span><span class="li-name"></span><span class="li-latin"></span>`;
-      b.querySelector('.li-name').textContent = p.name;
-      b.querySelector('.li-latin').textContent = p.latin;
-      b.addEventListener('click', () => { openPart(p); closeSheet(); });
-      li.appendChild(b);
-      ul.appendChild(li);
     }
   }
+  if (state.selected !== lastScrolled) { // rola até a estrutura escolhida só quando a escolha muda
+    lastScrolled = state.selected;
+    ul.querySelector('.list-item.selected')?.scrollIntoView({ block: 'nearest' });
+  }
 }
+let lastScrolled = null;
 
 async function openPart(p) {
   if (state.isolated && state.isolated !== p) { state.isolated = null; applyLayers(); }
@@ -454,7 +511,10 @@ $('#btn-focus').addEventListener('click', () => {
   if (state.lmItem) { // aproxima do acidente ósseo
     const a = state.lmItem.anchor, dir = camera.position.clone().sub(controls.target).normalize();
     animateTo(a.clone().add(dir.multiplyScalar(0.18)), a.clone());
-  } else if (state.selected) focusOn(state.selected);
+  } else if (state.selected) {
+    if (!state.lmPart) { state.ghost = true; applyLayers(); }
+    focusOn(state.selected);
+  }
 });
 $('#btn-isolate').addEventListener('click', () => {
   const p = state.selected;
@@ -464,7 +524,7 @@ $('#btn-isolate').addEventListener('click', () => {
   renderInfo();
   if (state.isolated) focusOn(p);
 });
-$('#show-all').addEventListener('click', () => { state.isolated = null; applyLayers(); renderInfo(); });
+$('#show-all').addEventListener('click', () => { state.isolated = null; state.ghost = false; applyLayers(); renderInfo(); });
 $('#reset-view').addEventListener('click', () => animateTo(HOME.pos.clone(), HOME.target.clone()));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.mode === 'explore') select(null); });
 
@@ -487,6 +547,8 @@ function setMode(m) {
   $('#quizbar').hidden = m !== 'quiz';
   tip.hidden = true;
   state.selected = null;
+  state.ghost = false;
+  applyLayers();
   paint();
   renderInfo();
   if (m === 'quiz') {

@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 
 export const SYSTEMS = [
-  { id: 'pele',      label: 'Pele',      opacity: 0.15, visible: true,  swatch: '#d9a58b' },
+  // (a pele saiu: atrapalhava ver o resto e ninguém estudava por ela)
   { id: 'musculos',  label: 'Músculos',  opacity: 1,    visible: false, swatch: '#c0453b' },
   { id: 'esqueleto', label: 'Esqueleto', opacity: 1,    visible: true,  swatch: '#e9dfc8' },
   { id: 'orgaos',    label: 'Órgãos',    opacity: 1,    visible: true,  swatch: '#d0706f' },
@@ -653,6 +653,28 @@ Object.assign(REGION_LABELS, {
 });
 // órgãos que continuam como peça inteira (tórax, abdome e pelve) ganham um subtítulo próprio
 for (const p of PARTS) if (p.system === 'orgaos' && !p.region) p.region = 'orgaos-tronco';
+// Áreas do corpo: o nível da lista entre a camada e a região, para achar as coisas por onde ficam no corpo
+export const BODY_AREAS = [
+  ['cabeca', 'Cabeça e pescoço'], ['encefalo', 'Encéfalo e medula espinal'], ['torax', 'Tórax'], ['abdome', 'Abdome'],
+  ['pelve', 'Pelve e períneo'], ['dorso', 'Dorso e coluna'], ['membro-superior', 'Membro superior'],
+  ['membro-inferior', 'Membro inferior'], ['varias', 'Várias regiões'],
+];
+const AREA_REGIONS = {
+  cabeca: 'arterias-cerebrais carotidas arterias-face arterias-orbita lig-laringe atm suturas lig-craniovertebrais ossos-cabeca lingua faringe epicranio mimica-olho-nariz mimica-boca mastigacao musculos-olho pre-vertebrais escalenos pescoco-superficial supra-hioideos infra-hioideos laringe palato-mole orelha-media nucleos-nervos-cranianos nervos-cranianos ramos-trigemeo ramos-facial partes-vestibulococlear plexo-cervical faringe-laringe glandulas-salivares boca cavidade-nasal cartilagens-nariz cartilagens-laringe aparelho-lacrimal olhos orelha nariz-externo veias-pescoco veias-face seios-durais veias-orbita veias-diploicas-emissarias veias-encefalo',
+  encefalo: 'ventriculos nucleos-da-base lobo-occipital substancia-branca lobo-frontal sistema-limbico lobo-temporal lobo-parietal insula diencefalo cerebelo tronco-encefalico medula-espinal nervo-espinal',
+  torax: 'arterias-tronco aorta arterias-pulmonares arterias-coronarias articulacoes-costelas costelas esterno torax-parede torax-anterior nervos-intercostais nervo-frenico esofago bronquios pulmoes coracao veias-cardiacas veias-pulmonares veias-cavas veias-tronco',
+  abdome: 'arterias-abdominais abdome-posterior abdome-anterolateral plexo-lombar figado vesicula pancreas intestinos estomago rins baco veias-porta-hepaticas veias-renais-gonadais',
+  pelve: 'arterias-pelve lig-pelve assoalho-pelvico perineo plexo-sacral bexiga genitais veias-pelve',
+  dorso: 'lig-coluna discos-intervertebrais coluna-cervical coluna-toracica coluna-lombar sacro-coccix suboccipitais eretor-espinha transversoespinais dorso-profundo-curtos esplenios dorso-superficial dorso-intermedio ramos-posteriores tronco-simpatico',
+  'membro-superior': 'arterias-ombro arterias-membro-superior cotovelo punho-mao ombro articulacoes-clavicula cintura-escapular braco-osso antebraco-ossos carpo metacarpo falanges-mao braco-anterior antebraco-anterior-profundo antebraco-anterior-superficial braco-posterior antebraco-posterior-superficial antebraco-posterior-profundo mao nervo-radial plexo-braquial-ramos nervo-axilar nervo-mediano nervos-cutaneos-mediais nervo-ulnar plexo-braquial nervo-musculocutaneo veias-membro-superior',
+  'membro-inferior': 'arterias-membro-inferior quadril tornozelo-pe lig-colaterais-joelho joelho meniscos lig-cruzados cintura-pelvica coxa-ossos perna-ossos tarso metatarso falanges-pe regiao-glutea perna-anterior pe coxa-medial perna-lateral coxa-posterior perna-posterior-superficial perna-posterior-profundo coxa-anterior nervo-femoral nervo-obturatorio nervo-isquiatico nervo-tibial nervo-fibular veias-membro-inferior',
+  varias: 'glandulas-endocrinas sistema-linfatico',
+};
+export const AREA_OF_REGION = {};
+for (const [area, list] of Object.entries(AREA_REGIONS)) for (const r of list.split(' ')) AREA_OF_REGION[r] ??= area;
+// dentro de uma área, o subtítulo não precisa repetir "Membro superior: ..." ou "Encéfalo: ..."
+export const regionShort = (label) => label.replace(/^(Membro (superior|inferior)|Encéfalo): /, '').replace(/^./, (c) => c.toUpperCase());
+
 const SYSTEM_COLORS = { arterias: [0xc8232c], veias: [0x2f5fbf], nervos: [0xe8c33a], articulacoes: [0xb7cdd6],
   musculos: [0xc0453b, 0xb03d35, 0xc85a4a, 0xa8433a, 0xb9473f] }; // tons levemente diferentes separam músculos vizinhos
 
@@ -671,7 +693,8 @@ export function buildParts(extra = {}) {
   const PARTIAL = new Set(['orgaos']);
   const REPLACED = new Set(['encefalo']); // virou várias regiões (lobos, cerebelo, tronco...)
   const keep = (d) => (PARTIAL.has(d.system) ? !regions.has(d.id) && !REPLACED.has(d.id) : !dynamic.has(d.system));
-  return [...PARTS.filter(keep), ...extraDefs].map((def) => {
+  const shown = new Set(SYSTEMS.map((s) => s.id)); // sistemas fora da lista (pele) não entram
+  return [...PARTS.filter(keep), ...extraDefs].filter((d) => shown.has(d.system)).map((def) => {
     const bone = def.system === 'esqueleto';
     // órgãos usam material "físico" (permite a camada úmida/clearcoat)
     const Mat = def.system === 'orgaos' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
