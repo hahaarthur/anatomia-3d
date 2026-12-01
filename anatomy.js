@@ -587,7 +587,8 @@ Object.assign(REGION_LABELS, {
   'eretor-espinha': 'Músculos profundos do dorso: eretor da espinha',
   transversoespinais: 'Músculos profundos do dorso: transversoespinais',
   'dorso-profundo-curtos': 'Músculos profundos do dorso: interespinais, intertransversários e levantadores das costelas',
-  'assoalho-pelvico': 'Diafragma da pelve e esfíncter externo do ânus',
+  'assoalho-pelvico': 'Diafragma da pelve (levantador do ânus, puborretal, coccígeo) e esfíncter externo do ânus',
+  perineo: 'Músculos do períneo (bulboesponjoso, isquiocavernoso, transversos e esfíncter da uretra)',
 });
 // nervos do tronco agrupados por região
 Object.assign(REGION_LABELS, {

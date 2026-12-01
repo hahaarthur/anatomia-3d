@@ -28,14 +28,10 @@ Atualizado em 01/12/2026.
 - Cone medular, filamento terminal, aracnoide-máter e pia-máter espinais
 
 ## Músculos do tronco
-- Semiespinal da cabeça
-- Músculos subcostais
-- Psoas menor
-- Cremaster
-- Puborretal (o levantador do ânus vem só com puboanal, pubococcígeo e iliococcígeo)
-- Músculos do períneo: bulboesponjoso, isquiocavernoso, transversos superficial e profundo do períneo,
-  esfíncter externo da uretra
-- Longuíssimo do lombo e intertransversários do tórax e do pescoço (só os laterais do lombo existem)
+- Intertransversários mediais do lombo (só os laterais existem)
+- Semiespinal da cabeça: só a parte de cima existe (o Z-Anatomy a chama de "espinal da cabeça" e o app já mostra
+  com o nome certo); falta a origem nas vértebras torácicas, onde quase não há espaço livre no modelo
+- O longuíssimo do lombo não falta: vem junto com o longuíssimo do tórax (parte lombar), como na nomenclatura atual
 - Bainha do músculo reto do abdome e fáscia toracolombar (existem como fáscia, mas ficam de fora para não cobrir os músculos)
 
 ## Músculos dos membros
@@ -95,3 +91,9 @@ Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos
   supraclaviculares (medial, intermédio e lateral) e alça cervical (raiz superior saindo do hipoglosso)
 - Nervo subcostal (01/12/2026): da raiz de T12, sob a 12ª costela, entre rim e quadrado do lombo,
   e entre o transverso e o oblíquo interno do abdome
+- Músculos do tronco (01/12/2026), moldados entre os vizinhos do Z-Anatomy:
+  psoas menor (sobre o psoas maior, tendão até a eminência iliopúbica); intertransversários anteriores e posteriores
+  do pescoço (com as raízes nervosas passando entre eles) e do tórax (T10–L1); subcostais (face interna das
+  costelas 6–12); puborretal (alça atrás da junção anorretal); bulboesponjoso e isquiocavernoso (capas sobre o bulbo
+  e os ramos do pênis); transversos superficial e profundo do períneo; esfíncter externo da uretra; cremaster
+  (em volta do ducto deferente, do anel inguinal profundo ao testículo)

@@ -567,7 +567,7 @@
  {
   "id": "m-spinalis-capitis-muscle",
   "key": "Spinalis_capitis_muscle",
-  "group": "eretor-espinha"
+  "group": "transversoespinais"
  },
  {
   "id": "m-spinalis-thoracis-muscle",
@@ -1228,5 +1228,65 @@
   "id": "m-transversus-abdominis-muscle",
   "key": "Transversus_abdominis_muscle",
   "group": "abdome-anterolateral"
+ },
+ {
+  "id": "m-ischiocavernosus-muscle",
+  "key": "Ischiocavernosus_muscle",
+  "group": "perineo"
+ },
+ {
+  "id": "m-cremaster-muscle",
+  "key": "Cremaster_muscle",
+  "group": "abdome-anterolateral"
+ },
+ {
+  "id": "m-intertransversarii-thoracis-muscles",
+  "key": "Intertransversarii_thoracis_muscles",
+  "group": "dorso-profundo-curtos"
+ },
+ {
+  "id": "m-bulbospongiosus-muscle",
+  "key": "Bulbospongiosus_muscle",
+  "group": "perineo"
+ },
+ {
+  "id": "m-external-urethral-sphincter",
+  "key": "External_urethral_sphincte",
+  "group": "perineo"
+ },
+ {
+  "id": "m-posterior-intertransversarii-colli-muscles",
+  "key": "Posterior_intertransversarii_colli_muscles",
+  "group": "dorso-profundo-curtos"
+ },
+ {
+  "id": "m-subcostales-muscles",
+  "key": "Subcostales_muscles",
+  "group": "torax-parede"
+ },
+ {
+  "id": "m-superficial-transverse-perineal-muscle",
+  "key": "Superficial_transverse_perineal_muscle",
+  "group": "perineo"
+ },
+ {
+  "id": "m-anterior-intertransversarii-colli-muscles",
+  "key": "Anterior_intertransversarii_colli_muscles",
+  "group": "dorso-profundo-curtos"
+ },
+ {
+  "id": "m-psoas-minor",
+  "key": "Psoas_minor",
+  "group": "abdome-posterior"
+ },
+ {
+  "id": "m-puborectalis-muscle",
+  "key": "Puborectalis_muscle",
+  "group": "assoalho-pelvico"
+ },
+ {
+  "id": "m-deep-transverse-perineal-muscle",
+  "key": "Deep_transverse_perineal_muscle",
+  "group": "perineo"
  }
 ]

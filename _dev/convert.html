@@ -139,7 +139,7 @@ const baseName = (n) => n.replace(/^(Left|Right)_/i, '').replace(/([a-z)\]*])[rl
 const sideless = (n) => (/^(liver|gallbladder|urinary_bladder)$/i.test(n) ? n : n.replace(/([a-z)\]*])[rl]$/, '$1'));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // o Z-Anatomy tem dois objetos para a mesma estrutura em alguns casos
-const ID_ALIAS = { 'o-central-canal': 'o-central-cana', 'a-insular-branches-of-middle-cerebral-artery-m2-segment': 'a-insular-branches-of-middle-cerebral-artery-m2' };
+const ID_ALIAS = { 'o-central-canal': 'o-central-cana', 'm-external-urethral-sphincte': 'm-external-urethral-sphincter', 'a-insular-branches-of-middle-cerebral-artery-m2-segment': 'a-insular-branches-of-middle-cerebral-artery-m2' };
 
 async function convert(layer, sources) {
   const acc = new Map(); const items = new Map();
@@ -199,7 +199,11 @@ const isHeadViscus = (n) => G.HEAD_VISCERA_GROUPS.some((g) => g.re.test(n));
 const JOBS = {
   pele: [{ file: 'Regions_of_human_body100.fbx', groups: [{ id: 'pele', re: /./ }], accept: (n) => !/hair|eyelash/i.test(n) }],
   esqueleto: [{ file: 'SkeletalSystem100.fbx', groups: G.BONE_GROUPS }],
-  musculos: [{ file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia(?!e_latae)|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) }],
+  musculos: [
+    { file: 'MuscularSystem100.fbx', groups: [...G.BODY_MUSCLE_GROUPS, ...G.HEAD_MUSCLE_GROUPS], perItem: 'm', accept: (n) => !/bursa|fascia(?!e_latae)|septum|retinacul|tendon_sheath|synovial_sheath|fibrous_sheath|transverse_metac|transverse_metat|iliopectineal/i.test(n) },
+    // músculos que modelamos no Blender (Extras.fbx)
+    { file: 'modelos/Extras.fbx', groups: G.BODY_MUSCLE_GROUPS, perItem: 'm', accept: (n) => G.BODY_MUSCLE_GROUPS.some((g) => g.re.test(n)) },
+  ],
   orgaos: [
     { file: 'VisceralSystem100.fbx', groups: G.VISCERA_GROUPS, accept: (n) => !isHeadViscus(n) && !/pleura|omentum/i.test(n), perItem: 'o', keepSide: true },
     // cabeça e sistema nervoso central: cada estrutura separada, com a região como subtítulo
