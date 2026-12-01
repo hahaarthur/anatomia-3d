@@ -1,0 +1,697 @@
+[
+ {
+  "id": "v-coronary-sinus",
+  "key": "Coronary_sinus",
+  "group": "veias-cardiacas"
+ },
+ {
+  "id": "v-inferior-vein-of-left-ventricle",
+  "key": "Inferior_vein_of_left_ventricle",
+  "group": "veias-cardiacas"
+ },
+ {
+  "id": "v-middle-cardiac-vein",
+  "key": "Middle_cardiac_vein",
+  "group": "veias-cardiacas"
+ },
+ {
+  "id": "v-inferior-vein-of-left-ventricle-posterior",
+  "key": "Inferior_vein_of_left_ventricle_(Posterior_'')",
+  "group": "veias-cardiacas"
+ },
+ {
+  "id": "v-great-cardiac-vein",
+  "key": "Great_cardiac_vein",
+  "group": "veias-cardiacas"
+ },
+ {
+  "id": "v-superior-pulmonary-vein",
+  "key": "superior_pulmonary_vein",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-lingular-vein-of-left-lung",
+  "key": "Lingular_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-inferior-lingular-vein-of-left-lung",
+  "key": "Inferior_lingular_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-superior-lingular-vein-of-left-lung",
+  "key": "Superior_lingular_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-anterior-vein-of-left-lung",
+  "key": "Anterior_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-apicoposterior-vein-of-left-lung",
+  "key": "Apicoposterior_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-inferior-pulmonary-vein",
+  "key": "inferior_pulmonary_vein",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-inferior-basal-vein-of-left-lung",
+  "key": "Inferior_basal_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-superior-vein-of-left-lung",
+  "key": "Superior_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-superior-basal-vein-of-left-lung",
+  "key": "Superior_basal_vein_of_left_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-apical-vein-of-right-lung",
+  "key": "Apical_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-posterior-vein-of-right-lung",
+  "key": "Posterior_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-lateral-vein-of-right-lung",
+  "key": "Lateral_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-medial-vein-of-right-lung",
+  "key": "Medial_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-anterior-vein-of-right-lung",
+  "key": "Anterior_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-inferior-basal-vein-of-right-lung",
+  "key": "Inferior_basal_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-superior-basal-vein-of-right-lung",
+  "key": "Superior_basal_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-superior-vein-of-right-lung",
+  "key": "Superior_vein_of_right_lung",
+  "group": "veias-pulmonares"
+ },
+ {
+  "id": "v-subclavian-vein",
+  "key": "subclavian_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-external-jugular-vein",
+  "key": "External_jugular_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-suprascapular-vein",
+  "key": "Suprascapular_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-posterior-auricular-vein",
+  "key": "Posterior_auricular_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-anterior-jugular-vein",
+  "key": "Anterior_jugular_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-posterior-division-of-retromandibular-vein",
+  "key": "Posterior_division_of_retromandibular_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-axillary-vein",
+  "key": "Axillary_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-anterior-circumflex-humeral-vein",
+  "key": "Anterior_circumflex_humeral_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-subscapular-vein",
+  "key": "Subscapular_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-circumflex-scapular-vein",
+  "key": "Circumflex_scapular_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-thoracodorsal-vein",
+  "key": "Thoracodorsal_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-basilic-vein",
+  "key": "Basilic_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-median-cubital-vein",
+  "key": "Median_cubital_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-median-antebrachial-vein",
+  "key": "Median_antebrachial_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-brachial-veins",
+  "key": "Brachial_veins",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-radial-veins",
+  "key": "Radial_veins",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-deep-venous-palmar-arch",
+  "key": "Deep_venous_palmar_arch",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-ulnar-veins",
+  "key": "Ulnar_veins",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-superficial-venous-palmar-arch",
+  "key": "Superficial_venous_palmar_arch",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-palmar-digital-veins",
+  "key": "Palmar_digital_veins",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-cephalic-vein",
+  "key": "Cephalic_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-dorsal-venous-network-of-hand",
+  "key": "Dorsal_venous_network_of_hand",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-dorsal-digital-veins-of-hand",
+  "key": "Dorsal_digital_veins_of_hand",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-posterior-circumflex-humeral-vein",
+  "key": "Posterior_circumflex_humeral_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-lateral-thoracic-vein",
+  "key": "Lateral_thoracic_vein",
+  "group": "veias-membro-superior"
+ },
+ {
+  "id": "v-superior-vena-cava",
+  "key": "Superior_vena_cava",
+  "group": "veias-cavas"
+ },
+ {
+  "id": "v-brachiocephalic-vein",
+  "key": "brachiocephalic_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-internal-thoracic-veins",
+  "key": "Internal_thoracic_veins",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-musculophrenic-veins",
+  "key": "Musculophrenic_veins",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-superior-epigastric-veins",
+  "key": "Superior_epigastric_veins",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-vertebral-vein",
+  "key": "Vertebral_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-occipital-vein",
+  "key": "Occipital_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-azygos-vein",
+  "key": "Azygos_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-accessory-hemi-azygos-vein",
+  "key": "Accessory_hemi-azygos_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-subcostal-vein",
+  "key": "subcostal_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-superior-phrenic-vein",
+  "key": "superior_phrenic_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-superior-intercostal-vein",
+  "key": "superior_intercostal_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-hemi-azygos-vein",
+  "key": "Hemi-azygos_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-ascending-lumbar-vein",
+  "key": "ascending_lumbar_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-hepatic-portal-vein",
+  "key": "Hepatic_portal_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-internal-jugular-vein",
+  "key": "Internal_jugular_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-superior-thyroid-vein",
+  "key": "Superior_thyroid_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-lingual-vein",
+  "key": "Lingual_vein",
+  "group": "veias-pescoco"
+ },
+ {
+  "id": "v-common-facial-vein",
+  "key": "Common_facial_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-anterior-division-of-retromandibular-vein",
+  "key": "Anterior_division_of_retromandibular_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-retromandibular-vein",
+  "key": "Retromandibular_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-superficial-temporal-veins",
+  "key": "Superficial_temporal_veins",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-maxillary-veins",
+  "key": "Maxillary_veins",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-facial-vein",
+  "key": "Facial_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-angular-vein",
+  "key": "Angular_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-superior-labial-vein",
+  "key": "Superior_labial_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-inferior-labial-veins",
+  "key": "Inferior_labial_veins",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-submental-vein",
+  "key": "Submental_vein",
+  "group": "veias-face"
+ },
+ {
+  "id": "v-femoral-vein",
+  "key": "Femoral_vein",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-popliteal-vein",
+  "key": "Popliteal_vein",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-small-saphenous-vein",
+  "key": "Small_saphenous_vein",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-dorsal-venous-arch-of-foot",
+  "key": "Dorsal_venous_arch_of_foot",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-intercapitular-veins-of-foot",
+  "key": "Intercapitular_veins_of_foot",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-dorsal-metatarsal-veins",
+  "key": "Dorsal_metatarsal_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-dorsal-digital-veins-of-foot",
+  "key": "Dorsal_digital_veins_of_foot",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-genicular-veins",
+  "key": "Genicular_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-posterior-tibial-veins",
+  "key": "Posterior_tibial_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-fibular-veins",
+  "key": "Fibular_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-medial-plantar-veins",
+  "key": "Medial_plantar_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-lateral-plantar-veins",
+  "key": "Lateral_plantar_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-plantar-venous-arch",
+  "key": "Plantar_venous_arch",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-plantar-metatarsal-veins",
+  "key": "Plantar_metatarsal_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-plantar-digital-veins",
+  "key": "Plantar_digital_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-anterior-tibial-veins",
+  "key": "Anterior_tibial_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-deep-femoral-vein",
+  "key": "Deep_femoral_vein",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-perforating-veins",
+  "key": "Perforating_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-great-saphenous-vein",
+  "key": "Great_saphenous_vein",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-external-pudendal-veins",
+  "key": "External_pudendal_veins",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-superficial-dorsal-veins-of-penis",
+  "key": "Superficial_dorsal_veins_of_penis",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-superficial-epigastric-vein",
+  "key": "Superficial_epigastric_vein",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-lateral-circumflex-femoral-veins",
+  "key": "Lateral_circumflex_femoral_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-medial-circumflex-femoral-veins",
+  "key": "Medial_circumflex_femoral_veins",
+  "group": "veias-membro-inferior"
+ },
+ {
+  "id": "v-splenic-vein",
+  "key": "Splenic_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-gastro-omental-vein",
+  "key": "gastro-omental_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-inferior-mesenteric-vein",
+  "key": "Inferior_mesenteric_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-sigmoid-veins",
+  "key": "Sigmoid_veins",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-superior-mesenteric-vein",
+  "key": "Superior_mesenteric_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-middle-colic-vein",
+  "key": "Middle_colic_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-colic-vein",
+  "key": "colic_vein",
+  "group": "veias-porta-hepaticas"
+ },
+ {
+  "id": "v-inferior-petrosal-sinus",
+  "key": "Inferior_petrosal_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-basilar-venous-plexus",
+  "key": "Basilar_venous_plexus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-posterior-intercavernous-sinus",
+  "key": "Posterior_intercavernous_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-anterior-intercavernous-sinus",
+  "key": "Anterior_intercavernous_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-cavernous-sinus",
+  "key": "Cavernous_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-sigmoid-sinus",
+  "key": "Sigmoid_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-transverse-sinus",
+  "key": "Transverse_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-superior-petrosal-sinus",
+  "key": "Superior_petrosal_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-superior-sagittal-sinus",
+  "key": "Superior_sagittal_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-straight-sinus",
+  "key": "Straight_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-inferior-sagittal-sinus",
+  "key": "Inferior_sagittal_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-occipital-sinus",
+  "key": "Occipital_sinus",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-inferior-ophthalmic-vein",
+  "key": "Inferior_ophthalmic_vein",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-superior-ophthalmic-vein",
+  "key": "Superior_ophthalmic_vein",
+  "group": "seios-durais"
+ },
+ {
+  "id": "v-inferior-vena-cava-thoracic-part",
+  "key": "Inferior_vena_cava_(thoracic_part)",
+  "group": "veias-cavas"
+ },
+ {
+  "id": "v-inferior-vena-cava-abdominal-part",
+  "key": "Inferior_vena_cava_(abdominal_part)",
+  "group": "veias-cavas"
+ },
+ {
+  "id": "v-common-iliac-vein",
+  "key": "Common_iliac_vein",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-internal-iliac-vein",
+  "key": "Internal_iliac_vein",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-internal-pudendal-vein",
+  "key": "Internal_pudendal_vein",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-inferior-gluteal-veins",
+  "key": "Inferior_gluteal_veins",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-lateral-sacral-veins",
+  "key": "Lateral_sacral_veins",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-deep-dorsal-vein-of-penis",
+  "key": "Deep_dorsal_vein_of_penis",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-superior-gluteal-veins",
+  "key": "Superior_gluteal_veins",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-iliolumbar-vein",
+  "key": "Iliolumbar_vein",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-external-iliac-vein",
+  "key": "External_iliac_vein",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-inferior-epigastric-vein",
+  "key": "Inferior_epigastric_vein",
+  "group": "veias-pelve"
+ },
+ {
+  "id": "v-renal-vein",
+  "key": "renal_vein",
+  "group": "veias-renais-gonadais"
+ },
+ {
+  "id": "v-intrarenal-veins-of-right-kidney",
+  "key": "Intrarenal_veins_of_right_kidney",
+  "group": "veias-renais-gonadais"
+ },
+ {
+  "id": "v-lumbar-veins",
+  "key": "Lumbar_veins",
+  "group": "veias-tronco"
+ },
+ {
+  "id": "v-intrarenal-veins-of-left-kidney",
+  "key": "Intrarenal_veins_of_left_kidney",
+  "group": "veias-renais-gonadais"
+ },
+ {
+  "id": "v-testicular-vein",
+  "key": "testicular_vein",
+  "group": "veias-renais-gonadais"
+ },
+ {
+  "id": "v-hepatic-veins",
+  "key": "Hepatic_veins",
+  "group": "veias-porta-hepaticas"
+ }
+]

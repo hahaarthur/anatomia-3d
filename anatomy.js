@@ -443,7 +443,6 @@ const PARTS = [
   },
 
   ...MORE_MUSCLES(),
-  ...VESSELS(),
   ...NERVES_JOINTS(),
   ...EXTRA_BONES_ORGANS(),
 
@@ -500,8 +499,17 @@ const PARTS = [
   },
 ];
 
-export function buildParts() {
-  return PARTS.map((def) => {
+// Nomes das regiões (subtítulos da lista) — artérias e veias agora são uma estrutura por vaso,
+// carregadas de models/parts-extra.json; estes grupos só organizam a lista.
+export const REGION_LABELS = Object.fromEntries(VESSELS().map((v) => [v.id, v.name]));
+const SYSTEM_COLORS = { arterias: 0xc8232c, veias: 0x2f5fbf };
+
+// extra: { id: [sistema, nome, latim, descrição, região] } vindo de models/parts-extra.json
+export function buildParts(extra = {}) {
+  const extraDefs = Object.entries(extra)
+    .filter(([, e]) => e[1])
+    .map(([id, [system, name, latin, desc, region]]) => ({ id, system, name, latin, desc, region, color: SYSTEM_COLORS[system] ?? 0xb0b0b0, build: () => [] }));
+  return [...PARTS, ...extraDefs].map((def) => {
     const bone = def.system === 'esqueleto';
     // órgãos usam material "físico" (permite a camada úmida/clearcoat)
     const Mat = def.system === 'orgaos' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Juntar vasos</title></head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<pre id="out"></pre>
+<script type="module">
+// Ferramenta de desenvolvimento: junta as traduções (vs-pt-*.js) com a região de cada vaso
+// e grava models/parts-extra.json = { id: [sistema, nome, latim, descrição, região] }.
+const out = document.getElementById('out'); const log = (s) => { out.textContent += s + '\n'; };
+const pt = {};
+for (const n of [1, 2, 3]) {
+  try { const m = await import(`./vs-pt-${n}.js?t=${Date.now()}`); Object.assign(pt, m.default); log(`vs-pt-${n}.js: ${Object.keys(m.default).length}`); }
+  catch (e) { log(`vs-pt-${n}.js: ERRO ${e.message}`); }
+}
+const extra = {}; const missing = [], empty = [];
+for (const [layer, system] of [['arterias', 'arterias'], ['veias', 'veias']]) {
+  const items = await (await fetch(`${layer}-items.json`, { cache: 'no-store' })).json();
+  for (const it of items) {
+    const t = pt[it.id];
+    if (!t) { missing.push(it.id); continue; }
+    if (!t[0]) { empty.push(it.id); continue; }
+    extra[it.id] = [system, t[0], t[1], t[2], it.group];
+  }
+}
+log(`estruturas: ${Object.keys(extra).length} | sem tradução: ${missing.length} ${missing.join(', ')} | descartadas (nome vazio): ${empty.join(', ')}`);
+await fetch('../models/parts-extra.json', { method: 'PUT', body: JSON.stringify(extra) });
+log('parts-extra.json salvo');
+window.done = true;
+</script>
+</body>
+</html>

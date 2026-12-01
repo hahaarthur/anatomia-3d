@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { SYSTEMS, buildParts } from './anatomy.js';
+import { SYSTEMS, buildParts, REGION_LABELS } from './anatomy.js';
 import { prepareMuscleGeometry, applyMuscleMaterial } from './muscle-look.js';
 import { createLandmarks } from './landmarks.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
@@ -60,7 +60,9 @@ const floor = new THREE.Mesh(
 floor.rotation.x = -Math.PI / 2;
 scene.add(floor);
 
-const parts = buildParts();
+// estruturas individuais (cada artéria e veia) vêm de um arquivo de dados
+const extraParts = await fetch('models/parts-extra.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+const parts = buildParts(extraParts);
 parts.forEach((p) => scene.add(p.group));
 const sysById = Object.fromEntries(SYSTEMS.map((s) => [s.id, s]));
 
@@ -397,7 +399,19 @@ function renderList() {
     h.className = 'list-group';
     h.textContent = s.label;
     ul.appendChild(h);
-    for (const p of items) {
+    // subtítulos por região (ex.: "Artérias do abdome") quando a estrutura tem região
+    const sorted = items.some((p) => p.region)
+      ? [...items].sort((a, b) => (REGION_LABELS[a.region] || '').localeCompare(REGION_LABELS[b.region] || '', 'pt') || a.name.localeCompare(b.name, 'pt'))
+      : items;
+    let lastRegion = null;
+    for (const p of sorted) {
+      if (p.region && p.region !== lastRegion) {
+        lastRegion = p.region;
+        const sh = document.createElement('li');
+        sh.className = 'list-subgroup';
+        sh.textContent = REGION_LABELS[p.region] || p.region;
+        ul.appendChild(sh);
+      }
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';

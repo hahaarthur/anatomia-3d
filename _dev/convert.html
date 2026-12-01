@@ -129,16 +129,23 @@ function trimCover(keep, trim) {
 }
 
 // ---------- Conversão: várias fontes -> um GLB por camada ----------
+// Nome-base de um objeto: sem o sufixo de lado (r/l) e sem Left_/Right_ (os dois lados viram uma estrutura só)
+const baseName = (n) => n.replace(/^(Left|Right)_/i, '').replace(/([a-z)\]])[rl]$/, '$1');
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 async function convert(layer, sources) {
-  const acc = new Map();
-  for (const { file, groups, accept = () => true } of sources) {
+  const acc = new Map(); const items = new Map();
+  for (const { file, groups, accept = () => true, perItem } of sources) {
     const fbx = await load(file);
     const unmatched = new Set(); const W = new THREE.Matrix4();
     fbx.traverse((o) => {
       if (!o.isMesh || isLabelLine(o) || !accept(o.name)) return;
       const gr = groups.find((g) => g.re.test(o.name));
       if (!gr) { unmatched.add(o.name.replace(/[rl]$/, '')); return; }
-      let A = acc.get(gr.id); if (!A) acc.set(gr.id, (A = { id: gr.id, pos: [], idx: [], weld: new Map(), n: 0 }));
+      // perItem: cada vaso vira uma estrutura própria; o grupo vira só o subtítulo da lista
+      let id = gr.id;
+      if (perItem) { const key = baseName(o.name); id = `${perItem}-${slug(key)}`; if (!items.has(id)) items.set(id, { id, key, group: gr.id }); }
+      let A = acc.get(id); if (!A) acc.set(id, (A = { id, pos: [], idx: [], weld: new Map(), n: 0 }));
       W.multiplyMatrices(M, o.matrixWorld);
       const g = o.geometry, P = g.attributes.position, local = new Uint32Array(P.count);
       for (let i = 0; i < P.count; i++) { // junta vértices repetidos (o FBX repete o ponto em cada triângulo)
@@ -162,6 +169,10 @@ async function convert(layer, sources) {
     trimCover(acc.get('reto-abdome'), acc.get('obliquo-interno'));
   }
   const parts = [...acc.values()].map((a) => ({ id: a.id, pos: Float32Array.from(a.pos), idx: Uint32Array.from(a.idx), n: a.n }));
+  if (items.size) { // lista de estruturas individuais (para traduzir e para o app)
+    await fetch(`${layer}-items.json`, { method: 'PUT', body: JSON.stringify([...items.values()], null, 1) });
+    log(`  ${items.size} estruturas individuais -> _dev/${layer}-items.json`);
+  } else
   parts.forEach((p) => log(`  ${p.id.padEnd(28)} malhas=${String(p.n).padStart(4)} triangulos=${p.idx.length / 3}`));
   const blob = writeGlb(parts);
   await fetch(`../models/${layer}.glb`, { method: 'PUT', body: blob });
@@ -180,8 +191,8 @@ const JOBS = {
   ],
   nervos: [{ file: 'NervousSystem100.fbx', groups: G.NERVE_GROUPS }],
   articulacoes: [{ file: 'Joints100.fbx', groups: G.JOINT_GROUPS }],
-  arterias: [{ file: 'CardioVascular41.fbx', groups: G.ARTERY_GROUPS, accept: (n) => !G.IS_VEIN.test(n) }],
-  veias: [{ file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n) }],
+  arterias: [{ file: 'CardioVascular41.fbx', groups: G.ARTERY_GROUPS, accept: (n) => !G.IS_VEIN.test(n), perItem: 'a' }],
+  veias: [{ file: 'CardioVascular41.fbx', groups: G.VEIN_GROUPS, accept: (n) => G.IS_VEIN.test(n), perItem: 'v' }],
 };
 // ---------- Acidentes ósseos: linhas de rótulo do Z-Anatomy ----------
 // Cada rótulo é uma linha fina com sufixo de lado (j = direito, i = esquerdo). A ponta mais próxima

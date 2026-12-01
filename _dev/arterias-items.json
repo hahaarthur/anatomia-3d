@@ -1,0 +1,1217 @@
+[
+ {
+  "id": "a-subclavian-artery",
+  "key": "subclavian_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-vertebral-artery",
+  "key": "Vertebral_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-posterior-inferior-cerebellar-artery",
+  "key": "Posterior_inferior_cerebellar_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-axillary-artery",
+  "key": "Axillary_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-subscapular-artery",
+  "key": "Subscapular_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-circumflex-scapular-artery",
+  "key": "Circumflex_scapular_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-thoracodorsal-artery",
+  "key": "Thoracodorsal_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-posterior-circumflex-humeral-artery",
+  "key": "Posterior_circumflex_humeral_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-anterior-circumflex-humeral-artery",
+  "key": "Anterior_circumflex_humeral_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-thoraco-acromial-artery",
+  "key": "Thoraco-acromial_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-pectoral-branches-of-thoraco-acromial-artery",
+  "key": "Pectoral_branches_of_thoraco-acromial_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-lateral-thoracic-artery",
+  "key": "Lateral_thoracic_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-brachial-artery",
+  "key": "Brachial_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-radial-artery",
+  "key": "Radial_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-deep-palmar-arch",
+  "key": "Deep_palmar_arch",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-palmar-metacarpal-arteries",
+  "key": "Palmar_metacarpal_arteries",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-dorsal-carpal-anastomosis",
+  "key": "Dorsal_carpal_anastomosis",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-dorsal-metacarpal-arteries",
+  "key": "Dorsal_metacarpal_arteries",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-dorsal-digital-arteries-of-hand",
+  "key": "Dorsal_digital_arteries_of_hand",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-palmar-carpal-branch-of-radial-artery",
+  "key": "Palmar_carpal_branch_of_radial_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-ulnar-artery",
+  "key": "Ulnar_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-ulnar-recurrent-artery",
+  "key": "(Ulnar_recurrent_artery)",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-superficial-palmar-arch",
+  "key": "Superficial_palmar_arch",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-common-palmar-digital-arteries",
+  "key": "Common_palmar_digital_arteries",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-proper-palmar-digital-arteries",
+  "key": "Proper_palmar_digital_arteries",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-common-interosseous-artery",
+  "key": "Common_interosseous_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-posterior-interosseous-artery",
+  "key": "Posterior_interosseous_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-recurrent-interosseous-artery",
+  "key": "Recurrent_interosseous_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-dorsal-carpal-branch-of-ulnar-artery",
+  "key": "Dorsal_carpal_branch_of_ulnar_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-deep-brachial-artery",
+  "key": "Deep_brachial_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-radial-collateral-artery",
+  "key": "Radial_collateral_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-middle-collateral-artery",
+  "key": "Middle_collateral_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-inferior-ulnar-collateral-artery",
+  "key": "Inferior_ulnar_collateral_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-superior-ulnar-collateral-artery",
+  "key": "Superior_ulnar_collateral_artery",
+  "group": "arterias-membro-superior"
+ },
+ {
+  "id": "a-thyrocervical-trunk",
+  "key": "Thyrocervical_trunk",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-suprascapular-artery",
+  "key": "Suprascapular_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-transverse-cervical-artery",
+  "key": "Transverse_cervical_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-superficial-branch-of-transverse-cervical-artery",
+  "key": "(Superficial_branch_of_transverse_cervical_artery)",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-deep-branch-of-transverse-cervical-artery",
+  "key": "(Deep_branch_of_transverse_cervical_artery)",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-inferior-thyroid-artery",
+  "key": "Inferior_thyroid_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-internal-thoracic-artery",
+  "key": "Internal_thoracic_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-musculophrenic-artery",
+  "key": "Musculophrenic_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-superior-epigastric-artery",
+  "key": "Superior_epigastric_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-costocervical-trunk",
+  "key": "Costocervical_trunk",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-supreme-intercostal-artery",
+  "key": "Supreme_intercostal_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-second-posterior-intercostal-artery",
+  "key": "Second_posterior_intercostal_artery",
+  "group": "arterias-tronco"
+ },
+ {
+  "id": "a-first-posterior-intercostal-artery",
+  "key": "First_posterior_intercostal_artery",
+  "group": "arterias-tronco"
+ },
+ {
+  "id": "a-deep-cervical-artery",
+  "key": "Deep_cervical_artery",
+  "group": "arterias-ombro"
+ },
+ {
+  "id": "a-femoral-artery",
+  "key": "Femoral_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-deep-external-pudendal-artery",
+  "key": "Deep_external_pudendal_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-superficial-external-pudendal-artery",
+  "key": "Superficial_external_pudendal_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-deep-femoral-artery",
+  "key": "Deep_femoral_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-medial-circumflex-femoral-artery",
+  "key": "Medial_circumflex_femoral_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-perforating-femoral-arteries",
+  "key": "Perforating_femoral_arteries",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-lateral-circumflex-femoral-artery",
+  "key": "Lateral_circumflex_femoral_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-descending-branch-of-lateral-circumflex-femoral-artery",
+  "key": "Descending_branch_of_lateral_circumflex_femoral_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-popliteal-artery",
+  "key": "Popliteal_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-superior-lateral-genicular-artery",
+  "key": "Superior_lateral_genicular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-anterior-tibial-artery",
+  "key": "Anterior_tibial_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-dorsalis-pedis-artery",
+  "key": "Dorsalis_pedis_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-lateral-tarsal-artery",
+  "key": "Lateral_tarsal_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-arcuate-artery",
+  "key": "Arcuate_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-dorsal-metatarsal-arteries",
+  "key": "Dorsal_metatarsal_arteries",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-dorsal-digital-arteries-of-foot",
+  "key": "Dorsal_digital_arteries_of_foot",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-deep-plantar-artery",
+  "key": "Deep_plantar_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-inferior-medial-genicular-artery",
+  "key": "Inferior_medial_genicular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-posterior-tibial-artery",
+  "key": "Posterior_tibial_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-medial-plantar-artery",
+  "key": "Medial_plantar_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-superficial-branch-of-medial-plantar-artery",
+  "key": "Superficial_branch_of_medial_plantar_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-lateral-plantar-artery",
+  "key": "Lateral_plantar_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-plantar-arch",
+  "key": "Plantar_arch",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-plantar-metatarsal-arteries",
+  "key": "Plantar_metatarsal_arteries",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-perforating-branches-of-plantar-metatarsal-arteries",
+  "key": "Perforating_branches_of_plantar_metatarsal_arteries",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-common-plantar-digital-arteries",
+  "key": "Common_plantar_digital_arteries",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-proper-plantar-digital-arteries",
+  "key": "Proper_plantar_digital_arteries",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-fibular-artery",
+  "key": "Fibular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-calcaneal-branches-of-fibular-artery",
+  "key": "Calcaneal_branches_of_fibular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-calcaneal-branches-of-posterior-tibial-artery",
+  "key": "Calcaneal_branches_of_posterior_tibial_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-patellar-anastomosis",
+  "key": "Patellar_anastomosis",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-superior-medial-genicular-artery",
+  "key": "Superior_medial_genicular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-middle-genicular-artery",
+  "key": "Middle_genicular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-inferior-lateral-genicular-artery",
+  "key": "Inferior_lateral_genicular_artery",
+  "group": "arterias-membro-inferior"
+ },
+ {
+  "id": "a-superficial-epigastric-artery",
+  "key": "Superficial_epigastric_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-common-carotid-artery",
+  "key": "common_carotid_artery",
+  "group": "carotidas"
+ },
+ {
+  "id": "a-external-carotid-artery",
+  "key": "External_carotid_artery",
+  "group": "carotidas"
+ },
+ {
+  "id": "a-superficial-temporal-artery",
+  "key": "Superficial_temporal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-frontal-branch-of-superficial-temporal-artery",
+  "key": "Frontal_branch_of_superficial_temporal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-transverse-facial-artery",
+  "key": "Transverse_facial_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-occipital-artery",
+  "key": "Occipital_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-ascending-pharyngeal-artery",
+  "key": "Ascending_pharyngeal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-facial-artery",
+  "key": "Facial_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-superior-labial-artery",
+  "key": "Superior_labial_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-submental-artery",
+  "key": "Submental_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-inferior-labial-artery",
+  "key": "Inferior_labial_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-angular-artery",
+  "key": "Angular_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-maxillary-artery",
+  "key": "Maxillary_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-infra-orbital-artery",
+  "key": "Infra-orbital_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-posterior-superior-alveolar-artery",
+  "key": "Posterior_superior_alveolar_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-artery-of-pterygoid-canal",
+  "key": "Artery_of_pterygoid_canal",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-posterior-lateral-nasal-branches-of-sphenopalatine-artery",
+  "key": "Posterior_lateral_nasal_branches_of_sphenopalatine_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-anterior-deep-temporal-artery",
+  "key": "Anterior_deep_temporal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-buccal-artery",
+  "key": "Buccal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-inferior-alveolar-artery",
+  "key": "Inferior_alveolar_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-mental-branch-of-inferior-alveolar-artery",
+  "key": "Mental_branch_of_inferior_alveolar_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-mylohyoid-branch-of-inferior-alveolar-artery",
+  "key": "Mylohyoid_branch_of_inferior_alveolar_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-posterior-deep-temporal-artery",
+  "key": "Posterior_deep_temporal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-middle-meningeal-artery",
+  "key": "Middle_meningeal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-accessory-branch-of-middle-meningeal-artery",
+  "key": "Accessory_branch_of_middle_meningeal_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-posterior-septal-branches-of-sphenopalatine-artery",
+  "key": "Posterior_septal_branches_of_sphenopalatine_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-descending-palatine-artery",
+  "key": "Descending_palatine_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-greater-palatine-artery",
+  "key": "Greater_palatine_artery",
+  "group": "arterias-face"
+ },
+ {
+  "id": "a-internal-carotid-artery",
+  "key": "Internal_carotid_artery",
+  "group": "carotidas"
+ },
+ {
+  "id": "a-middle-cerebral-artery-m1-segment",
+  "key": "Middle_cerebral_artery_(M1-segment)",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-proximal-lateral-striate-branches",
+  "key": "Proximal_lateral_striate_branches",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-distal-lateral-striate-branches",
+  "key": "Distal_lateral_striate_branches",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-insular-branches-of-middle-cerebral-artery-m2",
+  "key": "Insular_branches_of_middle_cerebral_artery_(M2)",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-anterior-temporal-branch",
+  "key": "Anterior_temporal_branch",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-artery-of-precentral-sulcus",
+  "key": "Artery_of_precentral_sulcus",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-middle-cerebral-artery-m3-segment",
+  "key": "Middle_cerebral_artery_(M3-segment)",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-artery-of-central-sulcus",
+  "key": "Artery_of_central_sulcus",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-temporal-branches-of-middle-cerebral-artery",
+  "key": "Temporal_branches_of_middle_cerebral_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-temporo-occipital-branch",
+  "key": "Temporo-occipital_branch",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-branch-to-angular-gyrus",
+  "key": "Branch_to_angular_gyrus",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-posterior-parietal-artery",
+  "key": "Posterior_parietal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-parietal-branches-of-middle-cerebral-artery",
+  "key": "Parietal_branches_of_middle_cerebral_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-postcentral-arterial-branch",
+  "key": "Postcentral_arterial_branch",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-posterior-temporal-branch",
+  "key": "Posterior_temporal_branch",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-prefrontal-artery",
+  "key": "Prefrontal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-lateral-frontobasal-artery",
+  "key": "Lateral_frontobasal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-anterior-cerebral-artery",
+  "key": "Anterior_cerebral_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-callosomarginal-artery",
+  "key": "Callosomarginal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-frontal-branches-of-callosomarginal-artery",
+  "key": "Frontal_branches_of_callosomarginal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-orbitofrontal-branches-of-anterior-cerebral-artery",
+  "key": "Orbitofrontal_branches_of_anterior_cerebral_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-pericallosal-artery",
+  "key": "Pericallosal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-ophthalmic-artery",
+  "key": "Ophthalmic_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-long-posterior-ciliary-arteries",
+  "key": "Long_posterior_ciliary_arteries",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-anterior-ethmoidal-artery",
+  "key": "Anterior_ethmoidal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-anterior-septal-branches-of-anterior-ethmoidal-artery",
+  "key": "Anterior_septal_branches_of_anterior_ethmoidal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-short-posterior-ciliary-arteries",
+  "key": "Short_posterior_ciliary_arteries",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-supratrochlear-artery",
+  "key": "Supratrochlear_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-lacrimal-artery",
+  "key": "Lacrimal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-posterior-ethmoidal-artery",
+  "key": "Posterior_ethmoidal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-septal-branches-of-posterior-ethmoidal-artery",
+  "key": "Septal_branches_of_posterior_ethmoidal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-supra-orbital-artery",
+  "key": "Supra-orbital_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-central-retinal-artery",
+  "key": "Central_retinal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-anterior-spinal-artery",
+  "key": "Anterior_spinal_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-basilar-artery",
+  "key": "Basilar_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-anterior-inferior-cerebellar-artery",
+  "key": "Anterior_inferior_cerebellar_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-superior-cerebellar-artery",
+  "key": "Superior_cerebellar_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-lateral-pontine-branches-of-basilar-artery",
+  "key": "Lateral_pontine_branches_of_basilar_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-medial-pontine-branches-of-basilar-artery",
+  "key": "Medial_pontine_branches_of_basilar_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-posterior-cerebral-artery",
+  "key": "Posterior_cerebral_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-parieto-occipital-artery",
+  "key": "Parieto-occipital_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-medial-occipital-artery",
+  "key": "Medial_occipital_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-lateral-occipital-artery",
+  "key": "Lateral_occipital_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-aortic-arch",
+  "key": "Aortic_arch",
+  "group": "aorta"
+ },
+ {
+  "id": "a-brachiocephalic-trunk",
+  "key": "Brachiocephalic_trunk",
+  "group": "carotidas"
+ },
+ {
+  "id": "a-abdominal-aorta",
+  "key": "Abdominal_aorta",
+  "group": "aorta"
+ },
+ {
+  "id": "a-inferior-phrenic-artery",
+  "key": "Inferior_phrenic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-coeliac-trunk",
+  "key": "Coeliac_trunk",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-gastric-artery",
+  "key": "gastric_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-common-hepatic-artery",
+  "key": "Common_hepatic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-gastroduodenal-artery",
+  "key": "Gastroduodenal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-proper-hepatic-artery",
+  "key": "Proper_hepatic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-splenic-artery",
+  "key": "Splenic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-testicular-artery",
+  "key": "testicular_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-inferior-mesenteric-artery",
+  "key": "Inferior_mesenteric_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-sigmoid-arteries",
+  "key": "Sigmoid_arteries",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-colic-artery",
+  "key": "colic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-ascending-branch-of-left-colic-artery",
+  "key": "Ascending_branch_of_left_colic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-descending-branch-of-left-colic-artery",
+  "key": "Descending_branch_of_left_colic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-superior-anorectal-artery",
+  "key": "Superior_anorectal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-renal-artery",
+  "key": "renal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-intrarenal-arteries-of-right-kidney",
+  "key": "Intrarenal_arteries_of_right_kidney",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-anterior-branch-of-renal-artery",
+  "key": "Anterior_branch_of_renal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-posterior-branch-of-renal-artery",
+  "key": "Posterior_branch_of_renal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-inferior-suprarenal-artery",
+  "key": "Inferior_suprarenal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-lumbar-arteries",
+  "key": "Lumbar_arteries",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-intrarenal-arteries-of-left-kidney",
+  "key": "Intrarenal_arteries_of_left_kidney",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-superior-mesenteric-artery",
+  "key": "Superior_mesenteric_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-ileocolic-artery",
+  "key": "Ileocolic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-appendicular-artery",
+  "key": "Appendicular_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-colic-branch-of-ileocolic-artery",
+  "key": "Colic_branch_of_ileocolic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-ileal-branch-of-ileocolic-artery",
+  "key": "Ileal_branch_of_ileocolic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-middle-colic-artery",
+  "key": "Middle_colic_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-inferior-pancreaticoduodenal-artery",
+  "key": "Inferior_pancreaticoduodenal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-anterior-inferior-pancreaticoduodenal-artery",
+  "key": "Anterior_inferior_pancreaticoduodenal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-marginal-artery",
+  "key": "Marginal_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-common-iliac-artery",
+  "key": "Common_iliac_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-external-iliac-artery",
+  "key": "External_iliac_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-inferior-epigastric-artery",
+  "key": "Inferior_epigastric_artery",
+  "group": "arterias-abdominais"
+ },
+ {
+  "id": "a-internal-iliac-artery",
+  "key": "Internal_iliac_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-anterior-division-of-internal-iliac-artery",
+  "key": "Anterior_division_of_internal_iliac_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-inferior-gluteal-artery",
+  "key": "Inferior_gluteal_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-internal-pudendal-artery",
+  "key": "Internal_pudendal_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-dorsal-artery-of-penis",
+  "key": "Dorsal_artery_of_penis",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-deep-artery-of-penis",
+  "key": "Deep_artery_of_penis",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-posterior-division-of-internal-iliac-artery",
+  "key": "Posterior_division_of_internal_iliac_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-superior-gluteal-artery",
+  "key": "Superior_gluteal_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-iliolumbar-artery",
+  "key": "Iliolumbar_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-lumbar-branch-of-iliolumbar-artery",
+  "key": "Lumbar_branch_of_iliolumbar_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-iliacus-branch-of-iliolumbar-artery",
+  "key": "Iliacus_branch_of_iliolumbar_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-spinal-branch-of-iliolumbar-artery",
+  "key": "Spinal_branch_of_iliolumbar_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-median-sacral-artery",
+  "key": "Median_sacral_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-obturator-artery",
+  "key": "Obturator_artery",
+  "group": "arterias-pelve"
+ },
+ {
+  "id": "a-ascending-aorta",
+  "key": "Ascending_aorta",
+  "group": "aorta"
+ },
+ {
+  "id": "a-thoracic-aorta",
+  "key": "Thoracic_aorta",
+  "group": "aorta"
+ },
+ {
+  "id": "a-subcostal-artery",
+  "key": "Subcostal_artery",
+  "group": "arterias-tronco"
+ },
+ {
+  "id": "a-posterior-intercostal-arteries",
+  "key": "Posterior_intercostal_arteries",
+  "group": "arterias-tronco"
+ },
+ {
+  "id": "a-superior-phrenic-arteries",
+  "key": "Superior_phrenic_arteries",
+  "group": "arterias-tronco"
+ },
+ {
+  "id": "a-insular-branches-of-middle-cerebral-artery-m2-segment",
+  "key": "Insular_branches_of_middle_cerebral_artery_(M2-segment)",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-posterior-communicating-artery",
+  "key": "Posterior_communicating_artery",
+  "group": "arterias-cerebrais"
+ },
+ {
+  "id": "a-pulmonary-trunk",
+  "key": "Pulmonary_trunk",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-bifurcation-of-pulmonary-trunk",
+  "key": "Bifurcation_of_pulmonary_trunk",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-pulmonary-artery",
+  "key": "pulmonary_artery",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-superior-lobar-artery-of-right-lung",
+  "key": "Superior_lobar_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-anterior-segmental-artery-of-right-lung",
+  "key": "Anterior_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-posterior-segmental-artery-of-right-lung",
+  "key": "Posterior_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-apical-segmental-artery-of-right-lung",
+  "key": "Apical_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-middle-lobar-artery-of-right-lung",
+  "key": "Middle_lobar_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-medial-segmental-artery-of-right-lung",
+  "key": "Medial_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-lateral-segmental-artery-of-right-lung",
+  "key": "Lateral_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-inferior-lobar-artery-of-right-lung",
+  "key": "Inferior_lobar_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-medial-basal-segmental-artery-of-right-lung",
+  "key": "Medial_basal_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-anterior-basal-segmental-artery-of-right-lung",
+  "key": "Anterior_basal_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-posterior-basal-segmental-artery-of-right-lung",
+  "key": "Posterior_basal_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-superior-segmental-artery-of-right-lung",
+  "key": "Superior_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-lateral-basal-segmental-artery-of-right-lung",
+  "key": "Lateral_basal_segmental_artery_of_right_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-apical-segmental-artery-of-left-lung",
+  "key": "Apical_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-inferior-lingular-artery-of-left-lung",
+  "key": "Inferior_lingular_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-anterior-segmental-artery-of-left-lung",
+  "key": "Anterior_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-posterior-segmental-artery-of-left-lung",
+  "key": "Posterior_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-superior-lingular-artery-of-left-lung",
+  "key": "Superior_lingular_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-lateral-basal-segmental-artery-of-left-lung",
+  "key": "Lateral_basal_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-superior-segmental-artery-of-left-lung",
+  "key": "Superior_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-anterior-basal-segmental-artery-of-left-lung",
+  "key": "Anterior_basal_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-posterior-basal-segmental-artery-of-left-lung",
+  "key": "Posterior_basal_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-medial-basal-segmental-artery-of-left-lung",
+  "key": "Medial_basal_segmental_artery_of_left_lung",
+  "group": "arterias-pulmonares"
+ },
+ {
+  "id": "a-coronary-artery",
+  "key": "coronary_artery",
+  "group": "arterias-coronarias"
+ },
+ {
+  "id": "a-anterior-interventricular-artery",
+  "key": "Anterior_interventricular_artery",
+  "group": "arterias-coronarias"
+ },
+ {
+  "id": "a-septal-branches-of-anterior-interventricular-artery",
+  "key": "Septal_branches_of_anterior_interventricular_artery",
+  "group": "arterias-coronarias"
+ },
+ {
+  "id": "a-circumflex-artery-of-heart",
+  "key": "Circumflex_artery_of_heart",
+  "group": "arterias-coronarias"
+ },
+ {
+  "id": "a-inferolateral-branch-of-right-coronary-artery",
+  "key": "inferolateral_branch_of_right_coronary_artery",
+  "group": "arterias-coronarias"
+ }
+]
