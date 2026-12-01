@@ -4,6 +4,9 @@
 // nome exato (com sufixo de lado opcional r/l)
 const x = (alts) => new RegExp(`^(${alts})[rl]?$`, 'i');
 
+const DIG = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
+const PH = { Proximal: 'proximal', Middle: 'media', Distal: 'distal' };
+const CARPALS = [['Scaphoid', 'escafoide'], ['Lunate', 'semilunar'], ['Triquetrum', 'piramidal'], ['Pisiform', 'pisiforme'], ['Trapezium', 'trapezio'], ['Trapezoid', 'trapezoide'], ['Capitate', 'capitato'], ['Hamate', 'hamato']];
 const RIB_ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth'];
 
 // ---------- Esqueleto (SkeletalSystem100.fbx) ----------
@@ -43,13 +46,25 @@ export const BONE_GROUPS = [
   { id: 'clavicula', re: x('Clavicle') },
   { id: 'escapula', re: x('Scapula') },
   { id: 'umero', re: x('Humerus') },
-  { id: 'radio-ulna', re: x('Radius|Ulna') },
-  { id: 'mao', re: x('(Proximal|Middle|Distal)_phalanx_of_\\w+_finger_of_hand|\\w+_metacarpal_bone|(Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate)_bone') },
+  // membros: cada osso separado (os pares juntam os dois lados); mão e pé osso por osso
+  { id: 'radio', re: x('Radius') },
+  { id: 'ulna', re: x('Ulna') },
+  ...CARPALS.map(([en, id]) => ({ id: `osso-${id}`, re: x(`${en}_bone`) })),
+  ...DIG.map((d, i) => ({ id: `metacarpal-${i + 1}`, re: x(`${d}_metacarpal_bone`) })),
+  ...['Proximal', 'Middle', 'Distal'].flatMap((p) => DIG.map((d, i) => ({ id: `falange-${PH[p]}-mao-${i + 1}`, re: x(`${p}_phalanx_of_${d}_finger_of_hand`) }))),
   { id: 'pelve', re: x('Hip_bone') },
   { id: 'femur', re: x('Femur') },
   { id: 'patela', re: x('Patella') },
-  { id: 'tibia-fibula', re: x('Tibia|Fibula') },
-  { id: 'pe', re: x('(Proximal|Middle|Distal)_phalanx_of_\\w+_finger_of_foot|\\w+_metatarsal_bone|Talus|Calcaneus|Navicular_bone|Cuboid_bone|\\w+_cuneiform_bone|Sesamoid_bones_of_foot') },
+  { id: 'tibia', re: x('Tibia') },
+  { id: 'fibula', re: x('Fibula') },
+  { id: 'talus', re: x('Talus') },
+  { id: 'calcaneo', re: x('Calcaneus') },
+  { id: 'osso-navicular', re: x('Navicular_bone') },
+  { id: 'osso-cuboide', re: x('Cuboid_bone') },
+  ...['Medial', 'Intermediate', 'Lateral'].map((c) => ({ id: `cuneiforme-${{ Medial: 'medial', Intermediate: 'intermedio', Lateral: 'lateral' }[c]}`, re: x(`${c}_cuneiform_bone`) })),
+  ...DIG.map((d, i) => ({ id: `metatarsal-${i + 1}`, re: x(`${d}_metatarsal_bone`) })),
+  ...['Proximal', 'Middle', 'Distal'].flatMap((p) => DIG.map((d, i) => ({ id: `falange-${PH[p]}-pe-${i + 1}`, re: x(`${p}_phalanx_of_${d}_finger_of_foot`) }))),
+  { id: 'sesamoides-pe', re: x('Sesamoid_bones_of_foot') },
 ];
 
 // ---------- Músculos do corpo (MuscularSystem100.fbx) ----------

@@ -50,6 +50,12 @@ Atualizado em 01/12/2026.
 - Ílio, ísquio e púbis vêm fundidos no osso do quadril (não dá para separar)
 - Cartilagens costais da 11ª e 12ª costelas (não existem de fato: são costelas flutuantes, com ponta cartilaginosa mínima)
 
+## Ossos dos membros
+- Acidentes da mão e do pé marcados em um exemplar só (3º metacarpal, 3º metatarsal, falanges do 3º dedo,
+  escafoide, trapézio, hamato, navicular, cuboide); os outros ossos da mão e do pé aparecem sem pontos
+- Acidentes da clavícula, escápula, úmero, fêmur e patela: só os que o modelo traz (não foram revisados um a um)
+- Ossos sesamoides da mão
+
 ## Ligamentos e articulações da cabeça
 - Suturas do crânio (coronal, sagital, lambdóidea, escamosa)
 - Ligamentos entre o crânio e a coluna: alares, apical do dente, cruciforme do atlas, membrana tectória,

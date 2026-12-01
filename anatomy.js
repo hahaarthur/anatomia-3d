@@ -59,6 +59,50 @@ function NERVES_JOINTS() {
   ];
 }
 
+// Ossos dos membros (antebraço, perna, mão e pé), um por estrutura; os pares juntam os dois lados
+function LIMB_BONES(which) {
+  const b = (id, name, latin, desc, region) => ({ id, name, latin, desc, region, system: 'esqueleto', color: 0xe9dfc8, build: () => [] });
+  const N = ['1º', '2º', '3º', '4º', '5º'];
+  const ROM = ['I', 'II', 'III', 'IV', 'V'];
+  const phal = (where, region, toe) => ['proximal', 'media', 'distal'].flatMap((p) => N.flatMap((n, i) => {
+    if (p === 'media' && i === 0) return []; // polegar e hálux só têm duas falanges
+    const pt = { proximal: 'proximal', media: 'média', distal: 'distal' }[p];
+    const dedo = toe ? (i === 0 ? 'do hálux' : `do ${n} dedo do pé`) : (i === 0 ? 'do polegar' : `do ${n} dedo da mão`);
+    const desc = { proximal: 'Falange da base do dedo, que se articula com a cabeça do metacarpal/metatarsal.', media: 'Falange do meio do dedo, entre a proximal e a distal.', distal: 'Falange da ponta do dedo, com a tuberosidade que sustenta a polpa e a unha.' }[p]
+      .replace('metacarpal/metatarsal', toe ? 'metatarsal' : 'metacarpal');
+    return [b(`falange-${p}-${where}-${i + 1}`, `Falange ${pt} ${dedo}`, `Phalanx ${p === 'media' ? 'media' : p + 'is'} ${toe ? (i === 0 ? 'hallucis' : `digiti ${ROM[i]} pedis`) : (i === 0 ? 'pollicis' : `digiti ${ROM[i]} manus`)}`, desc, region)];
+  }));
+  if (which === 'superior') return [
+    b('radio', 'Rádio', 'Radius', 'Osso lateral do antebraço, do lado do polegar. Gira em torno da ulna na pronação e supinação; sua ponta distal forma a maior parte da articulação do punho (fratura de Colles).', 'antebraco-ossos'),
+    b('ulna', 'Ulna', 'Ulna', 'Osso medial do antebraço, do lado do dedo mínimo. O olécrano, sua ponta proximal, forma o "cotovelo" que se apoia na mesa e encaixa na tróclea do úmero.', 'antebraco-ossos'),
+    ...[['escafoide', 'Escafoide', 'Os scaphoideum', 'O maior da fileira proximal, do lado do polegar. É o osso do carpo que mais fratura (queda com a mão espalmada) e pode perder a irrigação.'],
+      ['semilunar', 'Semilunar', 'Os lunatum', 'Osso em meia-lua no centro da fileira proximal, articulado com o rádio. O mais luxado do carpo.'],
+      ['piramidal', 'Piramidal', 'Os triquetrum', 'Osso da fileira proximal do lado do dedo mínimo, sob o pisiforme.'],
+      ['pisiforme', 'Pisiforme', 'Os pisiforme', 'Pequeno osso sesamoide dentro do tendão do flexor ulnar do carpo; dá para palpar na base da palma, do lado do dedo mínimo.'],
+      ['trapezio', 'Trapézio', 'Os trapezium', 'Osso da fileira distal na base do polegar; sua articulação em sela com o 1º metacarpal permite a oposição do polegar.'],
+      ['trapezoide', 'Trapezoide', 'Os trapezoideum', 'Pequeno osso da fileira distal que se articula com o 2º metacarpal.'],
+      ['capitato', 'Capitato', 'Os capitatum', 'O maior osso do carpo, no centro da fileira distal; articula-se com o 3º metacarpal.'],
+      ['hamato', 'Hamato', 'Os hamatum', 'Osso da fileira distal do lado do dedo mínimo, com o hâmulo, um gancho que forma a borda do canal de Guyon.'],
+    ].map(([id, name, latin, desc]) => b(`osso-${id}`, `Osso ${name.toLowerCase()}`, latin, `Osso do carpo (punho). ${desc}`, 'carpo')),
+    ...N.map((n, i) => b(`metacarpal-${i + 1}`, `${n} osso metacarpal`, `Os metacarpi ${ROM[i]}`, (i === 0 ? 'Metacarpal do polegar: o mais curto e grosso, muito móvel graças à articulação em sela com o trapézio.' : `Osso da palma da mão que vai do carpo à base do ${n} dedo; sua cabeça forma o "nó" do dedo ao fechar a mão.`) + (i === 4 ? ' O colo do 5º metacarpal é o local da "fratura do boxeador".' : ''), 'metacarpo')),
+    ...phal('mao', 'falanges-mao', false),
+  ];
+  return [
+    b('tibia', 'Tíbia', 'Tibia', 'Osso medial e mais forte da perna (a "canela"), que suporta quase todo o peso do corpo; forma o maléolo medial no tornozelo.', 'perna-ossos'),
+    b('fibula', 'Fíbula', 'Fibula', 'Osso lateral e fino da perna; quase não carrega peso, mas dá inserção a músculos e forma o maléolo lateral, que estabiliza o tornozelo.', 'perna-ossos'),
+    b('talus', 'Tálus', 'Talus', 'Osso do tarso que se encaixa entre a tíbia e a fíbula (articulação do tornozelo) e transmite o peso do corpo ao pé. Não tem inserção muscular.', 'tarso'),
+    b('calcaneo', 'Calcâneo', 'Calcaneus', 'O maior osso do pé, o osso do calcanhar. Recebe o tendão do calcâneo (de Aquiles) e é o primeiro a tocar o chão ao andar.', 'tarso'),
+    b('osso-navicular', 'Osso navicular', 'Os naviculare', 'Osso do tarso em forma de barco no lado medial do pé, entre o tálus e os cuneiformes; sua tuberosidade recebe o tendão do tibial posterior.', 'tarso'),
+    b('osso-cuboide', 'Osso cuboide', 'Os cuboideum', 'Osso do tarso no lado lateral do pé, à frente do calcâneo; tem um sulco por onde passa o tendão do fibular longo.', 'tarso'),
+    b('cuneiforme-medial', 'Osso cuneiforme medial', 'Os cuneiforme mediale', 'O maior dos três cuneiformes; articula-se com o 1º metatarsal e recebe tendões do tibial anterior e do fibular longo.', 'tarso'),
+    b('cuneiforme-intermedio', 'Osso cuneiforme intermédio', 'Os cuneiforme intermedium', 'O menor dos cuneiformes; articula-se com o 2º metatarsal, que fica encaixado entre os cuneiformes.', 'tarso'),
+    b('cuneiforme-lateral', 'Osso cuneiforme lateral', 'Os cuneiforme laterale', 'Cuneiforme entre o intermédio e o cuboide; articula-se com o 3º metatarsal.', 'tarso'),
+    ...N.map((n, i) => b(`metatarsal-${i + 1}`, `${n} osso metatarsal`, `Os metatarsi ${ROM[i]}`, (i === 0 ? 'Metatarsal do hálux: o mais curto e robusto, apoia boa parte do peso no impulso da marcha; sob sua cabeça ficam os sesamoides.' : `Osso do meio do pé que vai do tarso à base do ${n} dedo.`) + (i === 1 ? ' É o local mais comum de fratura por estresse (fratura da marcha).' : i === 4 ? ' Sua tuberosidade recebe o fibular curto e pode fraturar na torção do tornozelo.' : ''), 'metatarso')),
+    ...phal('pe', 'falanges-pe', true),
+    b('sesamoides-pe', 'Ossos sesamoides do pé', 'Ossa sesamoidea pedis', 'Dois pequenos ossos dentro dos tendões do flexor curto do hálux, sob a cabeça do 1º metatarsal; protegem o tendão e aumentam a alavanca.', 'metatarso'),
+  ];
+}
+
 // Ossos do tronco, um por estrutura (região = subtítulo da lista)
 function TRUNK_BONES() {
   const b = (id, name, latin, desc, region) => ({ id, name, latin, desc, region, system: 'esqueleto', color: 0xe9dfc8, build: () => [] });
@@ -346,19 +390,7 @@ const PARTS = [
     desc: 'Osso do braço, do ombro ao cotovelo. Sua cabeça se encaixa na escápula, formando a articulação do ombro.',
     build: () => both((s) => rod([s * 0.2, 1.45, 0], [s * 0.24, 1.16, 0], 0.02, 0.024)),
   },
-  {
-    id: 'radio-ulna', name: 'Rádio e ulna', latin: 'Radius et ulna', system: 'esqueleto', color: 0xe9dfc8,
-    desc: 'Ossos do antebraço. O rádio fica do lado do polegar e a ulna do lado do dedo mínimo; juntos permitem girar a mão (pronação e supinação).',
-    build: () => [
-      ...both((s) => rod([s * 0.235, 1.14, 0.012], [s * 0.275, 0.88, 0.04], 0.013)),
-      ...both((s) => rod([s * 0.25, 1.14, -0.012], [s * 0.29, 0.88, 0.015], 0.011)),
-    ],
-  },
-  {
-    id: 'mao', name: 'Ossos da mão', latin: 'Ossa manus', system: 'esqueleto', color: 0xe9dfc8,
-    desc: '27 ossos em cada mão: 8 carpais (punho), 5 metacarpais (palma) e 14 falanges (dedos).',
-    build: () => both((s) => ellipsoid([s * 0.29, 0.8, 0.03], 0.045, [0.55, 1.3, 0.25])),
-  },
+  ...LIMB_BONES('superior'),
   {
     id: 'pelve', name: 'Pelve', latin: 'Pelvis', system: 'esqueleto', color: 0xe9dfc8,
     desc: 'Anel ósseo formado pelos ossos do quadril, sacro e cóccix. Transfere o peso do tronco para as pernas e protege os órgãos pélvicos.',
@@ -374,19 +406,7 @@ const PARTS = [
     desc: 'Osso sesamoide do joelho (antiga "rótula"), dentro do tendão do quadríceps. Protege a articulação e melhora a alavanca do músculo.',
     build: () => both((s) => ellipsoid([s * 0.1, 0.49, 0.042], 0.025, [1, 1.15, 0.5])),
   },
-  {
-    id: 'tibia-fibula', name: 'Tíbia e fíbula', latin: 'Tibia et fibula', system: 'esqueleto', color: 0xe9dfc8,
-    desc: 'Ossos da perna. A tíbia (canela) sustenta quase todo o peso; a fíbula, mais fina e lateral, serve de apoio para músculos e estabiliza o tornozelo.',
-    build: () => [
-      ...both((s) => rod([s * 0.1, 0.48, 0.005], [s * 0.1, 0.08, -0.005], 0.022, 0.026)),
-      ...both((s) => rod([s * 0.128, 0.46, -0.012], [s * 0.125, 0.08, -0.015], 0.01)),
-    ],
-  },
-  {
-    id: 'pe', name: 'Ossos do pé', latin: 'Ossa pedis', system: 'esqueleto', color: 0xe9dfc8,
-    desc: '26 ossos em cada pé: 7 tarsais, 5 metatarsais e 14 falanges. Formam arcos que distribuem o peso ao andar.',
-    build: () => both((s) => ellipsoid([s * 0.1, 0.03, 0.05], 0.05, [0.7, 0.4, 1.9])),
-  },
+  ...LIMB_BONES('inferior'),
 
   // ---------- Músculos ----------
   {
@@ -537,7 +557,14 @@ const HEAD_BONES = /^(osso-(frontal|parietal|occipital|temporal|esfenoide|etmoid
 REGION_LABELS['ossos-cabeca'] = 'Cabeça';
 REGION_LABELS['ossos-corpo'] = 'Cinturas, membros e pelve';
 Object.assign(REGION_LABELS, { 'coluna-cervical': 'Coluna cervical', 'coluna-toracica': 'Coluna torácica', 'coluna-lombar': 'Coluna lombar', 'sacro-coccix': 'Sacro e cóccix', costelas: 'Costelas e cartilagens costais', esterno: 'Esterno' });
-for (const p of PARTS) if (p.system === 'esqueleto' && !p.region) p.region = HEAD_BONES.test(p.id) ? 'ossos-cabeca' : 'ossos-corpo';
+const LIMB_REGION = { clavicula: 'cintura-escapular', escapula: 'cintura-escapular', umero: 'braco-osso', pelve: 'cintura-pelvica', femur: 'coxa-ossos', patela: 'coxa-ossos' };
+for (const p of PARTS) if (p.system === 'esqueleto' && !p.region) p.region = HEAD_BONES.test(p.id) ? 'ossos-cabeca' : LIMB_REGION[p.id] || 'ossos-corpo';
+Object.assign(REGION_LABELS, {
+  'cintura-escapular': 'Membro superior: cíngulo do membro superior (clavícula e escápula)', 'braco-osso': 'Membro superior: braço (úmero)',
+  'antebraco-ossos': 'Membro superior: antebraço (rádio e ulna)', carpo: 'Membro superior: carpo (punho)', metacarpo: 'Membro superior: metacarpo (palma)',
+  'falanges-mao': 'Membro superior: falanges da mão', 'cintura-pelvica': 'Membro inferior: osso do quadril', 'coxa-ossos': 'Membro inferior: coxa e joelho (fêmur e patela)',
+  'perna-ossos': 'Membro inferior: perna (tíbia e fíbula)', tarso: 'Membro inferior: tarso', metatarso: 'Membro inferior: metatarso e sesamoides', 'falanges-pe': 'Membro inferior: falanges do pé',
+});
 // órgãos da cabeça e sistema nervoso: estruturas separadas, agrupadas por região
 Object.assign(REGION_LABELS, {
   'lobo-frontal': 'Encéfalo: lobo frontal', 'lobo-parietal': 'Encéfalo: lobo parietal', 'lobo-temporal': 'Encéfalo: lobo temporal',

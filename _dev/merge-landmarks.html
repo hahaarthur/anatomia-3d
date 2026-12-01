@@ -8,7 +8,7 @@
 // e confere se toda chave usada em landmarks.json tem tradução.
 const out = document.getElementById('out'); const log = (s) => { out.textContent += s + '\n'; };
 const info = {};
-for (const n of [1, 2, 3, 4]) {
+for (const n of [1, 2, 3, 4, 5]) {
   try { const m = await import(`./lm-pt-${n}.js?t=${Date.now()}`); Object.assign(info, m.default); log(`lm-pt-${n}.js: ${Object.keys(m.default).length}`); }
   catch (e) { log(`lm-pt-${n}.js: ERRO ${e.message}`); }
 }
@@ -64,6 +64,21 @@ for (const [k, v] of Object.entries(info)) {
   v[0] = bone; trunk[bone] = (trunk[bone] || 0) + 1;
 }
 log(`tronco dividido: ${JSON.stringify(trunk)} | sem osso: ${trunkUnsure.join(', ') || 'nenhum'}`);
+// Membros divididos (rádio/ulna, tíbia/fíbula, cada osso da mão e do pé): pelo nome quando ele diz o osso, senão o mais perto.
+const LIMB_OLD = ['radio-ulna', 'mao', 'tibia-fibula', 'pe'];
+const LIMB_BY_NAME = [
+  [/_of_radius\b|^radial_tuberosity|ulnar_notch/i, 'radio'], [/_of_ulna\b|olecranon|trochlear_notch|radial_notch|coronoid_process_of_ulna/i, 'ulna'],
+  [/_of_tibia\b|medial_malleolus|tibial_tuberosity|soleal_line|intercondylar_(eminence|area)/i, 'tibia'], [/_of_fibula\b|lateral_malleolus|fibular_notch/i, 'fibula'],
+];
+const limb = {}, limbUnsure = [];
+for (const [k, v] of Object.entries(info)) {
+  if (!LIMB_OLD.includes(v[0])) continue;
+  const rule = LIMB_BY_NAME.find(([re]) => re.test(k));
+  const bone = rule ? rule[1] : nearBone[k];
+  if (!bone || LIMB_OLD.includes(bone)) { limbUnsure.push(k); continue; }
+  v[0] = bone; limb[bone] = (limb[bone] || 0) + 1;
+}
+log(`membros divididos: ${JSON.stringify(limb)} | sem osso: ${limbUnsure.join(', ') || 'nenhum'}`);
 const used = new Set(Object.values(pos).flat().map((x) => x.key));
 const missing = [...used].filter((k) => !info[k]);
 const perBone = {};

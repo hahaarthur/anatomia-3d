@@ -1,93 +1,95 @@
 {
- "pe": [
-  "Anterior_process_of_calcaneus",
+ "talus": [
   "Articular_facet_of_medial_malleolus",
-  "Articular_surface_for_cuboid",
-  "Base_of_phalanx_of_foot",
-  "Body_of_phalanx_of_foot",
   "Body_of_talus",
-  "Bones_of_foot",
-  "Calcaneal_sulcus",
-  "Calcaneal_tubercle",
-  "Calcaneal_tuberosity",
   "Facet_for_calcaneonavicular_part_of_bifurcate_ligament",
   "Facet_for_plantar_calcaneonavicular_ligament",
-  "Groove_for_tendon_of_fibularis_longus_muscle_of_cuboid_bone",
-  "Groove_for_tendon_of_flexor_hallucis_longus_of_calcaneus",
   "Groove_for_tendon_of_flexor_hallucis_longus_of_talus",
-  "Head_of_phalanx_of_foot",
   "Head_of_talus",
   "Inferior_articular_surface_of_tibia",
   "Lateral_malleolar_facet",
-  "Lateral_process_of_calcaneal_tuberosity",
   "Lateral_process_of_talus",
   "Lateral_tubercle",
-  "Malleolar_groove_of_fibula",
   "Medial_malleolar_facet",
-  "Medial_process_of_calcaneal_tuberosity",
   "Medial_tubercle",
-  "Metatarsal_bones",
   "Middle_facet_for_calcaneus",
   "Navicular_articular_surface",
   "Neck_of_talus",
-  "Phalanges_of_foot",
   "Posterior_calcaneal_articular_facet",
   "Posterior_process_of_talus",
   "Superior_facet_of_talus",
-  "Sustentaculum_tali",
   "Talar_sulcus",
-  "Tarsal_bones",
-  "Tarsal_sinus",
-  "Trochlea_of_phalanx_of_foot",
-  "Trochlea_of_talus",
-  "Tuberosity_of_cuboid_bone",
-  "Tuberosity_of_distal_phalanx_of_foot",
-  "Tuberosity_of_navicular_bone"
+  "Trochlea_of_talus"
  ],
- "tibia-fibula": [
-  "Anterior_border_of_fibula",
+ "tibia": [
   "Anterior_border_of_tibia",
   "Anterior_intercondylar_area",
-  "Anteromedial_surface_of_fibula",
-  "Apex_of_head_of_fibula",
-  "Articular_facet_of_head_of_fibula",
-  "Articular_facet_of_lateral_malleolus",
   "Articular_surface_of_medial_condyle",
-  "Body_of_fibula",
   "Body_of_tibia",
   "Fibular_articular_facet",
   "Fibular_notch",
-  "Head_of_fibula",
   "Intercondylar_area",
   "Intercondylar_eminence",
   "Interosseous_border_of_tibia",
-  "Interosseous_crest_of_fibula",
   "Lateral_condyle_of_tibia",
   "Lateral_intercondylar_tubercle",
-  "Lateral_malleolus",
-  "Lateral_surface_of_fibula",
   "Lateral_surface_of_tibia",
-  "Malleolar_fossa",
   "Malleolar_groove_of_tibia",
-  "Medial_border_of_fibula",
   "Medial_border_of_tibia",
   "Medial_condyle_of_tibia",
   "Medial_intercondylar_tubercle",
   "Medial_malleolus",
-  "Medial_surface_of_fibula",
-  "Neck_of_fibula",
-  "Posterior_border_of_fibula",
   "Posterior_intercondylar_area",
   "Posterior_malleolus",
-  "Posterior_surface_of_fibula",
   "Posterior_surface_of_tibia",
-  "Posteromedial_surface_of_fibula",
   "Soleal_line",
   "Superior_articular_surface_of_lateral_condyle",
   "Superior_articular_surfaces_of_tibia",
   "Tibial_plateau",
   "Tibial_tuberosity",
   "Tubercle_of_iliotibial_tract"
+ ],
+ "falange-proximal-pe-3": [
+  "Base_of_phalanx_of_foot",
+  "Body_of_phalanx_of_foot",
+  "Head_of_phalanx_of_foot",
+  "Trochlea_of_phalanx_of_foot"
+ ],
+ "falange-distal-pe-3": [
+  "Tuberosity_of_distal_phalanx_of_foot"
+ ],
+ "falange-proximal-pe-1": [
+  "Phalanges_of_foot"
+ ],
+ "metatarsal-3": [
+  "Base_of_metatarsal_bone",
+  "Body_of_metatarsal_bone",
+  "Head_of_metatarsal_bone"
+ ],
+ "metatarsal-1": [
+  "Metatarsal_bones"
+ ],
+ "osso-cuboide": [
+  "Bones_of_foot",
+  "Groove_for_tendon_of_fibularis_longus_muscle_of_cuboid_bone",
+  "Tuberosity_of_cuboid_bone"
+ ],
+ "calcaneo": [
+  "Anterior_process_of_calcaneus",
+  "Articular_surface_for_cuboid",
+  "Calcaneal_sulcus",
+  "Calcaneal_tubercle",
+  "Calcaneal_tuberosity",
+  "Groove_for_tendon_of_flexor_hallucis_longus_of_calcaneus",
+  "Lateral_process_of_calcaneal_tuberosity",
+  "Malleolar_groove_of_fibula",
+  "Medial_process_of_calcaneal_tuberosity",
+  "Sustentaculum_tali",
+  "Tarsal_bones",
+  "Tarsal_sinus"
+ ],
+ "osso-navicular": [
+  "Tuberosity_of_navicular_bone"
  ],
  "femur": [
   "(Third_trochanter)",
@@ -123,6 +125,25 @@
   "Skeleton_of_free_lower_limb",
   "Skeleton_of_lower_limbs",
   "Trochanteric_fossa"
+ ],
+ "fibula": [
+  "Anterior_border_of_fibula",
+  "Anteromedial_surface_of_fibula",
+  "Apex_of_head_of_fibula",
+  "Articular_facet_of_head_of_fibula",
+  "Articular_facet_of_lateral_malleolus",
+  "Body_of_fibula",
+  "Head_of_fibula",
+  "Interosseous_crest_of_fibula",
+  "Lateral_malleolus",
+  "Lateral_surface_of_fibula",
+  "Malleolar_fossa",
+  "Medial_border_of_fibula",
+  "Medial_surface_of_fibula",
+  "Neck_of_fibula",
+  "Posterior_border_of_fibula",
+  "Posterior_surface_of_fibula",
+  "Posteromedial_surface_of_fibula"
  ],
  "pelve": [
   "(Posterior_obturator_tubercle)",
@@ -595,56 +616,79 @@
  "cartilagem-costal-10": [
   "Inferior_thoracic_aperture"
  ],
- "radio-ulna": [
-  "Anterior_border_of_radius",
+ "ulna": [
   "Anterior_border_of_ulna",
-  "Anterior_surface_of_radius",
-  "Articular_circumference_of_head_of_radius",
   "Articular_circumference_of_head_of_ulna",
-  "Body_of_radius",
   "Body_of_ulna",
-  "Carpal_articular_surface",
   "Coronoid_process_of_ulna",
-  "Dorsal_radial_tubercle",
-  "Grooves_for_extensor_tendons",
   "Head_of_radius",
   "Head_of_ulna",
-  "Interosseous_border_of_radius",
   "Interosseous_border_of_ulna",
-  "Lateral_surface_of_radius",
   "Medial_surface_of_ulna",
-  "Neck_of_radius",
   "Olecranon",
-  "Posterior_border_of_radius",
   "Posterior_border_of_ulna",
-  "Posterior_surface_of_radius",
   "Posterior_surface_of_ulna",
-  "Pronator_tuberosity",
   "Radial_notch",
-  "Radial_styloid_process",
-  "Radial_tuberosity",
   "Sublime_tubercle",
   "Supinator_crest",
-  "Suprastyloid_crest",
   "Trochlear_notch",
   "Tuberosity_of_ulna",
-  "Ulnar_notch",
   "Ulnar_styloid_process"
  ],
- "mao": [
+ "osso-escafoide": [
+  "Tubercle_of_scaphoid_bone"
+ ],
+ "falange-proximal-mao-3": [
   "Base_of_phalanx_of_hand",
   "Body_of_phalanx_of_hand",
-  "Bones_of_hand",
-  "Carpal_bones",
   "Head_of_phalanx_of_hand",
-  "Hook_of_hamate_bone",
+  "Trochlea_of_phalanx_of_hand"
+ ],
+ "metacarpal-3": [
+  "Body_of_metacarpal_bone",
+  "Head_of_metacarpal_bone",
   "Metacarpal_base",
-  "Metacarpal_bones",
-  "Phalanges_of_hand",
-  "Trochlea_of_phalanx_of_hand",
-  "Tubercle_of_scaphoid_bone",
-  "Tubercle_of_trapezium_bone",
+  "Styloid_process_of_third_metacarpal_bone"
+ ],
+ "metacarpal-2": [
+  "Bones_of_hand"
+ ],
+ "osso-piramidal": [
+  "Carpal_bones"
+ ],
+ "osso-hamato": [
+  "Hook_of_hamate_bone"
+ ],
+ "falange-distal-mao-3": [
   "Tuberosity_of_distal_phalanx_of_hand"
+ ],
+ "metacarpal-5": [
+  "Metacarpal_bones"
+ ],
+ "radio": [
+  "Anterior_border_of_radius",
+  "Anterior_surface_of_radius",
+  "Articular_circumference_of_head_of_radius",
+  "Body_of_radius",
+  "Carpal_articular_surface",
+  "Dorsal_radial_tubercle",
+  "Grooves_for_extensor_tendons",
+  "Interosseous_border_of_radius",
+  "Lateral_surface_of_radius",
+  "Neck_of_radius",
+  "Posterior_border_of_radius",
+  "Posterior_surface_of_radius",
+  "Pronator_tuberosity",
+  "Radial_styloid_process",
+  "Radial_tuberosity",
+  "Suprastyloid_crest",
+  "Ulnar_notch"
+ ],
+ "falange-media-mao-5": [
+  "Phalanges_of_hand"
+ ],
+ "osso-trapezio": [
+  "Tubercle_of_trapezium_bone"
  ],
  "escapula": [
   "Acromial_angle",
