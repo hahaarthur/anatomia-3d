@@ -67,14 +67,14 @@ function EXTRA_BONES_ORGANS() {
     b('dentes', 'Dentes', 'Dentes', 'Dentição permanente: incisivos, caninos, pré-molares e molares. Cortam, rasgam e trituram o alimento.'),
     b('hioide', 'Osso hioide', 'Os hyoideum', 'Osso em "U" no pescoço que não se articula com nenhum outro osso. Sustenta a língua e serve de apoio para músculos da deglutição.'),
     b('ossiculos', 'Ossículos da audição', 'Ossicula auditus', 'Martelo, bigorna e estribo, os menores ossos do corpo, na orelha média. Transmitem a vibração do tímpano para a orelha interna.'),
-    o('olhos', 'Olhos', 'Bulbus oculi', 'Globo ocular com esclera, córnea, íris, cristalino, corpo vítreo e retina. Focalizam a luz e a transformam em sinais para o nervo óptico.', 0xece6dc),
+    o('olhos', 'Olho (bulbo do olho)', 'Bulbus oculi', 'Globo ocular com esclera, córnea, íris, cristalino, corpo vítreo e retina. Focalizam a luz e a transformam em sinais para o nervo óptico.', 0xece6dc),
     o('esofago', 'Esôfago', 'Oesophagus', 'Tubo muscular de cerca de 25 cm que leva o alimento da faringe ao estômago por ondas de contração (peristaltismo).', 0xd38f80),
     o('pancreas', 'Pâncreas', 'Pancreas', 'Glândula atrás do estômago. Produz enzimas digestivas (lançadas no duodeno) e hormônios como a insulina e o glucagon.', 0xe2b46e),
     o('vesicula', 'Vesícula biliar e ducto colédoco', 'Vesica biliaris', 'Bolsa sob o fígado que armazena e concentra a bile, liberada pelo ducto colédoco no duodeno para digerir gorduras.', 0x6f9a4e),
     o('glandulas-endocrinas', 'Glândulas endócrinas', 'Glandulae endocrinae', 'Tireoide, paratireoides, suprarrenais, hipófise e pineal. Produzem hormônios que regulam metabolismo, crescimento, estresse e sono.', 0xc9785f),
     o('glandulas-salivares', 'Glândulas salivares', 'Glandulae salivariae', 'Parótida, submandibular e sublingual. Produzem a saliva, que umedece o alimento e inicia a digestão do amido.', 0xe0b08f),
     o('faringe-laringe', 'Faringe, palato mole e epiglote', 'Pharynx et larynx', 'Via comum do ar e do alimento (naso, oro e laringofaringe). A epiglote fecha a laringe ao engolir para o alimento não ir para a traqueia.', 0xd99a8c),
-    o('boca', 'Língua e gengiva', 'Lingua et gingiva', 'A língua move o alimento, permite a fala e contém as papilas gustativas; a gengiva envolve e protege a base dos dentes.', 0xd77a7a),
+    o('boca', 'Boca (língua e gengiva)', 'Lingua et gingiva', 'A língua move o alimento, permite a fala e contém as papilas gustativas; a gengiva envolve e protege a base dos dentes.', 0xd77a7a),
     o('genitais', 'Órgãos genitais masculinos', 'Organa genitalia masculina', 'Testículos, epidídimos, ductos deferentes, glândulas seminais, próstata e pênis. Produzem e conduzem os espermatozoides e o sêmen.', 0xc98a86),
   ];
 }
@@ -521,6 +521,19 @@ const HEAD_BONES = /^(osso-(frontal|parietal|occipital|temporal|esfenoide|etmoid
 REGION_LABELS['ossos-cabeca'] = 'Cabeça';
 REGION_LABELS['ossos-corpo'] = 'Tronco e membros';
 for (const p of PARTS) if (p.system === 'esqueleto' && !p.region) p.region = HEAD_BONES.test(p.id) ? 'ossos-cabeca' : 'ossos-corpo';
+// órgãos da cabeça e sistema nervoso: estruturas separadas, agrupadas por região
+Object.assign(REGION_LABELS, {
+  'lobo-frontal': 'Encéfalo: lobo frontal', 'lobo-parietal': 'Encéfalo: lobo parietal', 'lobo-temporal': 'Encéfalo: lobo temporal',
+  'lobo-occipital': 'Encéfalo: lobo occipital', insula: 'Encéfalo: ínsula', 'sistema-limbico': 'Encéfalo: sistema límbico',
+  'substancia-branca': 'Encéfalo: substância branca e comissuras', 'nucleos-da-base': 'Encéfalo: núcleos da base',
+  diencefalo: 'Encéfalo: diencéfalo (tálamo e hipotálamo)', ventriculos: 'Encéfalo: ventrículos e plexo corioide',
+  'tronco-encefalico': 'Tronco encefálico (mesencéfalo, ponte e bulbo)', cerebelo: 'Cerebelo', 'medula-espinal': 'Medula espinal',
+  'aparelho-lacrimal': 'Aparelho lacrimal', orelha: 'Orelha média e interna', 'cavidade-nasal': 'Cavidade nasal',
+  'cartilagens-laringe': 'Cartilagens da laringe', 'cartilagens-nariz': 'Cartilagens do nariz',
+  'ramos-facial': 'Ramos do nervo facial (VII)', 'orgaos-tronco': 'Tronco (tórax, abdome e pelve)',
+});
+// órgãos que continuam como peça inteira (tórax, abdome e pelve) ganham um subtítulo próprio
+for (const p of PARTS) if (p.system === 'orgaos' && !p.region) p.region = 'orgaos-tronco';
 const SYSTEM_COLORS = { arterias: [0xc8232c], veias: [0x2f5fbf], nervos: [0xe8c33a], articulacoes: [0xb7cdd6],
   musculos: [0xc0453b, 0xb03d35, 0xc85a4a, 0xa8433a, 0xb9473f] }; // tons levemente diferentes separam músculos vizinhos
 
@@ -534,7 +547,12 @@ export function buildParts(extra = {}) {
       return { id, system, name, latin, desc, region, color: tones[i % tones.length], build: () => [] };
     });
   const dynamic = new Set(extraDefs.map((d) => d.system));
-  return [...PARTS.filter((d) => !dynamic.has(d.system)), ...extraDefs].map((def) => {
+  // órgãos: o tronco continua em peças inteiras; a cabeça e o sistema nervoso viraram estruturas separadas
+  const regions = new Set(extraDefs.map((d) => d.region));
+  const PARTIAL = new Set(['orgaos']);
+  const REPLACED = new Set(['encefalo']); // virou várias regiões (lobos, cerebelo, tronco...)
+  const keep = (d) => (PARTIAL.has(d.system) ? !regions.has(d.id) && !REPLACED.has(d.id) : !dynamic.has(d.system));
+  return [...PARTS.filter(keep), ...extraDefs].map((def) => {
     const bone = def.system === 'esqueleto';
     // órgãos usam material "físico" (permite a camada úmida/clearcoat)
     const Mat = def.system === 'orgaos' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;

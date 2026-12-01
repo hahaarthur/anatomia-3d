@@ -119,7 +119,7 @@ function ensureLayer(sys) {
             c.geometry.computeVertexNormals();
             buildBvhLater(c.geometry);
             if (p.system === 'musculos') { prepareMuscleGeometry(c.geometry); applyMuscleMaterial(p.material); }
-            if (p.system === 'orgaos') { prepareCavity(c.geometry); applyOrganLook(p.material, p.id); }
+            if (p.system === 'orgaos') { prepareCavity(c.geometry); applyOrganLook(p.material, p.id, p.region); }
             c.material = p.material;
             c.userData.part = p;
             if (p.system === 'pele') c.renderOrder = 2;

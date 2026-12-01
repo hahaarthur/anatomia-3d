@@ -54,6 +54,16 @@ const PRESETS = {
   'glandulas-salivares':  { color: 0xc8936f, freq: 380, amp: 0.20, bump: 0.00070, coat: 0.30, coatRough: 0.12, rough: 0.60, sss: 0.25, tint: 0xe8a07a, cav: 0.70, sheen: 0.40 },
   boca:       { color: 0xb45a5c, freq: 420, amp: 0.16, bump: 0.00070, coat: 0.45, coatRough: 0.08, rough: 0.50, sss: 0.30, tint: 0xe07070, cav: 0.60, sheen: 0.40 },
   'faringe-laringe': { color: 0xb8706a, freq: 260, amp: 0.12, bump: 0.00045, coat: 0.40, coatRough: 0.08, rough: 0.50, sss: 0.28, tint: 0xe07a70, cav: 0.60, sheen: 0.35 },
+  // sistema nervoso: substância branca mais clara, núcleos mais escuros (cinzenta), ventrículos com líquor
+  'substancia-branca': { veins: 0.25, veinScale: 9, color: 0xe2d2c6, freq: 260, amp: 0.05, bump: 0.00020, coat: 0.30, coatRough: 0.12, rough: 0.55, sss: 0.22, tint: 0xf0c0b0, cav: 0.60, sheen: 0.30 },
+  'nucleos-da-base':   { color: 0x9a7470, freq: 300, amp: 0.08, bump: 0.00025, coat: 0.30, coatRough: 0.12, rough: 0.55, sss: 0.25, tint: 0xd08078, cav: 0.60, sheen: 0.30 },
+  'medula-espinal':    { color: 0xdccabe, freq: 240, amp: 0.05, bump: 0.00020, coat: 0.30, coatRough: 0.12, rough: 0.55, sss: 0.22, tint: 0xf0c0b0, cav: 0.55, sheen: 0.30 },
+  ventriculos:         { color: 0x86a9c4, freq: 200, amp: 0.05, bump: 0.00015, coat: 0.60, coatRough: 0.06, rough: 0.40, sss: 0.30, tint: 0xa8d0f0, cav: 0.40, sheen: 0.15 },
+  'aparelho-lacrimal': { color: 0xc89a8a, freq: 300, amp: 0.12, bump: 0.00040, coat: 0.40, coatRough: 0.08, rough: 0.50, sss: 0.28, tint: 0xe8a090, cav: 0.55, sheen: 0.35 },
+  orelha:              { color: 0xd8c8b0, freq: 220, amp: 0.06, bump: 0.00020, coat: 0.40, coatRough: 0.10, rough: 0.50, sss: 0.20, tint: 0xf0d0b0, cav: 0.55, sheen: 0.25 },
+  'cavidade-nasal':    { color: 0xc07872, freq: 300, amp: 0.12, bump: 0.00045, coat: 0.45, coatRough: 0.08, rough: 0.50, sss: 0.30, tint: 0xe07a70, cav: 0.65, sheen: 0.35 },
+  'cartilagens-laringe': { color: 0xd8d6cc, freq: 160, amp: 0.05, bump: 0.00015, coat: 0.45, coatRough: 0.10, rough: 0.45, sss: 0.30, tint: 0xd8e0f0, cav: 0.45, sheen: 0.15 },
+  'cartilagens-nariz':   { color: 0xd8d6cc, freq: 160, amp: 0.05, bump: 0.00015, coat: 0.45, coatRough: 0.10, rough: 0.45, sss: 0.30, tint: 0xd8e0f0, cav: 0.45, sheen: 0.15 },
   genitais:   { color: 0xb87a72, freq: 220, amp: 0.12, bump: 0.00040, coat: 0.35, coatRough: 0.10, rough: 0.50, sss: 0.28, tint: 0xe08a7a, cav: 0.55, sheen: 0.35 },
 };
 
@@ -80,10 +90,16 @@ export function loadOrganTextures() {
   TEXTURES.veias = { height: load('textures/veias-altura.jpg') }; // TextureCan Plants 0007 (CC0)
 }
 
-export function applyOrganLook(material, id) {
+// estruturas separadas (órgãos da cabeça e sistema nervoso) usam o visual da sua região
+const REGION_LOOK = {
+  'lobo-frontal': 'encefalo', 'lobo-parietal': 'encefalo', 'lobo-temporal': 'encefalo', 'lobo-occipital': 'encefalo',
+  insula: 'encefalo', 'sistema-limbico': 'encefalo', diencefalo: 'encefalo', 'tronco-encefalico': 'encefalo', cerebelo: 'encefalo',
+};
+export function applyOrganLook(material, id, region) {
   if (material.userData.organLook) return;
   material.userData.organLook = true;
-  const p = { ...PRESETS.default, ...(PRESETS[id] || {}) };
+  const key = PRESETS[id] ? id : PRESETS[region] ? region : REGION_LOOK[region];
+  const p = { ...PRESETS.default, ...(PRESETS[key] || {}) };
   const tex = p.tex && TEXTURES[p.tex];
   if (p.color != null) material.color.setHex(p.color);
   // Tecido vivo reflete pouca luz: fosco, com só um leve toque úmido (antes parecia plástico)

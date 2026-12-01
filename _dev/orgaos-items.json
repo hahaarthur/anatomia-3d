@@ -1,0 +1,992 @@
+[
+ {
+  "id": "o-laryngopharynx",
+  "key": "Laryngopharynx",
+  "group": "faringe-laringe"
+ },
+ {
+  "id": "o-nasopharynx",
+  "key": "Nasopharynx",
+  "group": "faringe-laringe"
+ },
+ {
+  "id": "o-oropharynx",
+  "key": "Oropharynx",
+  "group": "faringe-laringe"
+ },
+ {
+  "id": "o-uvula-of-palate",
+  "key": "Uvula_of_palate",
+  "group": "faringe-laringe"
+ },
+ {
+  "id": "o-soft-palate",
+  "key": "Soft_palate",
+  "group": "faringe-laringe"
+ },
+ {
+  "id": "o-submandibular-duct",
+  "key": "Submandibular_duct",
+  "group": "glandulas-salivares"
+ },
+ {
+  "id": "o-parotid-gland",
+  "key": "Parotid_gland",
+  "group": "glandulas-salivares"
+ },
+ {
+  "id": "o-submandibular-gland",
+  "key": "Submandibular_gland",
+  "group": "glandulas-salivares"
+ },
+ {
+  "id": "o-accessory-parotid-gland",
+  "key": "(Accessory_parotid_gland)",
+  "group": "glandulas-salivares"
+ },
+ {
+  "id": "o-parotid-duct",
+  "key": "Parotid_duct",
+  "group": "glandulas-salivares"
+ },
+ {
+  "id": "o-sublingual-gland",
+  "key": "Sublingual_gland",
+  "group": "glandulas-salivares"
+ },
+ {
+  "id": "o-tongue",
+  "key": "Tongue",
+  "group": "boca"
+ },
+ {
+  "id": "o-gingiva",
+  "key": "Gingiva",
+  "group": "boca"
+ },
+ {
+  "id": "o-superior-parathyroid-gland",
+  "key": "Superior_parathyroid_gland",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-inferior-parathyroid-gland",
+  "key": "Inferior_parathyroid_gland",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-thyroid-gland",
+  "key": "Thyroid_gland",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-suprarenal-gland",
+  "key": "Suprarenal_gland",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-pineal-gland",
+  "key": "Pineal_gland",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-neurohypophysis",
+  "key": "Neurohypophysis",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-adenohypophysis",
+  "key": "Adenohypophysis",
+  "group": "glandulas-endocrinas"
+ },
+ {
+  "id": "o-mucosa-of-nasal-cavity",
+  "key": "Mucosa_of_nasal_cavity",
+  "group": "cavidade-nasal"
+ },
+ {
+  "id": "o-epiglottis",
+  "key": "Epiglottis",
+  "group": "faringe-laringe"
+ },
+ {
+  "id": "o-major-alar-cartilage",
+  "key": "Major_alar_cartilage",
+  "group": "cartilagens-nariz"
+ },
+ {
+  "id": "o-nasal-septal-cartilage",
+  "key": "Nasal_septal_cartilage",
+  "group": "cartilagens-nariz"
+ },
+ {
+  "id": "o-arytenoid-cartilage",
+  "key": "Arytenoid_cartilage",
+  "group": "cartilagens-laringe"
+ },
+ {
+  "id": "o-thyroid-cartilage",
+  "key": "Thyroid_cartilage",
+  "group": "cartilagens-laringe"
+ },
+ {
+  "id": "o-corniculate-cartilage",
+  "key": "Corniculate_cartilage",
+  "group": "cartilagens-laringe"
+ },
+ {
+  "id": "o-cricoid-cartilage",
+  "key": "Cricoid_cartilage",
+  "group": "cartilagens-laringe"
+ },
+ {
+  "id": "o-choroid-plexus",
+  "key": "Choroid_plexus",
+  "group": "ventriculos"
+ },
+ {
+  "id": "o-putamen",
+  "key": "Putamen",
+  "group": "nucleos-da-base"
+ },
+ {
+  "id": "o-caudate-nucleus",
+  "key": "Caudate_nucleus",
+  "group": "nucleos-da-base"
+ },
+ {
+  "id": "o-lentiform-nucleus",
+  "key": "Lentiform_nucleus",
+  "group": "nucleos-da-base"
+ },
+ {
+  "id": "o-globus-pallidus",
+  "key": "Globus_pallidus",
+  "group": "nucleos-da-base"
+ },
+ {
+  "id": "o-inferior-occipital-gyrus-and-sulcus",
+  "key": "Inferior_occipital_gyrus_and_sulcus*",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-transverse-occipital-sulcus",
+  "key": "Transverse_occipital_sulcus",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-calcarine-sulcus",
+  "key": "Calcarine_sulcus",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-superior-occipital-gyri",
+  "key": "Superior_occipital_gyri",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-occipital-pole",
+  "key": "Occipital_pole",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-lateral-occipital-gyrus-middle-occipital-gyrus",
+  "key": "Lateral_occipital_gyrus_(Middle_occipital_gyrus*)",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-cuneus",
+  "key": "Cuneus",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-lunate-sulcus",
+  "key": "Lunate_sulcus",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-lingual-gyrus",
+  "key": "Lingual_gyrus",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-white-matter-of-telencephalon",
+  "key": "White_matter_of_telencephalon",
+  "group": "substancia-branca"
+ },
+ {
+  "id": "o-lat-fis-ant-horizont",
+  "key": "Lat_Fis-ant-Horizont",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-orbital-sulci-h-shaped-orbital-sulci",
+  "key": "Orbital_sulci_(H-shaped_orbital_sulci*)",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-orbital-gyri",
+  "key": "Orbital_gyri",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-opercular-part-of-inferior-frontal-gyrus",
+  "key": "Opercular_part_of_inferior_frontal_gyrus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-paracentral-gyrus-and-sulcus",
+  "key": "Paracentral_gyrus_and_sulcus*",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-precentral-sulcus-inferior-part",
+  "key": "Precentral_sulcus_(inferior_part)*",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-triangular-part-of-inferior-frontal-gyrus",
+  "key": "Triangular_part_of_inferior_frontal_gyrus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-transverse-frontopolar-gyrus-and-sulcus",
+  "key": "Transverse_frontopolar_gyrus_and_sulcus*",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-paracentral-sulcus",
+  "key": "Paracentral_sulcus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-orbital-sulci-lateral-orbital-sulcus",
+  "key": "Orbital_sulci_(Lateral_Orbital_sulcus*)",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-olfactory-sulcus",
+  "key": "Olfactory_sulcus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-precentral-sulcus-superior-part",
+  "key": "Precentral_sulcus_(Superior_part)*",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-straight-gyrus-gyrus-rectus",
+  "key": "Straight_gyrus_(Gyrus_rectus)",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-inferior-frontal-sulcus",
+  "key": "Inferior_frontal_sulcus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-orbital-part-of-inferior-frontal-gyrus",
+  "key": "Orbital_part_of__inferior_frontal_gyrus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-lat-fis-ant-vertical",
+  "key": "Lat_Fis-ant-Vertical",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-middle-frontal-gyrus",
+  "key": "Middle_frontal_gyrus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-superior-frontal-sulcus",
+  "key": "Superior_frontal_sulcus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-precentral-gyrus",
+  "key": "Precentral_gyrus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-orbital-gyri-frontomarginal-gyrus-and-sulcus",
+  "key": "Orbital_gyri_(Frontomarginal_gyrus_and_sulcus*)",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-superior-frontal-gyrus",
+  "key": "Superior_frontal_gyrus",
+  "group": "lobo-frontal"
+ },
+ {
+  "id": "o-stria-terminalis",
+  "key": "Stria_terminalis",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-fornix",
+  "key": "Fornix",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-hippocampal-commissure",
+  "key": "Hippocampal_commissure",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-anterior-commissure",
+  "key": "Anterior_commissure",
+  "group": "substancia-branca"
+ },
+ {
+  "id": "o-corpus-callosum",
+  "key": "Corpus_callosum",
+  "group": "substancia-branca"
+ },
+ {
+  "id": "o-lateral-ventricle",
+  "key": "Lateral_ventricle",
+  "group": "ventriculos"
+ },
+ {
+  "id": "o-occipitotemporal-sulcus-lateral-part",
+  "key": "Occipitotemporal_sulcus_(Lateral_part*)",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-transverse-temporal-gyri",
+  "key": "Transverse_temporal_gyri",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-temporal-pole",
+  "key": "Temporal_pole",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-inferior-temporal-sulcus",
+  "key": "Inferior_temporal_sulcus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-inferior-temporal-gyrus",
+  "key": "Inferior_temporal_gyrus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-medial-occipitotemporal-gyrus-parahippocampal",
+  "key": "Medial_occipitotemporal_gyrus_(Parahippocampal*)",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-middle-temporal-gyrus",
+  "key": "Middle_temporal_gyrus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-temporal-plane",
+  "key": "Temporal_plane",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-lateral-occipitotemporal-gyrus",
+  "key": "Lateral_occipitotemporal_gyrus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-superior-temporal-gyrus-lateral-part",
+  "key": "Superior_temporal_gyrus_(Lateral_part)",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-superior-temporal-sulcus",
+  "key": "Superior_temporal_sulcus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-septum-pellucidum",
+  "key": "Septum_pellucidum",
+  "group": "substancia-branca"
+ },
+ {
+  "id": "o-cingulate-gyrus-and-sulcus-middle-posterior-part",
+  "key": "Cingulate_gyrus_and_sulcus_(Middle_posterior_part)",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-cingulate-gyrus-posteroventral-part",
+  "key": "Cingulate_gyrus_(Posteroventral_part*)",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-cingulate-gyrus-and-sulcus-posterior-dorsal-part",
+  "key": "Cingulate_gyrus_and_sulcus_(Posterior_dorsal_part)",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-cingulate-gyrus-and-sulcus-middle-anterior-part",
+  "key": "Cingulate_gyrus_and_sulcus_(Middle_anterior_part)",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-cingulate-sulcus-marginal-part",
+  "key": "Cingulate_sulcus_(Marginal_part*)",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-hippocampus",
+  "key": "Hippocampus",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-posterior-transverse-collateral-sulcus",
+  "key": "_Posterior_transverse_collateral_sulcus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-subparietal-sulcus",
+  "key": "Subparietal_sulcus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-anterior-occipital-sulcus",
+  "key": "Anterior_occipital_sulcus*",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-circular-sulcus-of-insula",
+  "key": "Circular_sulcus_of_insula",
+  "group": "insula"
+ },
+ {
+  "id": "o-sulcus-interm-prim-jensen",
+  "key": "Sulcus_interm_prim-Jensen",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-lat-fis-post",
+  "key": "Lat_Fis-post",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-parieto-occipital-sulcus",
+  "key": "Parieto-occipital_sulcus",
+  "group": "lobo-occipital"
+ },
+ {
+  "id": "o-central-sulcus",
+  "key": "Central_sulcus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-collateral-sulcus",
+  "key": "Collateral_sulcus",
+  "group": "lobo-temporal"
+ },
+ {
+  "id": "o-postcentral-sulcus",
+  "key": "Postcentral_sulcus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-precuneus",
+  "key": "Precuneus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-superior-parietal-lobule",
+  "key": "Superior_parietal_lobule",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-postcentral-gyrus",
+  "key": "Postcentral_gyrus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-angular-gyrus",
+  "key": "Angular_gyrus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-supramarginal-gyrus",
+  "key": "Supramarginal_gyrus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-intraparietal-sulcus",
+  "key": "Intraparietal_sulcus",
+  "group": "lobo-parietal"
+ },
+ {
+  "id": "o-amygdaloid-body",
+  "key": "Amygdaloid_body",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-septal-nuclei",
+  "key": "Septal_nuclei",
+  "group": "sistema-limbico"
+ },
+ {
+  "id": "o-insula-subcentral-gyrus-and-ant-and-post-sulci",
+  "key": "Insula_(Subcentral_gyrus_and_ant_and_post_sulci*)",
+  "group": "insula"
+ },
+ {
+  "id": "o-third-ventricle",
+  "key": "Third_ventricle",
+  "group": "ventriculos"
+ },
+ {
+  "id": "o-optic-tract",
+  "key": "Optic_tract",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-medial-geniculate-body",
+  "key": "Medial_geniculate_body",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-mamillary-body",
+  "key": "Mamillary_body",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-thalamus",
+  "key": "Thalamus",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-posterior-commissure",
+  "key": "Posterior_commissure",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-stria-medullaris-thalami",
+  "key": "Stria_medullaris_thalami",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-optic-chiasm",
+  "key": "Optic_chiasm",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-lateral-geniculate-body",
+  "key": "Lateral_geniculate_body",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-habenula",
+  "key": "Habenula",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-hypothalamus",
+  "key": "Hypothalamus",
+  "group": "diencefalo"
+ },
+ {
+  "id": "o-tonsil-of-cerebellum",
+  "key": "Tonsil_of_cerebellum",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-posterior-quadrangular-lobule",
+  "key": "Posterior_quadrangular_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-flocculus",
+  "key": "Flocculus",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-anterior-quadrangular-lobule",
+  "key": "Anterior_quadrangular_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-superior-cerebellar-peduncle",
+  "key": "Superior_cerebellar_peduncle",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-central-lobule",
+  "key": "Central_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-gracile-lobule",
+  "key": "Gracile_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-inferior-semilunar-lobule",
+  "key": "Inferior_semilunar_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-wing-of-central-lobule",
+  "key": "Wing_of_central_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-tuber-of-vermis",
+  "key": "Tuber_of_vermis",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-declive",
+  "key": "Declive",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-pyramis-of-vermis",
+  "key": "Pyramis_of_vermis",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-biventral-lobule",
+  "key": "Biventral_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-lingula-of-cerebellum",
+  "key": "Lingula_of_cerebellum",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-superior-semilunar-lobule",
+  "key": "Superior_semilunar_lobule",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-peduncle-of-flocculus",
+  "key": "Peduncle_of_flocculus",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-uvula-of-vermis",
+  "key": "Uvula_of_vermis",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-folium-of-vermis",
+  "key": "Folium_of_vermis",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-culmen",
+  "key": "Culmen",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-nodule-of-vermis",
+  "key": "Nodule_of_vermis",
+  "group": "cerebelo"
+ },
+ {
+  "id": "o-medulla-oblongata",
+  "key": "Medulla_oblongata",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-olive",
+  "key": "Olive",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-nucleus-of-solitary-tract",
+  "key": "Nucleus_of_solitary_tract",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-nucleus-ambiguus",
+  "key": "Nucleus_ambiguus",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-pyramid-of-medulla-oblongata",
+  "key": "Pyramid_of_medulla_oblongata",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-interpeduncular-fossa",
+  "key": "Interpeduncular_fossa",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-midbrain",
+  "key": "Midbrain",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-red-nucleus",
+  "key": "Red_nucleus",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-base-of-peduncle",
+  "key": "Base_of_peduncle",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-superior-colliculus",
+  "key": "Superior_colliculus",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-inferior-colliculus",
+  "key": "Inferior_colliculus",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-aqueduct-of-midbrain",
+  "key": "Aqueduct_of_midbrain",
+  "group": "ventriculos"
+ },
+ {
+  "id": "o-fourth-ventricle",
+  "key": "Fourth_ventricle",
+  "group": "ventriculos"
+ },
+ {
+  "id": "o-pons",
+  "key": "Pons",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-vestibular-nuclei",
+  "key": "Vestibular_nuclei",
+  "group": "tronco-encefalico"
+ },
+ {
+  "id": "o-central-cana",
+  "key": "Central_cana",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lateral-fasciculus-proprius",
+  "key": "Lateral_fasciculus_proprius",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-posterior-spinocerebellar-tract",
+  "key": "Posterior_spinocerebellar_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-rubrospinal-tract",
+  "key": "Rubrospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-anterior-spinocerebellar-tract",
+  "key": "Anterior_spinocerebellar_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lateral-reticulospinal-tract",
+  "key": "Lateral_reticulospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lateral-corticospinal-tract",
+  "key": "Lateral_corticospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-medial-vestibulospinal-tract",
+  "key": "Medial_vestibulospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lateral-vestibulospinal-tract",
+  "key": "Lateral_vestibulospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-anterior-corticospinal-tract",
+  "key": "Anterior_corticospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-medial-reticulospinal-tract",
+  "key": "Medial_reticulospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-tectospinal-tract",
+  "key": "Tectospinal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-anterior-fasciculus-proprius",
+  "key": "Anterior_fasciculus_proprius",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-gracile-fasciculus",
+  "key": "Gracile_fasciculus",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-cuneate-fasciculus",
+  "key": "Cuneate_fasciculus",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-posterior-fasciculus-proprius",
+  "key": "Posterior_fasciculus_proprius",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-spinotectal-tract",
+  "key": "Spinotectal_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-anterior-spinothalamic-tract",
+  "key": "Anterior_spinothalamic_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lateral-spinothalamic-tract",
+  "key": "Lateral_spinothalamic_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-posterolateral-tract",
+  "key": "Posterolateral_tract",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-nucleus-proprius",
+  "key": "Nucleus_proprius",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-spinal-reticular-process",
+  "key": "Spinal_reticular_process",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-intermediomedial-nucleus",
+  "key": "Intermediomedial_nucleus",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lateral-intermediate-substance",
+  "key": "Lateral_intermediate_substance",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-intermediolateral-nucleus",
+  "key": "Intermediolateral_nucleus",
+  "group": "medula-espinal"
+ },
+ {
+  "id": "o-lacrimal-sac",
+  "key": "Lacrimal_sac",
+  "group": "aparelho-lacrimal"
+ },
+ {
+  "id": "o-lacrimal-gland",
+  "key": "Lacrimal_gland",
+  "group": "aparelho-lacrimal"
+ },
+ {
+  "id": "o-lacrimal-canaliculus",
+  "key": "Lacrimal_canaliculus",
+  "group": "aparelho-lacrimal"
+ },
+ {
+  "id": "o-ampulla-of-lacrimal-canaliculus",
+  "key": "Ampulla_of_lacrimal_canaliculus",
+  "group": "aparelho-lacrimal"
+ },
+ {
+  "id": "o-nasolacrimal-duct",
+  "key": "Nasolacrimal_duct",
+  "group": "aparelho-lacrimal"
+ },
+ {
+  "id": "o-suspensory-ligament-of-eyeball",
+  "key": "Suspensory_ligament_of_eyeball",
+  "group": "olhos"
+ },
+ {
+  "id": "o-cornea",
+  "key": "Cornea",
+  "group": "olhos"
+ },
+ {
+  "id": "o-posterior-segment-of-eyeball",
+  "key": "Posterior_segment_of_eyeball",
+  "group": "olhos"
+ },
+ {
+  "id": "o-vitreous-body",
+  "key": "Vitreous_body",
+  "group": "olhos"
+ },
+ {
+  "id": "o-iris",
+  "key": "Iris",
+  "group": "olhos"
+ },
+ {
+  "id": "o-lens",
+  "key": "Lens",
+  "group": "olhos"
+ },
+ {
+  "id": "o-anterior-segment-of-eyeball",
+  "key": "Anterior_segment_of_eyeball",
+  "group": "olhos"
+ },
+ {
+  "id": "o-zonular-fibres",
+  "key": "Zonular_fibres",
+  "group": "olhos"
+ },
+ {
+  "id": "o-anterior-chamber-of-eyeball",
+  "key": "Anterior_chamber_of_eyeball",
+  "group": "olhos"
+ },
+ {
+  "id": "o-retina",
+  "key": "Retina",
+  "group": "olhos"
+ },
+ {
+  "id": "o-sclera",
+  "key": "Sclera",
+  "group": "olhos"
+ },
+ {
+  "id": "o-tympanic-membrane",
+  "key": "Tympanic_membrane",
+  "group": "orelha"
+ },
+ {
+  "id": "o-auditory-tube",
+  "key": "Auditory_tube",
+  "group": "orelha"
+ },
+ {
+  "id": "o-cochlea",
+  "key": "Cochlea",
+  "group": "orelha"
+ },
+ {
+  "id": "o-vestibule",
+  "key": "Vestibule",
+  "group": "orelha"
+ }
+]

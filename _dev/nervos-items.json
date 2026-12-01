@@ -205,6 +205,11 @@
   "group": "nervos-cranianos"
  },
  {
+  "id": "n-chorda-tympani",
+  "key": "Chorda_tympani",
+  "group": "ramos-facial"
+ },
+ {
   "id": "n-vestibulocochlear-nerve-viii",
   "key": "Vestibulocochlear_nerve_(VIII)",
   "group": "nervos-cranianos"

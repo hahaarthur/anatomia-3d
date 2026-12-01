@@ -129,14 +129,37 @@ export const VISCERA_GROUPS = [ // VisceralSystem100.fbx
   { id: 'intestinos', re: /^(jejunum|duodenum|ileum|ascending_colon|transverse_colon|descending_colon|sigmoid_colon|vermiform_appendix|rectum)|taenia|^mesocolon|^meso-appendix/i },
   { id: 'rins', re: /^(kidney|renal_pelvis|ureter)/i },
   { id: 'bexiga', re: /^(urinary_bladde|urethra)/i },
-  { id: 'glandulas-endocrinas', re: /thyroid_gland|parathyroid_gland|suprarenal_gland|pineal_gland|hypophysis/i },
-  { id: 'glandulas-salivares', re: /parotid|submandibular|sublingual/i },
-  { id: 'faringe-laringe', re: /pharynx|^epiglottis|^soft_palate|^uvula/i },
-  { id: 'boca', re: /^(tongue|gingiva)/i },
   { id: 'genitais', re: /penis|ductus_deferens|^testis|^epididymis|ejaculatory|seminal_gland|^prostate/i },
 ];
-export const EYE_GROUPS = [ // NervousSystem100.fbx
+// Órgãos da cabeça e do sistema nervoso central: cada estrutura separada (perItem 'o'); o grupo vira o subtítulo
+export const HEAD_VISCERA_GROUPS = [ // VisceralSystem100.fbx
+  { id: 'faringe-laringe', re: /pharynx|^epiglottis|^soft_palate|^uvula/i },
+  { id: 'boca', re: /^(tongue|gingiva)/i },
+  { id: 'glandulas-salivares', re: /parotid|submandibular|sublingual/i },
+  { id: 'glandulas-endocrinas', re: /thyroid_gland|parathyroid_gland|suprarenal_gland|pineal_gland|hypophysis/i },
+  { id: 'cavidade-nasal', re: /^mucosa_of_nasal_cavity/i },
+];
+export const HEAD_CARTILAGE_GROUPS = [ // SkeletalSystem100.fbx
+  { id: 'cartilagens-laringe', re: /^(thyroid|cricoid|arytenoid|corniculate|cuneiform)_cartilage[rl]?$/i },
+  { id: 'cartilagens-nariz', re: /^(nasal_septal|major_alar|minor_alar|lateral_nasal|accessory_nasal)_cartilage[rl]?$/i },
+];
+export const CNS_GROUPS = [ // NervousSystem100.fbx (o que não é nervo)
   { id: 'olhos', re: /^(cornea|iris|lens|sclera|retina|vitreous_body)[rl]?$|segment_of_eyeball|chamber_of_eyeball|suspensory_ligament_of_eyeball|zonular_fibres/i },
+  { id: 'aparelho-lacrimal', re: /lacrimal|nasolacrimal/i },
+  { id: 'orelha', re: /tympanic_membrane|auditory_tube|cochlea|^vestibule/i },
+  { id: 'medula-espinal', re: /^(?!optic|nucleus_of_solitary).*_tract|fasciculus|nucleus_proprius|intermedio|lateral_intermediate_substance|spinal_reticular|^central_cana/i },
+  { id: 'ventriculos', re: /ventricle|aqueduct|choroid_plexus/i },
+  { id: 'cerebelo', re: /cerebell|vermis|(?<!parietal_)lobule|flocculus|declive|culmen|lingula_of|central_lobule/i },
+  { id: 'diencefalo', re: /thalam|geniculate|habenula|mamillary|optic_(tract|chiasm)|posterior_commissure/i },
+  { id: 'tronco-encefalico', re: /solitary_tract|midbrain|red_nucleus|base_of_peduncle|colliculus|interpeduncular|pons|pontine|vestibular_nuclei|medulla|olive|solitary|ambiguus/i },
+  { id: 'nucleos-da-base', re: /caudate|putamen|lentiform|globus_pallidus/i },
+  { id: 'sistema-limbico', re: /cingulate|hippocamp|amygdal|fornix|septal_nuclei|stria_terminalis|parahippocampal/i },
+  { id: 'substancia-branca', re: /white_matter|corpus_callosum|commissure|septum_pellucidum/i },
+  { id: 'insula', re: /insula/i },
+  { id: 'lobo-temporal', re: /tempor|occipitotemporal|collateral_sulcus|lat_fis-post/i },
+  { id: 'lobo-occipital', re: /occipit|calcarine|^cuneus|lingual_gyrus|lunate|transverse_collateral/i },
+  { id: 'lobo-parietal', re: /parietal|postcentral|supramarginal|angular_gyrus|precuneus|sulcus_interm|^central_sulcus/i },
+  { id: 'lobo-frontal', re: /frontal|orbital_(gyri|sulci)|frontopolar|straight_gyrus|olfactory_sulcus|precentral|paracentral|lat_fis-ant/i },
 ];
 export const HEART_GROUPS = [ // CardioVascular41.fbx
   { id: 'coracao', re: /ventricle|atrium|leaflet|papillary_muscle|valve/i },
@@ -148,6 +171,7 @@ export const NERVE_GROUPS = [
   { id: 'nervos-cranianos', re: /_\((I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\)/i },
   { id: 'ramos-trigemeo', re: /division_of_mandibular_nerve|buccal_nerve|lingual_nerve|alveolar_nerve|mental_nerve|nerve_to_mylohyoid|root_of_trigeminal|maxillary_nerve|ophthalmic_nerve/i },
   { id: 'partes-vestibulococlear', re: /^cochlear_nerve|^vestibular_nerve/i },
+  { id: 'ramos-facial', re: /chorda_tympani/i },
   { id: 'plexo-braquial', re: /brachial_plexus|pectoral_nerve|subclavian_nerve|long_thoracic_nerve|dorsal_scapular_nerve|suprascapular_nerve|subscapular_nerve|thoracodorsal_nerve/i },
   { id: 'nervo-mediano', re: /median_nerve|anterior_interosseous_nerve/i },
   { id: 'nervo-ulnar', re: /ulnar_nerve/i },

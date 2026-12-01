@@ -1,0 +1,36 @@
+# O que está faltando no atlas
+
+Estruturas que o modelo Z-Anatomy não tem (só aparece o nome do grupo no arquivo, sem a malha 3D),
+ou que têm uma malha tão simples que não serve. Para entrarem no app, precisariam de outra fonte de modelo 3D
+com licença compatível (CC BY / CC BY-SA) ou ser modeladas à mão.
+
+Atualizado em 01/12/2026.
+
+## Veias da cabeça
+- Veias do encéfalo (veia cerebral magna, veias cerebrais superficiais e profundas)
+- Plexo pterigóideo
+- Veias emissárias e diploicas
+
+## Músculos da cabeça e do pescoço
+- Músculos do palato mole: levantador do véu palatino, tensor do véu palatino, músculo da úvula, palatoglosso
+- Estiloglosso
+- Músculos intrínsecos da língua (longitudinais, transverso, vertical)
+- Músculos auriculares (anterior, superior, posterior)
+- Músculo vocal
+- Músculos da orelha média: estapédio e tensor do tímpano
+- Abaixador do supercílio
+
+## Ossos do crânio
+- Acidentes ósseos dos ossos da face (maxila, zigomático, nasal, lacrimal, palatino, vômer, conchas):
+  o modelo só traz marcações no frontal, parietal, occipital, temporal e esfenoide
+
+## Ligamentos e articulações da cabeça
+- Suturas do crânio (coronal, sagital, lambdóidea, escamosa)
+- Ligamentos entre o crânio e a coluna: alares, apical do dente, cruciforme do atlas, membrana tectória,
+  membranas atlanto-occipitais
+- Ligamento pterigoespinhoso: existe, mas com só 12 triângulos (parece uma linha de rótulo), então fica de fora
+
+## Órgãos da cabeça
+- Nariz externo (pele e partes moles) e conchas nasais superior e média (só a cavidade nasal como um todo)
+- Orelha externa (pavilhão e meato acústico externo) e canais semicirculares separados
+- Meninges: a dura-máter, a foice e o tentório existem no modelo, mas ficam de fora para não cobrir o encéfalo
