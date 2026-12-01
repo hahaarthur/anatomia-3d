@@ -20,7 +20,10 @@ function NERVES_JOINTS() {
   const j = (id, name, latin, desc, color = 0xb7cdd6) => ({ id, name, latin, desc, system: 'articulacoes', color, build: () => [] });
   return [
     n('medula-espinal', 'Medula espinal', 'Medulla spinalis', 'Continuação do encéfalo dentro do canal vertebral. Leva informações entre o corpo e o encéfalo e coordena reflexos; termina na cauda equina.'),
-    n('nervos-cranianos', 'Nervos cranianos', 'Nervi craniales', 'Os 12 pares que saem do encéfalo (olfatório, óptico, oculomotor, troclear, trigêmeo, abducente, facial, vestibulococlear, glossofaríngeo, vago, acessório e hipoglosso) e seus ramos.'),
+    n('nucleos-nervos-cranianos', 'Núcleos dos nervos cranianos', 'Nuclei nervorum cranialium', 'Grupos de neurônios no tronco encefálico onde os nervos cranianos se originam ou terminam.'),
+    n('ramos-trigemeo', 'Ramos do nervo trigêmeo (V)', 'Rami nervi trigemini', 'Raízes e ramos do nervo trigêmeo: oftálmico, maxilar e mandibular, com seus ramos para a face, dentes e língua.'),
+    n('partes-vestibulococlear', 'Partes do nervo vestibulococlear (VIII)', 'Partes nervi vestibulocochlearis', 'Nervos coclear (audição) e vestibular (equilíbrio), que formam o nervo vestibulococlear.'),
+    n('nervos-cranianos', 'Nervos cranianos (I a XII)', 'Nervi craniales', 'Os 12 pares que saem do encéfalo (olfatório, óptico, oculomotor, troclear, trigêmeo, abducente, facial, vestibulococlear, glossofaríngeo, vago, acessório e hipoglosso) e seus ramos.'),
     n('plexo-braquial', 'Plexo braquial', 'Plexus brachialis', 'Rede formada pelos nervos C5 a T1 (raízes, troncos, divisões e fascículos). Dela saem todos os nervos do membro superior.'),
     n('nervo-mediano', 'Nervo mediano', 'Nervus medianus', 'Desce pelo meio do braço e antebraço e passa pelo túnel do carpo. Inerva a maioria dos flexores do antebraço e a sensibilidade do polegar ao anelar.'),
     n('nervo-ulnar', 'Nervo ulnar', 'Nervus ulnaris', 'Passa atrás do epicôndilo medial (o "osso do cotovelo" que dá choque). Inerva músculos pequenos da mão e a sensibilidade do dedo mínimo.'),

@@ -5,6 +5,61 @@
   "group": "medula-espinal"
  },
  {
+  "id": "n-anterior-cochlear-nucleus",
+  "key": "Anterior_cochlear_nucleus",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-inferior-salivatory-nucleus",
+  "key": "Inferior_salivatory_nucleus",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-posterior-cochlear-nucleus",
+  "key": "Posterior_cochlear_nucleus",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-nucleus-of-hypoglossal-nerve",
+  "key": "Nucleus_of_hypoglossal_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-posterior-nucleus-of-vagus-nerve",
+  "key": "Posterior_nucleus_of_vagus_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-nucleus-of-trochlear-nerve",
+  "key": "Nucleus_of_trochlear_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-accessory-nucleus-of-oculomotor-nerve",
+  "key": "Accessory_nucleus_of_oculomotor_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-nucleus-of-oculomotor-nerve",
+  "key": "Nucleus_of_oculomotor_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-nucleus-of-abducens-nerve",
+  "key": "Nucleus_of_abducens_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-motor-nucleus-of-facial-nerve",
+  "key": "Motor_nucleus_of_facial_nerve",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
+  "id": "n-superior-salivatory-nucleus",
+  "key": "Superior_salivatory_nucleus",
+  "group": "nucleos-nervos-cranianos"
+ },
+ {
   "id": "n-white-matter-of-spinal-cord",
   "key": "White_matter_of_spinal_cord",
   "group": "medula-espinal"
@@ -18,6 +73,11 @@
   "id": "n-anterior-horn-of-spinal-cord",
   "key": "Anterior_horn_of_spinal_cord",
   "group": "medula-espinal"
+ },
+ {
+  "id": "n-nucleus-of-accessory-nerve",
+  "key": "Nucleus_of_accessory_nerve",
+  "group": "nucleos-nervos-cranianos"
  },
  {
   "id": "n-spinal-ganglion",
@@ -67,62 +127,62 @@
  {
   "id": "n-anterior-division-of-mandibular-nerve",
   "key": "Anterior_division_of_mandibular_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-buccal-nerve",
   "key": "Buccal_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-posterior-division-of-mandibular-nerve",
   "key": "Posterior_division_of_mandibular_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-lingual-nerve",
   "key": "Lingual_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-inferior-alveolar-nerve",
   "key": "Inferior_alveolar_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-mental-nerve",
   "key": "Mental_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-nerve-to-mylohyoid-muscle",
   "key": "Nerve_to_mylohyoid_muscle",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-sensory-root-of-trigeminal-nerve",
   "key": "Sensory_root_of_trigeminal_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-maxillary-nerve",
   "key": "Maxillary_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-meningeal-branch-of-maxillary-nerve",
   "key": "Meningeal_branch_of_maxillary_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-ophthalmic-nerve",
   "key": "Ophthalmic_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-motor-root-of-trigeminal-nerve",
   "key": "Motor_root_of_trigeminal_nerve",
-  "group": "nervos-cranianos"
+  "group": "ramos-trigemeo"
  },
  {
   "id": "n-optic-nerve-ii",
@@ -152,12 +212,12 @@
  {
   "id": "n-cochlear-nerve",
   "key": "Cochlear_nerve",
-  "group": "nervos-cranianos"
+  "group": "partes-vestibulococlear"
  },
  {
   "id": "n-vestibular-nerve",
   "key": "Vestibular_nerve",
-  "group": "nervos-cranianos"
+  "group": "partes-vestibulococlear"
  },
  {
   "id": "n-trochlear-nerve-iv",

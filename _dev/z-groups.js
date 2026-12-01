@@ -131,7 +131,10 @@ export const HEART_GROUPS = [ // CardioVascular41.fbx
 
 export const NERVE_GROUPS = [
   { id: 'medula-espinal', re: /white_matter_of_spinal_cord|horn_of_spinal_cord|spinal_dura|cauda_equina|root_of_spinal_nerve|spinal_ganglion/i },
-  { id: 'nervos-cranianos', re: /_\((I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\)|division_of_mandibular_nerve|buccal_nerve|lingual_nerve|alveolar_nerve|mental_nerve|nerve_to_mylohyoid|root_of_trigeminal|maxillary_nerve|ophthalmic_nerve|^cochlear_nerve|^vestibular_nerve/i },
+  { id: 'nucleos-nervos-cranianos', re: /nucleus_of_\w+_nerve|salivatory_nucleus|cochlear_nucleus/i },
+  { id: 'nervos-cranianos', re: /_\((I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\)/i },
+  { id: 'ramos-trigemeo', re: /division_of_mandibular_nerve|buccal_nerve|lingual_nerve|alveolar_nerve|mental_nerve|nerve_to_mylohyoid|root_of_trigeminal|maxillary_nerve|ophthalmic_nerve/i },
+  { id: 'partes-vestibulococlear', re: /^cochlear_nerve|^vestibular_nerve/i },
   { id: 'plexo-braquial', re: /brachial_plexus|pectoral_nerve|subclavian_nerve|long_thoracic_nerve|dorsal_scapular_nerve|suprascapular_nerve|subscapular_nerve|thoracodorsal_nerve/i },
   { id: 'nervo-mediano', re: /median_nerve|anterior_interosseous_nerve/i },
   { id: 'nervo-ulnar', re: /ulnar_nerve/i },

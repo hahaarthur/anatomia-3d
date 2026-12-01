@@ -8,7 +8,7 @@
 // e grava models/parts-extra.json = { id: [sistema, nome, latim, descrição, região] }.
 const out = document.getElementById('out'); const log = (s) => { out.textContent += s + '\n'; };
 const pt = {};
-for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
   try { const m = await import(`./vs-pt-${n}.js?t=${Date.now()}`); Object.assign(pt, m.default); log(`vs-pt-${n}.js: ${Object.keys(m.default).length}`); }
   catch (e) { log(`vs-pt-${n}.js: ERRO ${e.message}`); }
 }

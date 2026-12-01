@@ -163,11 +163,16 @@ function applyLayers() {
   $('#show-all').hidden = !state.isolated;
 }
 
+// cor de seleção: ciano elétrico, que se destaca de músculo (vermelho), osso (marfim), nervo (amarelo) e órgãos
+const SELECT_COLOR = 0x00e5ff;
 function paint() {
   for (const p of parts) {
     const sel = p === state.selected && p !== state.lmPart; // no modo acidentes o osso fica na cor normal
-    p.material.emissive.setHex(sel ? 0xff6a00 : p === state.hovered ? 0x2a2a2a : 0x000000);
-    p.material.emissiveIntensity = sel ? 0.5 : 1;
+    const m = p.material;
+    if (m.userData.baseColor === undefined) m.userData.baseColor = m.color.getHex();
+    m.color.setHex(sel ? SELECT_COLOR : m.userData.baseColor); // pinta a estrutura toda (não só soma brilho)
+    m.emissive.setHex(sel ? SELECT_COLOR : p === state.hovered ? 0x2a2a2a : 0x000000);
+    m.emissiveIntensity = sel ? 0.35 : 1; // o brilho da seleção pulsa no loop (tick)
   }
 }
 
@@ -585,6 +590,8 @@ function tick(now) {
   processHover();
   controls.update();
   landmarks.update(now);
+  const s = state.selected; // seleção pulsando (fica fácil de achar)
+  if (s && s !== state.lmPart && s.material.emissive.getHex() === SELECT_COLOR) s.material.emissiveIntensity = 0.3 + 0.2 * Math.sin(now / 170);
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
