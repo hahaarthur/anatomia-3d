@@ -275,11 +275,6 @@
   "group": "coxa-anterior"
  },
  {
-  "id": "m-rectus-femoris-muscle",
-  "key": "Rectus_femoris_muscle",
-  "group": "coxa-anterior"
- },
- {
   "id": "m-vastus-intermedius-muscle",
   "key": "Vastus_intermedius_muscle",
   "group": "coxa-anterior"
@@ -1235,14 +1230,44 @@
   "group": "perineo"
  },
  {
+  "id": "m-articularis-genus-muscle",
+  "key": "Articularis_genus_muscle",
+  "group": "coxa-anterior"
+ },
+ {
+  "id": "m-bicipital-aponeurosis",
+  "key": "Bicipital_aponeurosis",
+  "group": "braco-anterior"
+ },
+ {
   "id": "m-cremaster-muscle",
   "key": "Cremaster_muscle",
   "group": "abdome-anterolateral"
  },
  {
+  "id": "m-articularis-cubiti-muscle",
+  "key": "Articularis_cubiti_muscle",
+  "group": "braco-posterior"
+ },
+ {
+  "id": "m-quadriceps-tendon",
+  "key": "Quadriceps_tendon",
+  "group": "coxa-anterior"
+ },
+ {
+  "id": "m-patellar-ligament",
+  "key": "Patellar_ligament",
+  "group": "coxa-anterior"
+ },
+ {
   "id": "m-intertransversarii-thoracis-muscles",
   "key": "Intertransversarii_thoracis_muscles",
   "group": "dorso-profundo-curtos"
+ },
+ {
+  "id": "m-palmaris-brevis-muscle",
+  "key": "Palmaris_brevis_muscle",
+  "group": "mao"
  },
  {
   "id": "m-bulbospongiosus-muscle",
@@ -1273,6 +1298,11 @@
   "id": "m-anterior-intertransversarii-colli-muscles",
   "key": "Anterior_intertransversarii_colli_muscles",
   "group": "dorso-profundo-curtos"
+ },
+ {
+  "id": "m-rectus-femoris-muscle",
+  "key": "Rectus_femoris_muscle",
+  "group": "coxa-anterior"
  },
  {
   "id": "m-psoas-minor",

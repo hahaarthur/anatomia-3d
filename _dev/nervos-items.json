@@ -700,14 +700,39 @@
   "group": "nervos-cranianos"
  },
  {
-  "id": "n-intercostal-nerves",
-  "key": "Intercostal_nerves",
-  "group": "nervos-intercostais"
- },
- {
   "id": "n-cauda-equina",
   "key": "Cauda_equina",
   "group": "nervo-espinal"
+ },
+ {
+  "id": "n-eleventh-intercostal-nerve",
+  "key": "Eleventh_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-ninth-intercostal-nerve",
+  "key": "Ninth_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-seventh-intercostal-nerve",
+  "key": "Seventh_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-third-intercostal-nerve",
+  "key": "Third_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-fourth-intercostal-nerve",
+  "key": "Fourth_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-coeliac-plexus",
+  "key": "Coeliac_plexus",
+  "group": "tronco-simpatico"
  },
  {
   "id": "n-median-nerve",
@@ -715,9 +740,29 @@
   "group": "nervo-mediano"
  },
  {
+  "id": "n-inferior-gluteal-nerve",
+  "key": "Inferior_gluteal_nerve",
+  "group": "plexo-sacral"
+ },
+ {
   "id": "n-medial-cord-of-brachial-plexus",
   "key": "Medial_cord_of_brachial_plexus",
   "group": "plexo-braquial"
+ },
+ {
+  "id": "n-coccygeal-nerve",
+  "key": "Coccygeal_nerve",
+  "group": "plexo-sacral"
+ },
+ {
+  "id": "n-conus-medullaris",
+  "key": "Conus_medullaris",
+  "group": "nervo-espinal"
+ },
+ {
+  "id": "n-lesser-splanchnic-nerve",
+  "key": "Lesser_splanchnic_nerve",
+  "group": "tronco-simpatico"
  },
  {
   "id": "n-lesser-occipital-nerve",
@@ -730,9 +775,29 @@
   "group": "plexo-cervical"
  },
  {
+  "id": "n-second-intercostal-nerve",
+  "key": "Second_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-least-splanchnic-nerve",
+  "key": "Least_splanchnic_nerve",
+  "group": "tronco-simpatico"
+ },
+ {
   "id": "n-lateral-cord-of-brachial-plexus",
   "key": "Lateral_cord_of_brachial_plexus",
   "group": "plexo-braquial"
+ },
+ {
+  "id": "n-lumbosacral-trunk",
+  "key": "Lumbosacral_trunk",
+  "group": "plexo-sacral"
+ },
+ {
+  "id": "n-cardiac-plexus",
+  "key": "Cardiac_plexus",
+  "group": "tronco-simpatico"
  },
  {
   "id": "n-great-auricular-nerve",
@@ -750,9 +815,39 @@
   "group": "plexo-cervical"
  },
  {
+  "id": "n-posterior-rami-of-spinal-nerves",
+  "key": "Posterior_rami_of_spinal_nerves",
+  "group": "ramos-posteriores"
+ },
+ {
+  "id": "n-spinal-pia-mater",
+  "key": "Spinal_pia_mate",
+  "group": "nervo-espinal"
+ },
+ {
+  "id": "n-first-intercostal-nerve",
+  "key": "First_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
   "id": "n-phrenic-nerve",
   "key": "Phrenic_nerve",
   "group": "nervo-frenico"
+ },
+ {
+  "id": "n-superior-hypogastric-plexus",
+  "key": "Superior_hypogastric_plexus",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-hypogastric-nerve",
+  "key": "Hypogastric_nerve",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-filum-terminale",
+  "key": "Filum_terminale",
+  "group": "nervo-espinal"
  },
  {
   "id": "n-supraclavicular-nerves",
@@ -760,13 +855,53 @@
   "group": "plexo-cervical"
  },
  {
+  "id": "n-eighth-intercostal-nerve",
+  "key": "Eighth_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
   "id": "n-cervical-plexus",
   "key": "Cervical_plexus",
   "group": "plexo-cervical"
  },
  {
+  "id": "n-sixth-intercostal-nerve",
+  "key": "Sixth_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-inferior-hypogastric-plexus",
+  "key": "Inferior_hypogastric_plexus",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-fifth-intercostal-nerve",
+  "key": "Fifth_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-tenth-intercostal-nerve",
+  "key": "Tenth_intercostal_nerve",
+  "group": "nervos-intercostais"
+ },
+ {
+  "id": "n-spinal-arachnoid-mater",
+  "key": "Spinal_arachnoid_mate",
+  "group": "nervo-espinal"
+ },
+ {
   "id": "n-ulnar-nerve",
   "key": "Ulnar_nerve",
   "group": "nervo-ulnar"
+ },
+ {
+  "id": "n-greater-splanchnic-nerve",
+  "key": "Greater_splanchnic_nerve",
+  "group": "tronco-simpatico"
+ },
+ {
+  "id": "n-greater-occipital-nerve",
+  "key": "Greater_occipital_nerve",
+  "group": "ramos-posteriores"
  }
 ]

@@ -20,13 +20,6 @@ Atualizado em 01/12/2026.
 - Músculos da orelha média: estapédio e tensor do tímpano
 - Abaixador do supercílio
 
-## Nervos do tronco
-- Nervos esplâncnicos e plexos autônomos (cardíaco, celíaco, hipogástrico)
-- Tronco lombossacral, nervo glúteo inferior, nervo coccígeo
-- Ramos posteriores dos nervos espinais e nervos espinais cervicais, torácicos, lombares e sacrais separados
-  (só os intercostais existem, como uma peça só)
-- Cone medular, filamento terminal, aracnoide-máter e pia-máter espinais
-
 ## Músculos do tronco
 - Intertransversários mediais do lombo (só os laterais existem)
 - Semiespinal da cabeça: só a parte de cima existe (o Z-Anatomy a chama de "espinal da cabeça" e o app já mostra
@@ -35,10 +28,6 @@ Atualizado em 01/12/2026.
 - Bainha do músculo reto do abdome e fáscia toracolombar (existem como fáscia, mas ficam de fora para não cobrir os músculos)
 
 ## Músculos dos membros
-- Palmar curto
-- Articular do joelho e articular do cotovelo
-- Ligamento da patela e tendão do quadríceps (só o tendão do calcâneo e o do extensor longo dos dedos existem)
-- Aponeurose do bíceps braquial
 - Retináculos dos flexores e extensores (punho e tornozelo), fáscia lata e fáscia da perna: existem como fáscia,
   mas ficam de fora para não cobrir os músculos
 
@@ -104,3 +93,12 @@ Estruturas que o Z-Anatomy não tinha e que modelamos no Blender, encaixadas nos
 - Pericárdio (01/12/2026): saco em volta do coração e do início dos grandes vasos, aberto na frente como numa dissecção
 - Ducto torácico e cisterna do quilo (01/12/2026): da cisterna (L1–L2, à direita da aorta) entre a aorta e a ázigo,
   cruzando para a esquerda em T4–T5, até o ângulo venoso esquerdo
+- Nervos do tronco (01/12/2026): os intercostais agora são 11 nervos separados (1º ao 11º); tronco lombossacral
+  (das pontas livres de L4 e L5 até o plexo sacral); glúteo inferior (abaixo do piriforme até o glúteo máximo);
+  coccígeo; cone medular (ponta da medula, separada) e filamento terminal (até o cóccix); aracnoide-máter e
+  pia-máter espinais; nervos esplâncnicos maior, menor e imo; plexo celíaco (com os gânglios celíacos e
+  aorticorrenais), plexo cardíaco, plexo hipogástrico superior, nervos hipogástricos e plexos hipogástricos
+  inferiores; ramos posteriores dos nervos espinais (C3 ao sacro, com ramos medial e lateral) e nervo occipital maior
+- Músculos e tendões dos membros (01/12/2026): o tendão do quadríceps e o ligamento da patela já vinham dentro do
+  "reto femoral" do Z-Anatomy e foram separados; articular do joelho, articular do cotovelo, aponeurose do bíceps
+  (sobre os flexores, na fossa cubital) e palmar curto (sobre a eminência hipotenar) modelados

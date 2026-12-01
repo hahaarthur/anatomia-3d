@@ -92,9 +92,9 @@ export const BODY_MUSCLE_GROUPS = [
   { id: 'abdome-posterior', re: x('Psoas_major|Psoas_minor|Iliacus_muscle') },
   { id: 'torax-parede', re: x('Diaphragm') },
   { id: 'ombro', re: x('(Acromial|Clavicular|Scapular_spinal)_part_of_deltoid_muscle') },
-  { id: 'braco-anterior', re: x('(Long|Short)_head_of_biceps_brachii') },
+  { id: 'braco-anterior', re: x('(Long|Short)_head_of_biceps_brachii|Bicipital_aponeurosis') },
   { id: 'braco-posterior', re: x('(Long|Lateral|Medial)_head_of_triceps_brachii') },
-  { id: 'braco-posterior', re: x('Anconeus_muscle') },
+  { id: 'braco-posterior', re: x('Anconeus_muscle|Articularis_cubiti_muscle') },
   { id: 'antebraco-posterior-superficial', re: x('Brachioradialis_muscle') },
   { id: 'antebraco-anterior-superficial', re: x('(Deep|Superficial)_head_of_pronator_teres') },
   { id: 'antebraco-anterior-superficial', re: x('Flexor_carpi_radialis') },
@@ -110,7 +110,7 @@ export const BODY_MUSCLE_GROUPS = [
   { id: 'antebraco-posterior-superficial', re: x('Extensor_digitorum|Extensor_digiti_minimi') },
   { id: 'antebraco-posterior-profundo', re: x('Abductor_pollicis_longus|Extensor_pollicis_(longus|brevis)|Extensor_indicis') },
   { id: 'mao', re: x('Abductor_pollicis_brevis|(Deep|Superficial)_head_of_flexor_pollicis_brevis|(Oblique|Transverse)_head_of_adductor_pollicis|Opponens_pollicis_muscle') },
-  { id: 'mao', re: x('Abductor_digiti_minimi_of_hand|Flexor_digiti_minimi_of_hand|Opponens_digiti_minimi_muscle_of_hand|Dorsal_interossei_muscles_of_hand|Palmar_interossei_muscles|Lumbrical_muscles_of_hand|Palmar_aponeurosis') },
+  { id: 'mao', re: x('Abductor_digiti_minimi_of_hand|Flexor_digiti_minimi_of_hand|Opponens_digiti_minimi_muscle_of_hand|Dorsal_interossei_muscles_of_hand|Palmar_interossei_muscles|Lumbrical_muscles_of_hand|Palmar_aponeurosis|Palmaris_brevis_muscle') },
   { id: 'regiao-glutea', re: x('Gluteus_maximus_muscle') },
   { id: 'regiao-glutea', re: x('Gluteus_medius_muscle') },
   { id: 'regiao-glutea', re: x('Gluteus_minimus_muscle') },
@@ -119,7 +119,7 @@ export const BODY_MUSCLE_GROUPS = [
   { id: 'coxa-anterior', re: x('Sartorius_muscle') },
   { id: 'coxa-medial', re: x('Gracilis_muscle') },
   { id: 'coxa-medial', re: x('Adductor_(brevis|longus|magnus)|\\(Adductor_minimus\\)|Pectineus_muscle') },
-  { id: 'coxa-anterior', re: x('(Rectus_femoris|Vastus_intermedius|Vastus_lateralis|Vastus_medialis)_muscle') },
+  { id: 'coxa-anterior', re: x('(Rectus_femoris|Vastus_intermedius|Vastus_lateralis|Vastus_medialis)_muscle|Quadriceps_tendon|Patellar_ligament|Articularis_genus_muscle') },
   { id: 'coxa-posterior', re: x('(Long|Short)_head_of_biceps_femoris') },
   { id: 'coxa-posterior', re: x('Semitendinosus_muscle') },
   { id: 'coxa-posterior', re: x('Semimembranosus_muscle') },
@@ -195,7 +195,8 @@ export const HEART_GROUPS = [ // CardioVascular41.fbx
 ];
 
 export const NERVE_GROUPS = [
-  { id: 'nervo-espinal', re: /white_matter_of_spinal_cord|horn_of_spinal_cord|spinal_dura|cauda_equina|root_of_spinal_nerve|spinal_ganglion/i },
+  { id: 'nervo-espinal', re: /white_matter_of_spinal_cord|horn_of_spinal_cord|spinal_dura|cauda_equina|root_of_spinal_nerve|spinal_ganglion|conus_medullaris|filum_terminale|spinal_arachnoid|spinal_pia/i },
+  { id: 'ramos-posteriores', re: /posterior_rami_of_spinal_nerves|greater_occipital_nerve/i },
   { id: 'nucleos-nervos-cranianos', re: /nucleus_of_\w+_nerve|salivatory_nucleus|cochlear_nucleus/i },
   { id: 'nervos-cranianos', re: /_\((I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\)/i },
   { id: 'ramos-trigemeo', re: /division_of_mandibular_nerve|buccal_nerve|lingual_nerve|alveolar_nerve|mental_nerve|nerve_to_mylohyoid|root_of_trigeminal|maxillary_nerve|ophthalmic_nerve/i },
@@ -217,9 +218,9 @@ export const NERVE_GROUPS = [
   { id: 'nervo-isquiatico', re: /sciatic_nerve/i },
   { id: 'nervo-fibular', re: /fibular_nerve|dorsal_cutaneous_nerve_of_foot/i },
   { id: 'nervo-tibial', re: /tibial_nerve|plantar_nerve|sural/i },
-  { id: 'plexo-sacral', re: /gluteal_nerve|pudendal_nerve|posterior_femoral_cutaneous|quadratus_femoris_muscle|piriformis_muscle/i },
-  { id: 'nervos-intercostais', re: /intercostal_nerves|subcostal_nerve/i },
-  { id: 'tronco-simpatico', re: /sympathetic/i },
+  { id: 'plexo-sacral', re: /lumbosacral_trunk|coccygeal_nerve|gluteal_nerve|pudendal_nerve|posterior_femoral_cutaneous|quadratus_femoris_muscle|piriformis_muscle/i },
+  { id: 'nervos-intercostais', re: /intercostal_nerve|subcostal_nerve/i },
+  { id: 'tronco-simpatico', re: /sympathetic|splanchnic_nerve|cardiac_plexus|coeliac_plexus|hypogastric/i },
 ];
 
 // Músculos da cabeça e do pescoço (MuscularSystem100.fbx) — os do corpo já vêm do BodyParts3D
