@@ -1,0 +1,32 @@
+{
+  "a-anterior-division-of-internal-iliac-artery": {
+    "de": "Tronco anterior da artéria ilíaca interna",
+    "para": "Divisão anterior da artéria ilíaca interna",
+    "motivo": "Netter usa \"divisão anterior\""
+  },
+  "a-posterior-division-of-internal-iliac-artery": {
+    "de": "Tronco posterior da artéria ilíaca interna",
+    "para": "Divisão posterior da artéria ilíaca interna",
+    "motivo": "Netter usa \"divisão posterior\""
+  },
+  "n-medial-sural-cutaneous-nerve": {
+    "de": "Nervo cutâneo medial da sura",
+    "para": "Nervo cutâneo sural medial",
+    "motivo": "Forma usada nas pranchas do Netter"
+  },
+  "n-spinal-ganglion": {
+    "de": "Gânglio sensitivo de nervo espinal",
+    "para": "Gânglio sensitivo do nervo espinal",
+    "motivo": "Forma padrão no Netter (do nervo)"
+  },
+  "Soleal_line": {
+    "de": "Linha do músculo sóleo",
+    "para": "Linha para o músculo sóleo",
+    "motivo": "Forma do Netter (como tuberosidade para o deltoide)"
+  },
+  "Fossa_for_lacrimal_gland": {
+    "de": "Fossa da glândula lacrimal",
+    "para": "Fossa para a glândula lacrimal",
+    "motivo": "Forma usada no Netter"
+  }
+}

@@ -22,6 +22,10 @@ for (const [layer, system] of [['arterias', 'arterias'], ['veias', 'veias'], ['m
     extra[it.id] = [system, t[0], t[1], t[2], it.group];
   }
 }
+// correções de nome conferidas no Netter (name-fixes.json: { id: { para } })
+const fixes = await fetch('name-fixes.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+let nFix = 0; for (const [id, f] of Object.entries(fixes)) if (extra[id] && f.para) { extra[id][1] = f.para; nFix++; }
+log(`correções de nome aplicadas: ${nFix}`);
 log(`estruturas: ${Object.keys(extra).length} | sem tradução: ${missing.length} ${missing.join(', ')} | descartadas (nome vazio): ${empty.join(', ')}`);
 await fetch('../models/parts-extra.json', { method: 'PUT', body: JSON.stringify(extra) });
 log('parts-extra.json salvo');

@@ -18,6 +18,10 @@ const GROUP = /^(bones_of|skeleton|cranium$|teeth$|ribs?$|true_ribs|false_ribs|f
 let dropped = 0;
 for (const [k, v] of Object.entries(info)) if (v[0] && (MUSCLE_MARK.test(k) || GROUP.test(k))) { info[k] = [null, ...v.slice(1)]; dropped++; }
 log(`descartados (inserção muscular / grupo): ${dropped}`);
+// correções de nome conferidas no Netter (name-fixes.json: { chave: { para } })
+const fixes = await fetch('name-fixes.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+let nFix = 0; for (const [k, f] of Object.entries(fixes)) if (info[k] && f.para) { info[k] = [info[k][0], f.para, ...info[k].slice(2)]; nFix++; }
+log(`correções de nome aplicadas: ${nFix}`);
 const pos = await (await fetch('../models/landmarks.json')).json();
 const used = new Set(Object.values(pos).flat().map((x) => x.key));
 const missing = [...used].filter((k) => !info[k]);
