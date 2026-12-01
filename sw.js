@@ -1,6 +1,6 @@
 // Service worker: guarda o app no aparelho para abrir rápido e funcionar offline.
-const CACHE = 'anatomia-3d-v7';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'anatomy.js', 'muscle-look.js', 'landmarks.js', 'organ-look.js', 'manifest.webmanifest', 'icon.svg'];
+const CACHE = 'anatomia-3d-v8';
+const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'anatomy.js', 'muscle-look.js', 'landmarks.js', 'organ-look.js', 'pecas.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

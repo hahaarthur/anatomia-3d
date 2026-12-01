@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>casar desenho e foto</title>
+<style>body{margin:0;background:#fff;font:12px monospace}#w{position:relative;display:inline-block}#w canvas{display:block}#o{position:absolute;left:0;top:0;mix-blend-mode:multiply;opacity:.75}</style></head>
+<body><div id="w"><canvas id="p"></canvas><canvas id="o"></canvas></div><pre id="log"></pre>
+<script type="module">
+import { casar } from './pecas-casar.js';
+function render(ph, dr, T) {
+  const W = 560, H = Math.round(W * ph.naturalHeight / ph.naturalWidth);
+  for (const c of [p, o]) { c.width = W; c.height = H; }
+  p.getContext('2d').drawImage(ph, 0, 0, W, H);
+  const x = o.getContext('2d'); x.clearRect(0, 0, W, H);
+  x.setTransform(T.ax * W, 0, 0, T.ay * H, T.bx * W, T.by * H); x.drawImage(dr, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0);
+}
+window.casar = (id) => casar(id, true, render);
+const id = new URLSearchParams(location.search).get('id');
+if (id) casar(id, true, render).then((T) => { log.textContent = JSON.stringify(T); window.T = T; });
+</script></body></html>

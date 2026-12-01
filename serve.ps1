@@ -4,7 +4,7 @@ $root = $PSScriptRoot
 $types = @{
   '.html' = 'text/html; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'; '.css' = 'text/css; charset=utf-8'
   '.svg' = 'image/svg+xml'; '.json' = 'application/json'; '.webmanifest' = 'application/manifest+json'
-  '.png' = 'image/png'; '.glb' = 'model/gltf-binary'
+  '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.webp' = 'image/webp'; '.glb' = 'model/gltf-binary'
 }
 $listener = [System.Net.HttpListener]::new()
 $listener.Prefixes.Add("http://localhost:$Port/")
@@ -18,7 +18,7 @@ while ($listener.IsListening) {
   $res = $ctx.Response
   # Só para desenvolvimento local: a página _dev/convert.html salva os modelos gerados (models/*.glb, _dev/*.json)
   if ($ctx.Request.HttpMethod -eq 'PUT') {
-    if ($file.StartsWith($root) -and ($path -match '^models/[\w-]+\.(glb|json)$' -or $path -match '^_dev/[\w-]+\.json$')) {
+    if ($file.StartsWith($root) -and ($path -match '^models/[\w-]+\.(glb|json)$' -or $path -match '^_dev/[\w-]+\.json$' -or $path -match '^pecas/[\w.-]+\.(jpg|webp|png|json)$')) {
       $fs = [IO.File]::Create($file); $ctx.Request.InputStream.CopyTo($fs); $fs.Close()
       $res.StatusCode = 201
     } else { $res.StatusCode = 403 }

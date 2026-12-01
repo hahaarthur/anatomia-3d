@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>algarismos</title>
+<style>body{margin:0;background:#fff;font:bold 14px sans-serif}.row{display:flex;align-items:center;gap:3px;border-bottom:1px solid #ccc;padding:2px}.row b{width:34px;color:#c00}canvas{image-rendering:pixelated}</style></head>
+<body><div id="out"></div>
+<script type="module">
+// Ferramenta de desenvolvimento: agrupa os algarismos de todos os desenhos (k-médias) para rotular cada grupo uma vez.
+import { lideres } from './pecas-lideres.js';
+import IDS from './pecas-ids.js';
+const all = [];
+for (const id of IDS) {
+  const img = new Image(); img.src = `bassett/${id}-desenho.jpg`; await img.decode();
+  const R = lideres(img);
+  R.labels.forEach((l, li) => l.glyphs.forEach((g, gi) => all.push({ id, li, gi, img, ...g })));
+}
+const K = +(new URLSearchParams(location.search).get('k') || 18);
+const feat = (g) => [...g.bits, g.ar * 3];
+const dist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += (a[i] - b[i]) ** 2; return s; };
+// k-médias++ simples
+const F = all.map(feat), C = [F[0]];
+while (C.length < K) { const d = F.map((f) => Math.min(...C.map((c) => dist(f, c)))); let r = Math.random() * d.reduce((a, b) => a + b), i = 0; while ((r -= d[i]) > 0) i++; C.push(F[i].slice()); }
+let asg = [];
+for (let it = 0; it < 30; it++) {
+  asg = F.map((f) => { let b = 0; for (let k = 1; k < K; k++) if (dist(f, C[k]) < dist(f, C[b])) b = k; return b; });
+  for (let k = 0; k < K; k++) { const m = F.filter((_, i) => asg[i] === k); if (m.length) C[k] = m[0].map((_, j) => m.reduce((s, f) => s + f[j], 0) / m.length); }
+}
+window.CENTERS = C; window.ALL = all; window.ASG = asg;
+for (let k = 0; k < K; k++) {
+  const row = document.createElement('div'); row.className = 'row'; row.innerHTML = `<b>${k}</b><span>${asg.filter((a) => a === k).length}</span>`;
+  all.filter((_, i) => asg[i] === k).slice(0, 26).forEach((g) => {
+    const [x0, y0, x1, y1] = g.box, cv = document.createElement('canvas'); cv.width = (x1 - x0 + 3) * 3; cv.height = (y1 - y0 + 3) * 3;
+    const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(g.img, x0 - 1, y0 - 1, x1 - x0 + 3, y1 - y0 + 3, 0, 0, cv.width, cv.height); row.append(cv);
+  });
+  out.append(row);
+}
+window.done = true;
+</script></body></html>

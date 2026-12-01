@@ -1,0 +1,2707 @@
+{
+ "35-4": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Osteology",
+  "sub": "Skull, anterior view",
+  "itens": [
+   "Frontal bone (squamous part)",
+   "Superciliary arch",
+   "Supraorbital foramen",
+   "Temporal fossa",
+   "Orbital surface of frontal bone",
+   "Frontomaxillary suture",
+   "Frontal process of maxilla",
+   "Nasomaxillary suture",
+   "Orbital surface of maxilla",
+   "Middle nasal concha",
+   "Infraorbital foramen",
+   "Bony nasal septum",
+   "Inferior nasal concha",
+   "Neck of condylar process of mandible",
+   "Coronoid process of mandible",
+   "Mastoid process",
+   "Canine",
+   "Angle of mandible",
+   "Mental foramen",
+   "Nasofrontal suture & Nasal bone",
+   "Frontal incisura",
+   "Zygomaticofrontal suture",
+   "Superior orbital fissure",
+   "Optic foramen",
+   "Orbital surface of the greater wing of the sphenoid and Sphenozygomatic suture",
+   "Inferior orbital fissure",
+   "Zygomatic bone",
+   "Zygomaticomaxillary suture & Zygomatic process of maxilla",
+   "Anterior nasal spine",
+   "Styloid process (temporal bone)",
+   "Intermaxillary suture",
+   "Ramus of mandible",
+   "Body of mandible",
+   "Mental protuberance"
+  ],
+  "T": null,
+  "foto": [
+   2117,
+   1848
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "36-5": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Osteology",
+  "sub": "Interior of base of skull",
+  "itens": [
+   "Crista gall & lamina cribrosa ethmoid bone",
+   "Orbital part of frontal bone & sphenofrontal suture",
+   "Lesser wing sphenoid bone",
+   "Greater wing sphenoid bone",
+   "Sphenosquamous suture",
+   "Temporal bone (squamous part)",
+   "Carotid canal & foramen lacerum",
+   "Petrosquamous fissure",
+   "Petrosal part of temporal bone",
+   "Squamous suture",
+   "Occipitomastoid suture",
+   "Mastoid part of temporal bone",
+   "Occipital bone (squamous part)",
+   "Parietal bone",
+   "Lambdoidal suture",
+   "Foramen magnum",
+   "Internal occipital crest (cruciate eminence)",
+   "Anterior cranial fossa",
+   "Optic foramen & anterior clinoid process",
+   "Sella turcica & posterior clinoid process",
+   "Foramen ovale",
+   "Foramen spinosum",
+   "Middle cranial fossa",
+   "Clivus",
+   "Condyloid canal",
+   "Posterior cranial fossa",
+   "Intersutural bone"
+  ],
+  "T": null,
+  "foto": [
+   1981,
+   1833
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "4-4": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Exploration of the brain from its basal aspect",
+  "sub": "Arteries of basal surface of brain",
+  "itens": [
+   "Anterior communicating artery",
+   "Anterior cerebral artery",
+   "Middle cerebral artery",
+   "Internal carotid artery (cut across)",
+   "Choroidal artery (anterior)",
+   "Posterior communicating artery",
+   "Posterior cerebral artery",
+   "Superior cerebellar artery (double on right, single vessel on left)",
+   "Branch to pons from basilar artery",
+   "Basilar artery",
+   "Anterior inferior cerebellar artery",
+   "Vertebral artery",
+   "Anterior spinal artery",
+   "Olfactory tract left",
+   "Straight gyrus",
+   "Optic chiasm and optic tract",
+   "Infundibulum and infundibular recess third ventricle",
+   "Tuber cinereum",
+   "Uncus",
+   "Mamillary body",
+   "Fissura collateralis",
+   "Oculomotor nerve (III)",
+   "Arachnoid (in situ)",
+   "Cerebral peduncle",
+   "Trochlear nerve (IV)",
+   "Fusiform gyrus",
+   "Trigeminal nerve (V)",
+   "Pons",
+   "Abducens nerve (VI)",
+   "Facial nerve (VII)",
+   "Middle cerebellar peduncle",
+   "Vestibulocochlear nerve (VIII)",
+   "Flocculus",
+   "Medulla oblongata",
+   "Glossopharyngeal nerves (IX) and vagus (X); Choroid plexus fourth ventricle"
+  ],
+  "T": null,
+  "foto": [
+   1791,
+   1664
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "13-1": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Exploration of the brain from its lateral aspect",
+  "sub": "General lateral view of brain",
+  "itens": [
+   "Central sulcus (of Rolando)",
+   "Postcentral gyrus",
+   "Superior frontal sulcus",
+   "Precentral gyrus",
+   "Artery of central sulcus (branch middle cerebral artery)",
+   "Precentral sulcus (inferior part)",
+   "Inferior frontal sulcus",
+   "Superior frontal gyrus",
+   "Medial frontal gyrus",
+   "Inferior frontal gyrus",
+   "Frontal pole",
+   "Artery of precentral sulcus (branch middle cerebral artery)",
+   "Anterior ascending branch of lateral cerebral fissure and triangular part of inferior frontal gyrus",
+   "Anterior horizontal branch lateral cerebral fissure and orbital part inferior frontal gyri",
+   "Operculum of inferior frontal gyrus",
+   "Orbital gyrus",
+   "Olfactory bulb",
+   "Posterior branch of lateral cerebral fissure, middle cerebral vein and superior temporal gyrus",
+   "Temporal pole",
+   "Superior temporal sulcus and medial temporal gyrus",
+   "Temporal branches of middle cerebral artery",
+   "Middle temporal sulcus and inferior temporal gyrus",
+   "Basilar artery",
+   "Medulla oblongata",
+   "Superior cerebral veins",
+   "Superior parietal lobule",
+   "Inferior parietal lobule",
+   "Interparietal sulcus",
+   "Postcentral sulcus",
+   "Supramarginal gyrus (lower part of inferior parietal lobule)",
+   "Great anastomotic vein (of Trolard)",
+   "Angular gyrus (lower part of inferior parietal lobule)",
+   "Posterior parietal artery (branch middle cerebral artery)",
+   "Lateral occipital gyri",
+   "Small anastomotic vein (of Labbé)",
+   "Occipital pole",
+   "Inferior cerebral veins (lateral occipital veins)",
+   "Superior cerebellar vein",
+   "Transverse fissure",
+   "Pons",
+   "Cerebellar hemisphere",
+   "Posterior inferior cerebellar artery",
+   "Cerebellar tonsil",
+   "Vertebral artery",
+   "Spinal medulla"
+  ],
+  "T": null,
+  "foto": [
+   2268,
+   1746
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "15-6": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Exploration of the brain from the medial aspect",
+  "sub": "Median sagittal section",
+  "itens": [
+   "Superior frontal gyrus",
+   "Anterior medial frontal arteries",
+   "Cingulate sulcus (callosomarginal artery lies within this sulcus)",
+   "Cingulate gyrus",
+   "Pericallosal artery",
+   "Frontopolar artery",
+   "Frontal pole",
+   "Genu corpus callosum",
+   "Septum pellucidum and cavit of septum pellucidum",
+   "Orbital artery",
+   "Anterior communicating artery (cut off)",
+   "Optic chiasm",
+   "Internal carotid artery",
+   "Uncus (hippocampal gyrus)",
+   "Cerebral aqueduct",
+   "Pons",
+   "Basilar artery",
+   "Fourth ventricle",
+   "Vertebral artery left (cut off)",
+   "Medulla oblongata",
+   "Central canal",
+   "Central sulcus (of Rolando)",
+   "Paracentral lobule",
+   "Middle medial frontal arteries",
+   "Marginal part cingulate sulcus",
+   "Posterior medial frontal artery",
+   "Fornix (body)",
+   "Subparietal sulcus",
+   "Thalamus, massa intermedia and pineal body",
+   "Precuneus",
+   "Parieto-occipital fissure",
+   "Branch of posterior cerebral artery in calcarine fissure",
+   "Cuneus",
+   "Occipital pole",
+   "Lingual gyrus",
+   "Transverse fissure",
+   "Cerebellum",
+   "Posterior inferior cerebellar artery",
+   "Cerebellar tonsil"
+  ],
+  "T": null,
+  "foto": [
+   2499,
+   1587
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "49-1": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "General orientation views of dissection",
+  "sub": "Superficial structures of head and neck; lateral view",
+  "itens": [
+   "Parietal branch superficial temporal artery",
+   "Branch of supraorbital nerve",
+   "Frontalis muscle",
+   "Branch frontal superficial temporal artery",
+   "Anterior auricular muscle",
+   "Zygomaticotemporal branch zygomatic nerve",
+   "Orbicularis oculi muscle",
+   "Zygomatico-orbital artery",
+   "Zygomatic branches facial nerve",
+   "Angular head levator labii superioris muscle",
+   "Accessory parotid gland",
+   "Buccal branch facial nerve",
+   "Infraorbital head levator labii superioris muscle",
+   "Zygomaticus muscle",
+   "External maxillary artery",
+   "Risorius muscle",
+   "Orbicularis oris muscle",
+   "Depressor anguli oris muscle",
+   "Depressor labii inferioris muscle",
+   "Mentalis muscle",
+   "Platysma",
+   "Galea aponeurotica",
+   "Occipital artery",
+   "Greater occipital nerve",
+   "Occipital muscle",
+   "Upper pointer: Auricularis superior muscle Lower pointer: Superficial temporal branches of auriculotemporal nerve",
+   "Lesser occipital nerve",
+   "Posterior auricular muscle",
+   "Posterior auricular lymph nodes",
+   "Parotid fascia",
+   "Sterniocleidomastoid muscle (covered by superficial fascia)",
+   "Branches lesser occipital nerve",
+   "Branches of greater auricular nerve",
+   "Greater auricular it",
+   "Posterior cervical triangle",
+   "Trapezius muscle (covered by superficial fascia)",
+   "External jugular vein",
+   "Acromion",
+   "Deltoid muscle"
+  ],
+  "T": null,
+  "foto": [
+   1891,
+   1824
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "49-3": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "General orientation views of dissection",
+  "sub": "Parotid gland; distribution of facial nerve, lateral view",
+  "itens": [
+   "Temporal fascia",
+   "Auriculotemporal nerve",
+   "Temporal branches of facial nerve",
+   "Orbicularis oculi muscle (partially removed)",
+   "Zygomatic branches of facial nerve",
+   "Zygomaticus muscle (cut across and reflected superiorly)",
+   "Infraorbital branches of facial nerve",
+   "Levator labii superioris muscle",
+   "Buccal branches of facial nerve",
+   "Anterior facial vein",
+   "External maxillary artery",
+   "Marginal mandibular branches of facial nerve",
+   "Platysma (cut across and reflected)",
+   "Mentalis muscle",
+   "Fascia enclosing submandibular gland",
+   "Branch colli facial nerve",
+   "Occipitalis muscle",
+   "Posterior auricular muscle",
+   "Lesser occipital nerve",
+   "Parotid gland",
+   "Greater auricular nerve",
+   "Masseter muscle",
+   "Sternocleidomastoid muscle",
+   "Accessory nerve (branch to trapezius muscle)",
+   "Cutaneus colli nerve",
+   "External jugular vein",
+   "Superficial cervical lymph glands"
+  ],
+  "T": null,
+  "foto": [
+   1976,
+   1860
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "50-1": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "General orientation views of dissection",
+  "sub": "Midsagittal section of head and neck, right lateral view",
+  "itens": [
+   "Scalp",
+   "Calvaria",
+   "Upper pointer: Falx cerebri Lower pointer: Superior sagittal sinus",
+   "Right pointer: Great cerebal vein Left pointer: Straight sinus",
+   "Upper pointer: Mesencephalon Lower pointer: Cerebral aqueduct",
+   "Confluence of the sinuses",
+   "Upper pointer: Fourth ventricle Lower pointer: Pons",
+   "Cerebellum",
+   "Medulla oblongata",
+   "Margins of foramen magnum",
+   "Cerebellomedullary cistern (cisterna magna)",
+   "Posterior arch atlas",
+   "Upper pointer: Anterior arch atlas Lower pointer: Dens axis",
+   "Spinous process axis",
+   "Intervertebral disc",
+   "Spinal cord",
+   "Laryngeal part of pharynx",
+   "Left pointer: Fornix Right pointer: Corpus callosum",
+   "Upper pointer: Third ventricle Lower pointer: Interpeduncular cistern",
+   "Upper pointer: Optic chiasm Lower pointer: Hypophysis",
+   "Frontal sinus",
+   "Sphenoid sinus",
+   "Nasal cavity",
+   "Nasal septum (partially cut away)",
+   "Upper pointer: Bony auditory tube Lower pointer: Nasal part pharynx",
+   "Hard palate",
+   "Upper pointer: Oral cavity Lower pointer: Soft palate",
+   "Tongue",
+   "Oral part pharynx",
+   "Mandible",
+   "Geniohyoid muscle",
+   "Hyoid bone",
+   "Epiglottis",
+   "Larynx (plica vocalis)",
+   "Trachea"
+  ],
+  "T": null,
+  "foto": [
+   1749,
+   1810
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "50-2": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Floor of cranial cavity",
+  "sub": "Cranial fossae and sites of exit of cranial nerves, posterior view",
+  "itens": [
+   "Upper pointer: Olfactory tract Lower pointer: Optic nerve (II)",
+   "Sella turcica",
+   "Left pointer: Venous sinus (unnamed) Middle pointer: Trochlear nerve (IV) Right pointer: Oculomotor nerve (III)",
+   "Upper pointer: Trigeminal nerve (V) Lower pointer: Superior petrosal sinus",
+   "Upper pointer: Facial nerve (VII) (intermediate nerve lies just below pointer) Lower pointer: Acoustic nerve (VllI)",
+   "Glossopharyngeal nerve (IX)",
+   "Vagus nerve (X)",
+   "Accessory nerve (XI)",
+   "Transverse sinus (sigmoid part)",
+   "Vertebral artery",
+   "Occipital artery (retracted laterally)",
+   "Dorsal root cervical nerve II",
+   "Anterior cranial fossa",
+   "Lesser wing sphenoid bone (covered by dura mater)",
+   "Upper pointer: Middle meningeal artery Lower pointer: Middle cranial fossa",
+   "Basilar venous plexus (connecting inferiorly with inferior petrosal sinus)",
+   "Abducens nerve (VI)",
+   "Posterior cranial fossa",
+   "Hypoglossal nerve (Xll)",
+   "Posterior meningeal artery",
+   "Spinal cord",
+   "Arch of axis"
+  ],
+  "T": null,
+  "foto": [
+   2469,
+   1973
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "54-1": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Dissection of right orbit from a superior approach",
+  "sub": "General relations of structures within orbit; orbital fascia",
+  "itens": [
+   "Frontal sinus (opened)",
+   "Position of superior oblique muscle",
+   "Branch of frontal nerve which communicates with infratrochlear nerve",
+   "Fascia of superior oblique muscle",
+   "Ophthalmic artery",
+   "Olfactory nerve (I)",
+   "Infratrochlear nerve",
+   "Superior ophthalmic vein",
+   "Olfactory bulb",
+   "Anterior ethmoidal nerve",
+   "Ethmoidal air cell (medial)",
+   "Superior oblique muscle",
+   "Upper pointer: Posterior ethmoidal artery Lower pointer: Ethmoidal cell (posterior)",
+   "Trochlear nerve (IV)",
+   "Roof of optic canal (upper root of lesser wing of sphenoid bone",
+   "Dura mater and optic nerve (II)",
+   "Anterior clinoid process",
+   "Supratrochlear nerve",
+   "Frontal nerve (supraorbital and frontal branches not separated)",
+   "Fascia of levator palpebrae superioris muscle",
+   "Levator palpebrae superioris muscle",
+   "Fascia of superior rectus muscle",
+   "Periorbita",
+   "Superior rectus muscle",
+   "Lacrimal nerve, artery, and vein",
+   "Temporalis muscle",
+   "Superior ophthalmic vein",
+   "Frontal nerve"
+  ],
+  "T": null,
+  "foto": [
+   2184,
+   1955
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "62-6": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Ear ossicles",
+  "sub": "Right ossicles articulated, lateral view",
+  "itens": [
+   "Malleus",
+   "Incus",
+   "Stapes",
+   "Incus-malleolar articulation",
+   "Body incus",
+   "Short crus incus",
+   "Long crus of incus",
+   "Lenticular process of incus (forming, together with the stapes, the Incus-stapes articulation)",
+   "Capitulum of stapes",
+   "Posterior crus of stapes",
+   "Capitulum of malleus",
+   "Neck of malleus",
+   "Anterior process of malleus",
+   "Lateral process of malleus",
+   "Manubrium of malleus",
+   "Anterior crus of stapes",
+   "Base of stapes"
+  ],
+  "T": null,
+  "foto": [
+   946,
+   823
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "72-7": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Dissection of anterior and lateral regions of neck",
+  "sub": "Right posterior cervical triangle; external jugular vein; supraclavicular nerves, anterolateral view",
+  "itens": [
+   "Great auricular nerve",
+   "Fascia colli (external layer)",
+   "External jugular vein (enlargement below pointer caused by valve sinuses within vein)",
+   "Posterior cervical triangle",
+   "Posterior supraclavicular nerve",
+   "Trapezius muscle",
+   "Medial supraclavicular nerve",
+   "Deltoid muscle",
+   "Anterior supraclavicular nerves",
+   "Deltoid-pectoral trigonum",
+   "Platysma (cut across below mandible)",
+   "Cutaneous nerve filaments",
+   "Cutaneus colli muscle (lower pointer indicates a long terminal branch, present bilaterally, which turned sharply and descended along the sternocleidomastoid muscle to the skin over the sternum)",
+   "Fascia colli (middle layer over infrahyoid muscles in anterior cervical triangle)",
+   "Sternocleidomastoid muscle",
+   "Anterior jugular vein",
+   "Clavicula",
+   "Clavicular part of pectoralis major muscle",
+   "[Legend above restored translation from Latin]"
+  ],
+  "T": null,
+  "foto": [
+   2568,
+   1938
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "75-3": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Dissection of anterior and lateral regions of neck",
+  "sub": "Thyroid and parathyroid glands, posterior view",
+  "itens": [
+   "Pyramidal lobe",
+   "Posterior branch superior thyroid artery",
+   "Left lobe",
+   "Superior parathyroid gland left",
+   "Inferior parathyroid gland left",
+   "Middle thyroid vein",
+   "Inferior thyroid artery left",
+   "Inferior thyroid vein left",
+   "Superior thyroid vein right",
+   "Posterior branch superior thyroid artery",
+   "Anterior branch superior thyroid artery",
+   "Right lobe",
+   "Isthmus",
+   "Inferior thyroid artery right",
+   "Artery to inferior parathyroid gland right",
+   "Inferior parathyroid gland right",
+   "Inferior thyroid vein right"
+  ],
+  "T": null,
+  "foto": [
+   1885,
+   1916
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "77-2": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Dissection of anterior and lateral regions of neck",
+  "sub": "Larynx, left lateral view",
+  "itens": [
+   "Anterior belly digastric muscle",
+   "Body hyoid bone (covered by fibrous tissue)",
+   "Thyrohyoid muscle (reflected)",
+   "Anterior jugular vein",
+   "Thyroid cartilage",
+   "Fibers of origin of thyrohyoid muscle",
+   "Cricothyroid branch superior thyroid artery",
+   "Prelaryngeal lymph node",
+   "Cricothyroid muscle",
+   "Upper pointer: Tendinous arch for origin of inferior pharyngeal constrictor muscle Lower pointer: Cricoid cartilage",
+   "Tracheal cartilage",
+   "Hypoglossal nerve (XII)",
+   "Superior laryngeal artery (originates from external carotid artery)",
+   "Internal branch of superior laryngeal nerve",
+   "Thyrohyoid branch hypoglossal nerve",
+   "External carotid artery",
+   "Thyrohyoid membrane",
+   "Upper pointer: Superior thyroid artery Lower pointer: External branch of superior laryngeal nerve",
+   "Internal jugular vein",
+   "Descending branch hypoglossal nerve",
+   "Inferior pharyngeal constrictor muscle",
+   "Sternothyroid muscle (cut across)",
+   "Anterior branch superior thyroid artery",
+   "Upper pointer: Esophageal branch inferior thyroid artery Lower pointer: Glandular branch inferior thyroid artery",
+   "Upper pointer: Inferior pharyngeal constrictor muscle Lower pointer: Inferior laryngeal nerve"
+  ],
+  "T": null,
+  "foto": [
+   2017,
+   1948
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "84-3": {
+  "regiao": "cabeca-pescoco",
+  "titulo": "Hyoid bone and framework of larynx",
+  "sub": "Anterior view",
+  "itens": [
+   "Epiglottic cartilage",
+   "Upper pointer: Lesser horn hyoid bone Lower pointer: Joint capsule between minor and major horn",
+   "Greater horn hyoid bone",
+   "Superior horn thyroid cartilage",
+   "Superior thyroid incisure",
+   "Lamina right thyroid cartilage",
+   "Inferior horn thyroid cartilage",
+   "Cricothyroid joint capsule",
+   "Cricotracheal ligament",
+   "Tracheal cartilage",
+   "Body hyoid bone",
+   "Triticeal cartilage (within lateral thyrohyoid ligament)",
+   "Middle hyothyroid ligament",
+   "Superior thyroid tubercle",
+   "Oblique line thyroid cartilage",
+   "Inferior thyroid tubercle",
+   "Middle cricothyroid ligament",
+   "Anterior cricothyroid ligament",
+   "Upper pointer: Conus elasticus Lower pointer: Arch of cricoid cartilage",
+   "Annular ligament of trachea"
+  ],
+  "T": null,
+  "foto": [
+   1486,
+   1816
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "89-2": {
+  "regiao": "membro-superior",
+  "titulo": "Pectoral region and axilla",
+  "sub": "Right pectoralis major and deltoid muscles, anterior view",
+  "itens": [
+   "Acromion",
+   "Deltoid muscle",
+   "Biceps brachii muscle (upper pointer, short head; lower pointer, long head)",
+   "Serratus anterior muscle",
+   "Clavicle",
+   "Sternocleidomastoid muscle",
+   "Clavicular part pectoralis major muscle",
+   "Sternocostal part pectoralis major muscle",
+   "Sternalis muscle",
+   "Sternum"
+  ],
+  "T": null,
+  "foto": [
+   2682,
+   1902
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "91-4": {
+  "regiao": "membro-superior",
+  "titulo": "Pectoral region and axilla",
+  "sub": "Left axilla (continued); brachial plexus and axillary artery",
+  "itens": [
+   "Internal jugular vein",
+   "Anterior scalene muscle",
+   "Jugular trunk",
+   "Subclavian artery",
+   "Phrenic nerve",
+   "Subclavian vein (cut off)",
+   "Subscapularis muscle",
+   "Rib II",
+   "Long thoracic nerve",
+   "Serratus anterior muscle",
+   "Upper pointer: Cervical nerve V Lower pointer: Cervical nerve VI",
+   "Cervical nerve VII",
+   "Cervical nerve VIII",
+   "Suprascapular nerve",
+   "Transverse scapular artery",
+   "Lateral cord of brachial plexus",
+   "Branch axillary artery (to subscapularis muscle)",
+   "Coracoid process of scapula",
+   "Axillary nerve",
+   "Musculocutaneous nerve",
+   "Upper pointer: Coracobrachialis muscle Lower pointer: Anterior circumflex artery of humerus",
+   "Posterior circumflex artery of humerus",
+   "Axillary artery (note anomalous bifurcation a short distance distal to pointer. The lateral branch continues as the radial artery, the medial branch as the brachial artery)",
+   "Radial nerve",
+   "Thoracodorsal nerve",
+   "Median nerve",
+   "Biceps brachii muscle",
+   "Ulnar nerve",
+   "Middle antibrachial cutaneous nerve",
+   "Thoracodorsal artery",
+   "Teres major muscle",
+   "Latissimus dorsi muscle"
+  ],
+  "T": null,
+  "foto": [
+   2098,
+   1941
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "92-7": {
+  "regiao": "membro-superior",
+  "titulo": "Shoulder",
+  "sub": "Muscles of right scapular region, posterior view",
+  "itens": [
+   "Trapezius muscle",
+   "Cutaneous branch of posterior branch thoracic nerve II",
+   "Infraspinatus fascia",
+   "Vertebral margin of scapula",
+   "Triangle of auscultation",
+   "Posterior supraclavicular nerve",
+   "Acromion of scapula",
+   "Rete acromiale",
+   "Spine of scapula",
+   "Deltoid muscle",
+   "Intercostobrachial nerve (displaced slightly upward)",
+   "Triceps brachii muscle",
+   "Teres major muscle",
+   "Latissimus dorsi muscle"
+  ],
+  "T": null,
+  "foto": [
+   2613,
+   1945
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "93-6": {
+  "regiao": "membro-superior",
+  "titulo": "Shoulder",
+  "sub": "Supraspinatus, infraspinatus, teres minor and teres major muscles",
+  "itens": [
+   "Clavicle",
+   "Acromioclavicular ligament",
+   "Acromion of scapula",
+   "Teres minor muscle (fused with infraspinatus muscle)",
+   "Posterior circumflex artery of humerus",
+   "Muscular branch axillary nerve (to teres minor muscle)",
+   "Triceps brachii muscle (lateral head)",
+   "Circumflex artery and vein of scapula",
+   "Triceps brachii muscle (long head)",
+   "Teres major muscle",
+   "Upper pointer: Long thoracic nerve Lower pointer: Serratus anterior muscle",
+   "Levator muscle of scapula",
+   "Supraspinatus",
+   "Branch superficial cervical artery",
+   "Spine of scapula",
+   "Remnant of tendon of insertion of trapezius muscle",
+   "Vertebral margin of scapula",
+   "Infraspinatus muscle",
+   "Rhomboid major muscle (cut off)"
+  ],
+  "T": null,
+  "foto": [
+   2274,
+   1948
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "94-3": {
+  "regiao": "membro-superior",
+  "titulo": "Shoulder",
+  "sub": "Capsule and ligaments of left shoulder joint, anterior view",
+  "itens": [
+   "Superior transverse ligament of scapula",
+   "Scapular notch",
+   "Subscapularis muscle",
+   "Subscapular fossa",
+   "Joint capsule of humerus (pointer indicates position of middle glenohumeral ligament, visible internally in view 94-7)",
+   "Joint capsule of humerus (pointer indicates position of inferior glenohumeral ligament, visible internally in view 94-7)",
+   "Triceps brachii muscle (long head)",
+   "Circumflex scapular artery",
+   "Suprascapular nerve",
+   "Transverse scapular artery",
+   "Coracoclavicular ligament (cut off)",
+   "Coracoid process of scapula",
+   "Pectoralis minor muscle (tendon of insertion)",
+   "Acromial articular surface",
+   "Bursa of subscapularis muscle (translucent area of wall indicates position of a deeper bursal sac both bursae communicate with cavity of shoulder joint)",
+   "Coracobrachialis muscle and short head bicipitis brachii muscle",
+   "Coracoacromial ligament",
+   "Coracohumeral ligament",
+   "Tendon of subscapularis muscle (lower portion muscular)",
+   "Biceps brachii muscle (long head, elevated)",
+   "Body of humerus",
+   "Anterior circumflex artery of humerus",
+   "Pectoralis major muscle",
+   "Posterior circumflex artery of humerus",
+   "Teres major muscle",
+   "Latissimus dorsi muscle"
+  ],
+  "T": null,
+  "foto": [
+   2469,
+   1944
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "95-3": {
+  "regiao": "membro-superior",
+  "titulo": "Arm",
+  "sub": "Right biceps muscle. anterior view",
+  "itens": [
+   "Clavicle",
+   "Coracoacromial ligament (acromioclavicular joint)",
+   "Acromion of scapula",
+   "Supraspinatus muscle",
+   "Upper pointer: Long head of biceps brachii muscle (intracapsular part of tendon) Lower pointer: Greater tubercle of humerus",
+   "Transverse humeral ligament",
+   "Lesser tubercle of humerus",
+   "Coracobrachialis muscle",
+   "Body of humerus (covered by periosteum)",
+   "Long head biceps brachii muscle",
+   "Short head",
+   "Brachioradialis muscle",
+   "Radial nerve (superficial branch)",
+   "Tendon of insertion of biceps",
+   "Upper pointer: Median nerve Lower pointer: Radial artery",
+   "Left pointer: Transverse scapular artery Right pointer: Suprascapular nerve",
+   "Coracoid process of scapula",
+   "Vertebral margin of scapula",
+   "Subscapularis muscle",
+   "Axillary nerve",
+   "Axillary artery",
+   "Circumflex artery of scapula",
+   "Medial epicondyle of humerus",
+   "Pronator teres muscle",
+   "Bicipital aponeurosis"
+  ],
+  "T": null,
+  "foto": [
+   1282,
+   1936
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "96-7": {
+  "regiao": "membro-superior",
+  "titulo": "Volar aspect of forearm",
+  "sub": "Superficial veins and nerves in right cubital fossa, close-up view",
+  "itens": [
+   "Cephalic vein",
+   "Subcutaneous plexus of veins",
+   "Deep lamina of superficial fascia",
+   "Communication between superficial and deep veins",
+   "Median cubital vein",
+   "Lateral antebrachial cutaneous nerve",
+   "Branches of lateral antebrachial cutaneous nerve",
+   "Branch middle antebrachial cutaneous nerve",
+   "Antibrachial fascia",
+   "Median antebrachial vein",
+   "Location of cubital fossa (covered by fascia)",
+   "Anterior branch middle antebrachial cutaneous nerve",
+   "Bicipital aponeurosis",
+   "Basilic vein"
+  ],
+  "T": null,
+  "foto": [
+   2318,
+   1711
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "97-1": {
+  "regiao": "membro-superior",
+  "titulo": "Volar aspect of forearm",
+  "sub": "Superficial layer of flexor muscles, right foramen",
+  "itens": [
+   "Skin",
+   "Superficial fascia",
+   "Brachial fascia",
+   "Anterior branch middle antebrachial cutaneous nerve",
+   "Lateral antebrachial cutaneous nerve",
+   "Brachioradialis muscle",
+   "Cephalic vein",
+   "Branch middle antebrachial cutaneous nerve",
+   "Superficial branch of radial nerve",
+   "Radial artery",
+   "Branches of middle brachial cutaneous nerve",
+   "Triceps brachii muscle (medial head)",
+   "Basilic vein",
+   "Ulnar nerve",
+   "Ulnar branch of middle antebrachial cutaneous nerve",
+   "Medial epicondyle of humerus",
+   "Pronator teres muscle (covered by aponeurosis)",
+   "Olecranon",
+   "Flexor carpi radialis muscle",
+   "Flexor digitorum superficialis",
+   "Flexor carpi ulnaris muscle",
+   "Palmaris longus muscle (tendon present but muscle deficient)"
+  ],
+  "T": null,
+  "foto": [
+   2552,
+   1691
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "98-6": {
+  "regiao": "membro-superior",
+  "titulo": "Volar aspect of forearm",
+  "sub": "Flexor pollicis longus and flexor digitorum profundus muscles",
+  "itens": [
+   "Lumbrical muscles",
+   "Radial carpal eminence",
+   "Flexor carpi radialis muscle (tendon of insertion)",
+   "Radial artery",
+   "Abductor pollicis longus muscle",
+   "Brachioradialis muscle (tendon)",
+   "Extensor carpi radialis longus muscle (tendon)",
+   "Extensor carpi radialis brevis muscle (tendon)",
+   "Flexor pollicis longus muscle",
+   "Pronator teres muscle (insertion)",
+   "Ulnar artery",
+   "Anterior interosseous nerve",
+   "Supinator muscle",
+   "Ulnar artery",
+   "Radial artery",
+   "Upper pointer: Brachial artery Lower pointer: Median nerve",
+   "Muscular branch of ulnar nerve",
+   "Pronator teres muscle (ulnar head)",
+   "Anterior recurrent ulnar artery",
+   "Dorsal recurrent ulnar artery",
+   "Anastomotic branch between median and ulnar nerves",
+   "Ulnar nerve",
+   "Flexor digitorum profundus muscle (to digits III-V)",
+   "Flexor digitorum profundus muscle (to digit II)",
+   "Pronator quadratus muscle",
+   "Ulnar artery",
+   "Flexor carpi ulnaris muscle (tendon of insertion)",
+   "Ulnar carpal eminence (ligamentum carpi transversum transected)",
+   "Abductor digiti minimi muscle"
+  ],
+  "T": null,
+  "foto": [
+   2436,
+   1598
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "101-1": {
+  "regiao": "membro-superior",
+  "titulo": "Volar aspect of right hand",
+  "sub": "Superficial structures, general view",
+  "itens": [
+   "Proper palmar digital nerves of median nerve",
+   "Ligament of digital sheath III",
+   "Superficial fascia (of index finger)",
+   "Terminal digital arterial arch",
+   "Proper palmar digital nerve of median nerve (to thumb)",
+   "Anastomotic loop between branches of median and radial nerves",
+   "Superficial branch of radial nerve",
+   "Abductor pollicis brevis muscle (covered by thenar fascia)",
+   "Palmar cutaneous branch of median nerve",
+   "Palmar aponeurosis",
+   "Palmaris brevis muscle",
+   "Transverse fascicle of palmar aponeurosis",
+   "Flexor digiti minimi muscle (covered by hypothenar fascia)",
+   "Proper palmar digital nerves of ulnar nerve"
+  ],
+  "T": null,
+  "foto": [
+   2489,
+   1721
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "101-4": {
+  "regiao": "membro-superior",
+  "titulo": "Volar aspect of right hand",
+  "sub": "Superficial volar arch",
+  "itens": [
+   "Anterior radial index artery",
+   "Adductor pollicis muscle",
+   "Left pointer: Lumbrical muscle I Right pointer: Septum between palmar aponeurosis and anterior interosseous fascia",
+   "Flexor pollicis brevis muscle",
+   "Proper palmar digital nerves of median nerve",
+   "Abductor pollicis brevis muscle",
+   "Left pointer: Muscular branch of median nerve (recurrent branch) Right pointer: Common palmar digital nerve of median nerve",
+   "Superficial palmar arch",
+   "Palmar Cutaneous branch of median nerve",
+   "Transverse carpal ligament",
+   "Flexor carpi radialis muscle (tendon of insertion)",
+   "Palmaris longus muscle (tendon of insertion)",
+   "Anterior carpal ligament",
+   "Ulnar artery",
+   "Deep branch of ulnar nerve",
+   "Deep anterior branch ulnar artery",
+   "Palmaris brevis muscle (reflected medially)",
+   "Common palmar digital nerve of ulnar nerve",
+   "Proper palmar digital nerve of ulnar nerve",
+   "Opponens digiti minimi muscle",
+   "Proper palmar digital artery",
+   "Palmar aponeurosis (cut off)",
+   "Common palmar digital arteries",
+   "Transverse fascicle of palmar aponeurosis"
+  ],
+  "T": null,
+  "foto": [
+   2028,
+   1827
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "102-7": {
+  "regiao": "membro-superior",
+  "titulo": "Volar aspect of right hand",
+  "sub": "Carpal canal opened; fascia intact",
+  "itens": [
+   "Abductor pollicis brevis muscle",
+   "Flexor pollicis brevis muscle (superficial head)",
+   "Flexor pollicis brevis muscle (deep head)",
+   "Opponens pollicis muscle",
+   "Metacarpotrapezial joint capsule",
+   "Abductor pollicis longus muscle (tendon of insertion)",
+   "Extensor pollicis brevis muscle (tendon of insertion)",
+   "Superficial anterior branch radial artery",
+   "Palmar cutaneous branch of median nerve",
+   "Flexor carpi radialis muscle (tendon of insertion)",
+   "Radial artery",
+   "Median artery (large)",
+   "Flexor digitorum superficialis muscle",
+   "Fascia within carpal tunnel (including sheath of common tendon of flexor muscles)",
+   "Flexor carpi ulnaris muscle (tendon of insertion)",
+   "Ulnar artery",
+   "Transverse carpal ligament (divided)",
+   "Median nerve",
+   "Muscular branch of median nerve (recurrent branch)",
+   "Opponens digiti minimi muscle"
+  ],
+  "T": null,
+  "foto": [
+   2089,
+   1917
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "106-1": {
+  "regiao": "membro-superior",
+  "titulo": "Dorsal aspect of right forearm",
+  "sub": "Superficial layer of extensor muscles, general view",
+  "itens": [
+   "Brachial fascia",
+   "Dorsal antebrachial cutaneous nerve",
+   "Triceps brachii muscle",
+   "Olecranon",
+   "Anconeus muscle",
+   "Extensor carpi ulnaris muscle",
+   "Extensor digiti minimi muscle",
+   "Tributary of basiic vein (communicates with dorsal interosseous veins)",
+   "Common extensor digitorum muscle",
+   "Styloid process of ulna",
+   "Dorsal hand branch of ulnar nerve",
+   "Cephalic vein",
+   "Brachialis muscle",
+   "Brachioradialis muscle",
+   "Extensor carpi radialis longus muscle",
+   "Extensor carpi radialis brevis muscle",
+   "Abductor pollicis longus muscle",
+   "Extensor pollicis brevis muscle",
+   "Superficial branch of radial nerve",
+   "Dorsal carpal ligament"
+  ],
+  "T": null,
+  "foto": [
+   2365,
+   1328
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "109-3": {
+  "regiao": "membro-superior",
+  "titulo": "Dorsal aspect of hand",
+  "sub": "Extensor tendons, close-up view of right hand",
+  "itens": [
+   "Superficial branch of radial nerve",
+   "Dorsal carpal ligament (compartments for extensor tendons visible deep to ligament)",
+   "Articular branch of superficial branch of radial nerve (cut)",
+   "Dorsal fascia of the hand",
+   "Extensor pollicis longus muscle (tendon of insertion)",
+   "Branch dorsal metacarpal artery I",
+   "Dorsal metacarpal artery II",
+   "Dorsal interosseous muscle I (fascia removed)",
+   "Metacarpal II (covered by periosteum)",
+   "Extensor indicis muscle (tendon of insertion)",
+   "Junctural tendon",
+   "Dorsal digital artery",
+   "Small junctural tendon from common extensor digitorum muscle to fifth finger (frequently a distinct tendon of the extensor digitorum passes to the fifth finger)",
+   "Common extensor digitorum muscle (tendons of insertion)",
+   "Extensor digiti minimi muscle",
+   "Sheath of common extensor digitorum muscle",
+   "Abductor digiti minimi muscle",
+   "Dorsal hand branch of ulnar nerve",
+   "Position of styloid process of ulna"
+  ],
+  "T": null,
+  "foto": [
+   2325,
+   1702
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "100-2": {
+  "regiao": "membro-superior",
+  "titulo": "Elbow joint",
+  "sub": "Capsule and ligaments, anterior view of right elbow",
+  "itens": [
+   "Body of humerus",
+   "Brachialis muscle",
+   "Lateral epicondyle of humerus",
+   "Cubital joint capsule",
+   "Recurrent radial artery",
+   "Supinator muscle (deep part)",
+   "Biceps brachii muscle (tendon of Insertion)",
+   "Ulna",
+   "Dorsal recurrent ulnar artery",
+   "Brachialis muscle (insertion)",
+   "Position of trochlea of humerus (covered by articular capsule)",
+   "Branch anterior recurrent ulnar artery",
+   "Medial epicondyle of humerus",
+   "Pronator teres muscle (humeral head)",
+   "Inferior Ulnar collateral artery",
+   "Medial intermuscular septum"
+  ],
+  "T": null,
+  "foto": [
+   2330,
+   1548
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "116-3": {
+  "regiao": "torax",
+  "titulo": "Thoracic viscera in situ",
+  "sub": "Anterior view of thoracic contents, rib cage removed",
+  "itens": [
+   "Phrenic nerve",
+   "Vagus nerve",
+   "Right brachiocephalic vein (cut off)",
+   "Fascia surrounding thymus",
+   "Upper lobe right lung",
+   "Pleura (cut along costomediastinal reflections)",
+   "Middle lobe right lung",
+   "Inferior lobe right lung",
+   "Pleural fold",
+   "Xiphoid process",
+   "Sheath of rectus abdominis muscle (lamina posterior)",
+   "Linea alba",
+   "Rectus abdominis muscle",
+   "Sheath of rectus abdominis muscle (lamina anterior)",
+   "Thyroid cartilage",
+   "Left internal jugular vein",
+   "Thyroid gland",
+   "Trachea",
+   "Thymus",
+   "Upper lobe left lung",
+   "Internal thoracic artery",
+   "Pericardium (covered by mediastinal pleura)",
+   "Anterior mediastinal cavity",
+   "Costal cartilage VI",
+   "Diaphragm (covered by diaphragmatic pleura)",
+   "Pleura (cut along costodiaphragmatic reflection)"
+  ],
+  "T": null,
+  "foto": [
+   2336,
+   1848
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "117-1": {
+  "regiao": "torax",
+  "titulo": "Dissection of pericardium and heart in situ",
+  "sub": "Heart and great vessels",
+  "itens": [
+   "Middle scalene muscle",
+   "Thyrocervical trunk",
+   "Vagus nerve right",
+   "Superior cardiac branch vagus nerve",
+   "Brachiocephalic trunk",
+   "Upper pointer: Left brachiocephalic vein Lower pointer: Right internal thoracic vein (cut off)",
+   "Phrenic nerve",
+   "Superior vena cava",
+   "Pericardium (reflected)",
+   "Right auricle",
+   "Right ventricle",
+   "Pericardium",
+   "Body of sternum (cut across)",
+   "Trachea",
+   "Common carotid artery",
+   "Inferior thyroid vein (cut off)",
+   "Upper pointer: Internal thoracic vein Lower pointer: Internal thoracic artery",
+   "Thymic vein",
+   "Ascending aorta (covered by serous layer of pericardium)",
+   "Pericardiacophrenic vein",
+   "Conus arteriosus",
+   "Left ventricle",
+   "Apex of heart"
+  ],
+  "T": null,
+  "foto": [
+   2389,
+   1816
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "119-2": {
+  "regiao": "torax",
+  "titulo": "Detailed dissection of heart",
+  "sub": "Coronary arteries, anterior view",
+  "itens": [
+   "Superior vena cava",
+   "Right pulmonary artery",
+   "Right superior pulmonary vein",
+   "Right auricle",
+   "Right atrium",
+   "Right coronary artery (in coronary sulcus)",
+   "Ventricular branch of right coronary artery",
+   "Right ventricle",
+   "Ascending aorta",
+   "Pulmonary trunk",
+   "Epicardium at margin of dissected area",
+   "Epicardial fat at margin of dissected area",
+   "Anterior interventricular branch of left coronary artery",
+   "Anterior interventricular sulcus",
+   "Tributary to great cardiac vein",
+   "Left ventricle",
+   "Apex of heart"
+  ],
+  "T": null,
+  "foto": [
+   1796,
+   1620
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "121-4": {
+  "regiao": "torax",
+  "titulo": "Detailed dissection of heart",
+  "sub": "Interior of right ventricle, anterior view",
+  "itens": [
+   "Ascending aorta",
+   "Superior vena cava",
+   "Right auricle",
+   "Right atrium (opened)",
+   "Anterior cusp tricuspid valve",
+   "Right atrioventricular opening",
+   "Anterior papillary muscle",
+   "Trabeculae carnae",
+   "Posterior cusp tricuspid valve",
+   "Septal (medial) cusp of tricuspid valve",
+   "Cut edge of myocardium of right ventricle",
+   "Pulmonary trunk",
+   "Right semilunar cusp",
+   "Semilunar valves",
+   "Valve of left pulmonary trunk Anterior semilunar cusp",
+   "Conus arteriosus (cut margins retracted)",
+   "Supraventricular crest",
+   "Septal papillary muscle",
+   "Chordae tendineae",
+   "Septomarginal trabecula (moderator band)",
+   "Position of anterior interventricular sulcus",
+   "Left ventricle"
+  ],
+  "T": null,
+  "foto": [
+   2503,
+   1703
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "122-4": {
+  "regiao": "torax",
+  "titulo": "Detailed dissection of heart",
+  "sub": "Interior of right and left ventricles, anterior view",
+  "itens": [
+   "Superior vena cava",
+   "Fat in coronary sulcus (sectioned)",
+   "Flap of anterior wall of right ventricle (retracted)",
+   "Anterior cusp tricuspid valve",
+   "Right atrioventricular opening",
+   "Septal (medial) cusp of tricuspid valve",
+   "Anterior papillary muscle",
+   "Posterior cusp tricuspid valve",
+   "Right ventricle",
+   "Interventricular septum (cut through)",
+   "Pulmonary trunk",
+   "Ascending aorta (opened)",
+   "Aortic valve",
+   "Valve of pulmonary trunk",
+   "Conus arteriosus (interior)",
+   "Anterior cusp of mitral valve",
+   "Left ventricle left",
+   "Papillary muscles",
+   "Position of anterior interventricular sulcus",
+   "Left ventricle (external surface)"
+  ],
+  "T": null,
+  "foto": [
+   2451,
+   1625
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "123-1": {
+  "regiao": "torax",
+  "titulo": "Surface views of lungs",
+  "sub": "Right lung, medial aspect",
+  "itens": [
+   "Impression of azygos vein",
+   "Impression of superior vena cava",
+   "Upper lobe",
+   "Hilus of lung",
+   "Impression of medial surface of heart",
+   "Anterior margin",
+   "Middle lobe (horizontal fissure which separates upper and middle lobes, not visible at anterior margin of this specimen)",
+   "Oblique fissure",
+   "Inferior margin",
+   "Diaphragmatic surface",
+   "Base of lung",
+   "Apex of lung",
+   "Right main bronchus",
+   "Branch of right pulmonary artery",
+   "Right pulmonary veins",
+   "Lower lobe",
+   "Costal surface",
+   "Vertebral part medial surface",
+   "Pulmonary ligament (cut edge)"
+  ],
+  "T": null,
+  "foto": [
+   2452,
+   1719
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "123-3": {
+  "regiao": "torax",
+  "titulo": "Surface views of lungs",
+  "sub": "Left lung, medial aspect",
+  "itens": [
+   "Upper lobe",
+   "Oblique fissure",
+   "Hilus of lung (pointer on cut edge of pleura at hilar margin)",
+   "Lower lobe",
+   "Left main bronchus",
+   "Costal surface",
+   "Impression of descending aorta",
+   "Pulmonary ligament",
+   "Apex of lung",
+   "Impression of left subclavian artery",
+   "Impression of aortic arch",
+   "Left pulmonary artery",
+   "Left pulmonary veins",
+   "Anterior margin",
+   "Cardiac impression (pointer on central part of large depression)",
+   "Lingula of left lung",
+   "Inferior margin",
+   "Diaphragmatic surface"
+  ],
+  "T": null,
+  "foto": [
+   2528,
+   1798
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "126-4": {
+  "regiao": "torax",
+  "titulo": "Dissection of mediastinum and paravertebral structures",
+  "sub": "Mediastinal contents viewed from right side",
+  "itens": [
+   "Thoracic ganglion",
+   "Longus colli muscle",
+   "Rib IV (cut off)",
+   "Costal pleura",
+   "Cardiac thoracic nerve",
+   "Upper pointer: Right superior intercostal vein Lower pointer: Azygos vein (pointer indicates location of a valve within vein)",
+   "Right main bronchus",
+   "Branch right pulmonary artery (filled with blue latex)",
+   "Right pulmonary veins (filled with red latex)",
+   "Ligamentum capitis costae radiatum",
+   "Upper pointer: Ramus communicans Lower pointer: Thoracic ganglion",
+   "Greater splanchnic nerve (two strands indicated by pointers join at a lower level)",
+   "Posterior intercostal artery and vein",
+   "Anterior longitudinal ligament",
+   "Sympathetic trunk",
+   "Diaphragm",
+   "Subclavius muscle",
+   "Brachial plexus (pointer indicates one of several components)",
+   "Right subclavian artery and vein",
+   "Clavicular part pectoralis major muscle (cut off at origin)",
+   "Rib I (periosteum removed)",
+   "Left pointer: Right vagus nerve Right pointer: Right brachiocephalic vein",
+   "Trachea",
+   "Inferior cardiac branch of vagus nerve",
+   "Internal thoracic artery and vein",
+   "Right phrenic nerve",
+   "Pericardiacophrenic artery (cut off)",
+   "Superior vena cava",
+   "Fascia covering thymus",
+   "Pericardial cavity",
+   "Musculophrenic artery and vein",
+   "Sternocostal part pectoralis major muscle (cut off)",
+   "Right atrium",
+   "Pericardium (cut margins)",
+   "Esophagus",
+   "Vagus nerve right (note filaments of esophageal plexus above pointer)",
+   "Inferior vena cava (covered by pericardium)"
+  ],
+  "T": null,
+  "foto": [
+   2583,
+   1943
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "126-6": {
+  "regiao": "torax",
+  "titulo": "Dissection of mediastinum and paravertebral structures",
+  "sub": "Mediastinal contents viewed from left side",
+  "itens": [
+   "Subclavius muscle (cut off)",
+   "Left subclavian artery and vein",
+   "Thoracic duct",
+   "Rib I (periosteum removed)",
+   "Internal thoracic artery and vein",
+   "Pericardiacophrenic artery",
+   "Left brachiocephalic vein (in background)",
+   "Aortic arch (covered by fibrous tissue)",
+   "Thymus (covered by fascia)",
+   "Pulmonary trunk",
+   "Left pulmonary veins (filled with red latex)",
+   "Phrenic nerve left (band of pericardium preserved along nerve)",
+   "Left ventricle",
+   "Pericardial cavity",
+   "Costal cartilage V",
+   "Pericardium (opened)",
+   "Longus colli muscle",
+   "Intercostal nerve II",
+   "Supreme intercostal vein",
+   "Upper pointer: Left subclavian artery Lower pointer: Esophagus",
+   "Left superior intercostal vein",
+   "Vagus nerve left",
+   "Posterior intercostal artery IV",
+   "Left pulmonary artery (filled with blue latex)",
+   "Left main bronchus",
+   "Costal pleura",
+   "Accessory hemiazygos vein",
+   "Thoracic ganglion",
+   "Greater splanchnic nerve",
+   "Sympathetic trunk",
+   "Hemiazygos vein",
+   "Thoracic aorta",
+   "Diaphragm"
+  ],
+  "T": null,
+  "foto": [
+   2570,
+   1913
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "130-6": {
+  "regiao": "torax",
+  "titulo": "Dissection of diaphragm",
+  "sub": "Diaphragm viewed from below",
+  "itens": [
+   "Xiphoid process",
+   "Central tendon of diaphragm (three parts, central, right and left. each have a surface layer of muscle or aponeurotic fibers coursing at right angles to deeper tendinous fibers)",
+   "Line of attachment of falciform ligament of liver",
+   "Hepatic vein (cut off)",
+   "Upper pointer: Vena caval foramen Lower pointer: Inferior vena cava (cut off)",
+   "Branches right phrenic nerve",
+   "Phrenic arteries",
+   "Right pointer: Duodenal suspensory muscle (cut off near attachment to right crus of diaphragm) Left pointer: Greater splanchnic nerve (celiac ganglion removed)",
+   "Right pointer: Right crus lumbar part diaphragm Left pointer: Lumbocostal arch (arcuate ligament)",
+   "Intervertebral disc L. II-III",
+   "Upper pointer: Costal pleura (fascia in vertebrocostal triangle removed) Lower pointer: Fascia forming lateral lumbocostal arch",
+   "Phrenic branch of intercostal artery XI",
+   "Sympathetic trunk",
+   "Thoracolumbar fascia (anterior layer)",
+   "Costal cartilage VIII",
+   "Location of branches of phrenic nerve left (not visible in view)",
+   "Esophagus (cut off)",
+   "Esophageal hiatus",
+   "Upper pointer: Celiac trunk Lower pointer: Superior mesenteric artery",
+   "Upper pointer: Aortic hiatus Lower pointer: Left crus lumbar part diaphragm",
+   "Upper pointer: Left renal artery Lower pointer: Abdominal aorta",
+   "Costal part of diaphragm",
+   "Rib XII (covered by periosteum)",
+   "Upper pointer: Intercostal nerve XII (subcostal nerve) Lower pointer: Subcostalis artery",
+   "Quadratus lumborum muscle",
+   "Psoas major muscle",
+   "Iliac crest"
+  ],
+  "T": null,
+  "foto": [
+   2546,
+   1917
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "133-6": {
+  "regiao": "abdome",
+  "titulo": "Dissection of anterolateral abdominal wall",
+  "sub": "General anterior view of external oblique, internal oblique and rectus abdominis muscles",
+  "itens": [
+   "External oblique muscle",
+   "Tendinous inscriptions",
+   "Linea alba",
+   "Rectus abdominis muscle",
+   "Sheath of rectus abdominis muscle (anterior layer, cut and reflected)",
+   "Pyramidalis muscle",
+   "Inguinal ligament",
+   "Rib VII",
+   "Aponeurosis external oblique muscle",
+   "Sheath of rectus abdominis muscle",
+   "Umbilicus",
+   "Internal oblique muscle",
+   "Anterior superior iliac spine"
+  ],
+  "T": null,
+  "foto": [
+   1456,
+   1954
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "135-6": {
+  "regiao": "abdome",
+  "titulo": "Dissection of male inguinal region and spermatic cord",
+  "sub": "Superficial inguinal ring; inguinal ligament; femoral sheath",
+  "itens": [
+   "Inguinal ligament",
+   "Location of femoral canal (note lymphatic vessels penetrating femoral sheath in this area)",
+   "Intercrural fibers",
+   "Superficial inguinal ring (left pointer, medial crus; right pointer, lateral crus)",
+   "Ilioinguinal nerve (cut off)",
+   "Spermatic cord (external spermatic fascia removed; cremasteric fascia exposed)",
+   "Pectineus muscle (covered by fascia)",
+   "Adductor longus muscle (covered by fascia lata)",
+   "Lateral femoral cutaneous nerve",
+   "Iliopsoas muscle (covered by iliopsoas fascia)",
+   "Anterior cutaneous branches femoral nerve",
+   "Superficial circumflex iliac artery",
+   "Femoral sheath",
+   "Sartorius muscle (covered by fascia lata)",
+   "Great saphenous vein (cut off)",
+   "Deep inguinal lymph node",
+   "Falciform margin (inferior horn)",
+   "Fascia lata"
+  ],
+  "T": null,
+  "foto": [
+   2469,
+   1956
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "136-5": {
+  "regiao": "abdome",
+  "titulo": "Dissection of male inguinal region and spermatic cord",
+  "sub": "Contents of spermatic cord",
+  "itens": [
+   "Testicular artery",
+   "Pampiniform plexus (cut away between level of pointer and testis)",
+   "Testicular plexus",
+   "Ductus deferens",
+   "Fascial coverings of spermatic cord (reflected)",
+   "Head of epididymis",
+   "Testis (rotated to expose posterior aspect)",
+   "Body of epididymidis",
+   "Tail of epididymidis",
+   "Femoral artery and vein",
+   "Superficial inguinal ring",
+   "artery of ductus deferens",
+   "Suspensory ligament of the penis",
+   "Pubis",
+   "Penis"
+  ],
+  "T": null,
+  "foto": [
+   2331,
+   1968
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "138-3": {
+  "regiao": "abdome",
+  "titulo": "Exploration of peritoneal cavity",
+  "sub": "Abdominal organs in situ, general anterior view",
+  "itens": [
+   "Sternal xiphoid process",
+   "Diaphragm",
+   "Ligamentum teres (of liver) (exposed on inner aspect of reflected peritoneum note abundant extraperitoneal fat in adjacent area)",
+   "Transverse colon",
+   "Ascending colon",
+   "Ileum",
+   "Cecum",
+   "Vermiform appendix",
+   "Sigmoid colon",
+   "Medial umbilical fold (exposed on inner aspect of reflected peritoneum)",
+   "Median umbilical fold",
+   "Heart",
+   "Upper pointer: Stomach Lower pointer: Greater omentum",
+   "Peritoneum (reflected)",
+   "Jejunum",
+   "External oblique",
+   "Internal oblique",
+   "Transversus abdominis muscle",
+   "Descending colon"
+  ],
+  "T": null,
+  "foto": [
+   2676,
+   1977
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "139-5": {
+  "regiao": "abdome",
+  "titulo": "Exploration of peritoneal cavity",
+  "sub": "Ileocecal junction; appendix",
+  "itens": [
+   "Ascending colon",
+   "Haustrum",
+   "Region of ileocecal junction",
+   "Taenia coli",
+   "Cecum",
+   "Location of external iliac artery (covered by peritoneum)",
+   "Pelvic cavity",
+   "Ileum",
+   "Mesenteries",
+   "Upper pointer: Mesoappendix Lower pointer: Vermiform appendix",
+   "Sigmoid colon"
+  ],
+  "T": null,
+  "foto": [
+   1851,
+   1948
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "142-6": {
+  "regiao": "abdome",
+  "titulo": "Dissection of stomach",
+  "sub": "Interior of stomach, anterior view",
+  "itens": [
+   "Margin of esophageal hiatus",
+   "Caudate lobe of liver",
+   "Proper hepatic artery (note hepatic plexus of nerves accompanying artery)",
+   "Upper pointer: Portal vein Lower pointer: Common bile duct",
+   "Body of pancreas",
+   "Superior part of duodenum",
+   "Descending part of duodenum",
+   "Esophagus (left pointer, thoracic part; right pointer, abdominal part)",
+   "Cardiac opening",
+   "Fundus of stomach",
+   "Spleen",
+   "Muscular layer of stomach",
+   "Gastric fold (lower part of this fold was removed in sectioning gastric wall)",
+   "Canal of stomach",
+   "Upper pointer: Muscular layer (circular fibers) Lower pointer: Submucosa of stomach",
+   "Tail of pancreas",
+   "Gastric fold",
+   "Kidney (covered by renal fascia)",
+   "Pyloric antrum",
+   "Pyloric canal",
+   "Upper pointer: Pyloric sphincter muscle Lower pointer: Pyloric opening",
+   "Head of pancreas"
+  ],
+  "T": null,
+  "foto": [
+   2117,
+   1912
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "144-5": {
+  "regiao": "abdome",
+  "titulo": "Exploration of liver, gall bladder, pancreas, duodenum and spleen",
+  "sub": "Anterior aspect of liver",
+  "itens": [
+   "Diaphragmatic surface (upper pointer, superior part; lower pointer, anterior part)",
+   "Right lobe (limited by falciform ligament)",
+   "Margin of fossa for gallbladder",
+   "Bare area within coronary ligament",
+   "Coronary ligament of liver",
+   "Left triangular ligament",
+   "Falciform ligament of liver",
+   "Left lobe (bounded by falciform ligament)",
+   "Notch for ligamentum teres",
+   "Ligamentum teres (of liver)",
+   "Fundus gallbladder"
+  ],
+  "T": null,
+  "foto": [
+   2402,
+   2004
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "144-7": {
+  "regiao": "abdome",
+  "titulo": "Exploration of liver, gall bladder, pancreas, duodenum and spleen",
+  "sub": "Posteroinferior aspect of liver",
+  "itens": [
+   "Left triangular ligament of liver",
+   "Caudate lobe",
+   "Fissure of ligamentum venosum",
+   "Left lobe of liver",
+   "Papillary process",
+   "Hepatic lymph node (sectioned in division of lesser omentum)",
+   "Omental tubercle",
+   "Left pointer: Hepatic artery (cut off) Right pointer: Portal vein (cut off)",
+   "Common bile duct (cut off)",
+   "Notch for ligamentum teres",
+   "Ligamentum teres",
+   "Quadrate lobe",
+   "Gallbladder",
+   "Left triangular ligament",
+   "Lesser omentum (continuous downward to porta hepatis within fissure of ligamentum venosum)",
+   "Hepatic veins (cut off at points of entry into inferior vena cava)",
+   "Bare area of liver",
+   "Right triangular ligament",
+   "Sulcus of vena cava",
+   "Upper pointer: Caudate process Lower pointer: Peritoneum cut at line of reflection onto vena cava)",
+   "Coronary ligament of liver",
+   "Hepatic vein (from right lobe, cut off at entry into vena cava)",
+   "Right lobe of liver"
+  ],
+  "T": null,
+  "foto": [
+   2421,
+   2031
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "146-2": {
+  "regiao": "abdome",
+  "titulo": "Exploration of liver, gall bladder, pancreas, duodenum and spleen",
+  "sub": "Dissection of pancreas; general view of ducts and vessels",
+  "itens": [
+   "Liver (dissected)",
+   "Upper pointer: Left gastric artery Lower pointer: Hepatic lymph node",
+   "Portal vein",
+   "Common bile duct",
+   "Gastroduodenal artery",
+   "Duodenum (cut across)",
+   "Communication between main and accessory pancreatic ducts",
+   "Right gastroepiploic artery (cut across, partially covered by a dissected portion of pancreas)",
+   "Accessory pancreatic duct",
+   "Pancreaticoduodenal branch of gastroduodenal artery",
+   "Duodenum",
+   "Uncinate process of pancreas",
+   "Esophagus (cut across)",
+   "Spleen",
+   "Splenic artery (visible through dissected pancreas)",
+   "Splenic vein",
+   "Pancreatic duct (course in head of pancreas obscured by accessory duct)",
+   "Jejunum",
+   "Superior mesenteric artery and vein"
+  ],
+  "T": null,
+  "foto": [
+   1657,
+   1954
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "148-2": {
+  "regiao": "abdome",
+  "titulo": "Exploration of liver, gall bladder, pancreas, duodenum and spleen",
+  "sub": "Spleen and splenic artery",
+  "itens": [
+   "Diaphragm",
+   "Coronary ligament (upper margin of attachment of liver)",
+   "Coronary ligament (lower margin of attachment of liver; note elongated downward extensions of peritoneal reflection onto liver which formed the boundaries of several peritoneal recesses between diaphragm and liver)",
+   "Right suprarenal gland (covered by fascia)",
+   "Celiac lymph node",
+   "Kidney (covered by fascia and peritoneum)",
+   "Hepatic veins",
+   "Ligamentum venosum",
+   "Inferior vena cava",
+   "Esophagus (abdominal part, projecting through esophageal hiatus)",
+   "Spleen",
+   "Left pointer: Left gastric artery Right pointer: Splenic artery",
+   "Left suprarenal gland (covered by fascia)",
+   "Celiac trunk (common hepatic artery visible beyond tip of pointer)",
+   "Celiac plexus",
+   "Suspensory muscle of duodenum",
+   "Kidney (covered by fascia)",
+   "Superior mesenteric artery",
+   "Duodenum"
+  ],
+  "T": null,
+  "foto": [
+   2825,
+   1969
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "149-2": {
+  "regiao": "abdome",
+  "titulo": "Kidneys, suprarenal, glands and posterior abdominal vessels, nerves and muscles",
+  "sub": "Kidneys, ureters and suprarenal glands in situ, general view",
+  "itens": [
+   "Diaphragm",
+   "Inferior vena cava",
+   "Right suprarenal gland",
+   "Upper pointer: Celiac trunk Lower pointer: Celiac plexus",
+   "Right kidney",
+   "Right renal vein",
+   "Posterior lamina of renal fascia",
+   "Pararenal fat",
+   "Fatty capsule of kidney",
+   "Right testicular artery and vein",
+   "Lumbar lymph nodes",
+   "Retroperitoneal fat in iliac fossa",
+   "Common iliac artery",
+   "Ureter",
+   "Sigmoid colon (cut across)",
+   "Esophagus (emerging through esophageal hiatus)",
+   "Right crus of diaphragm",
+   "Inferior phrenic artery",
+   "Upper pointer: Left suprarenal gland Lower pointer: Left suprarenal vein",
+   "Upper pointer: Superior mesenteric artery Lower pointer: Left renal artery",
+   "Left kidney",
+   "Upper pointer: Left renal vein Lower pointer: Left testicular vein",
+   "Abdominal aorta",
+   "Fatty capsule",
+   "Aortic plexus",
+   "Upper pointer: Posterior layer of renal fascia Lower pointer: Inferior mesenteric ganglion",
+   "Inferior mesenteric artery",
+   "Bifurcation of abdominal aorta",
+   "Left testicular artery and vein",
+   "Ureter",
+   "Psoas major muscle (covered by fascia)",
+   "Cut edge of peritoneum at margin of dissected area",
+   "Pelvic cavity"
+  ],
+  "T": null,
+  "foto": [
+   2500,
+   1983
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "149-5": {
+  "regiao": "abdome",
+  "titulo": "Kidneys, suprarenal, glands and posterior abdominal vessels, nerves and muscles",
+  "sub": "Longitudinal section of left kidney",
+  "itens": [
+   "Cortex of kidney",
+   "Medulla of kidney",
+   "Renal sinus (pointer indicates only a small area of the sinus which is occupied by the major vessels, the renal calyces, renal pelvis, and a quantity of fat)",
+   "Renal column",
+   "Branch of renal vein split in sectioning kidney",
+   "Renal papilla (sectioned)",
+   "Renal papilla visible through sectioned wall of minor calyx",
+   "Fibrous capsule",
+   "Major renal calyx",
+   "Renal artery and vein",
+   "Minor calyx",
+   "Renal pelvis",
+   "Major renal calyx",
+   "Ureter"
+  ],
+  "T": null,
+  "foto": [
+   2319,
+   1650
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "165-3": {
+  "regiao": "pelve",
+  "titulo": "Male external genitalia and perineum",
+  "sub": "Testis and epididymis, close-up anterior view",
+  "itens": [
+   "Fascia of scrotal wall",
+   "External spermatic fascia",
+   "Adductor longus muscle",
+   "Connective tissue surrounding ductus deferens, vessels and nerves of testis",
+   "Obturator externus muscle",
+   "Upper pointer: Sinus of epididymidis Lower pointer: Body of epididymis",
+   "Tunica vaginalis testis (lamina parietalis)",
+   "Deep (Buck's) fascia of penis (covering body of penis)",
+   "Superficial penile fascia",
+   "Bulbospongiosus muscle",
+   "Glans penis",
+   "Appendix testis (elevated)",
+   "Upper pointer: Head of epididymis Lower pointer: Superior ligament of the epididymidis",
+   "Anterior margin of testis",
+   "Lateral surface of testis (covered by visceral layer of tunica vaginalis testis)",
+   "Inferior extremity of testis"
+  ],
+  "T": null,
+  "foto": [
+   2528,
+   1937
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "169-6": {
+  "regiao": "pelve",
+  "titulo": "Dissection of male pelvis from a lateral approach",
+  "sub": "General view of pelvic contents with hip bone removed",
+  "itens": [
+   "Obturator nerve",
+   "External iliac artery and vein",
+   "Ureter right (in background)",
+   "Right pointer: Obturator artery Left pointer: External iliac lymph node",
+   "Upper pointer: Iliopectineal arch Lower pointer: Remnant of iliopubic eminence (retained for orientation)",
+   "Ductus deferens",
+   "Upper pointer: Urinary bladder Lower pointer: Superior vesical artery",
+   "Pubic symphysis",
+   "Glans penis",
+   "Iliac lymph node",
+   "Band of iliopsoas fascia retained In situ",
+   "Femoral nerve (cut off)",
+   "Articular surface of sacrum",
+   "Interosseous sacroiliac ligament",
+   "Superior gluteal artery",
+   "Inferior gluteal artery",
+   "Internal pudendal artery",
+   "Piriform muscle (cut across near origin)",
+   "Sciatic nerve",
+   "Pelvic ganglion (one of several)",
+   "Pelvic plexus",
+   "Rectum (covered by fascia)",
+   "Coccyx (terminal segment)",
+   "Levator ani muscle (cut across)",
+   "External anal sphincter muscle",
+   "Prostate",
+   "Puboprostatic ligament",
+   "Urogenital diaphragm (dissected nearly to midline)",
+   "Spongy part of urethra (opened)"
+  ],
+  "T": null,
+  "foto": [
+   2124,
+   1963
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "170-3": {
+  "regiao": "pelve",
+  "titulo": "Dissection of male pelvis from a lateral approach",
+  "sub": "Relations of bladder, prostate, seminal vesicle and rectovesical septum and pelvic peritoneum",
+  "itens": [
+   "Lateral umbilical ligament (cut off close to origin from internal iliac artery)",
+   "Sigmoid colon",
+   "Ureter (straightened by slight upward traction)",
+   "External iliac artery (covered by peritoneum)",
+   "Ductus deferens",
+   "Body of urinary bladder",
+   "Apex of urinary bladder",
+   "Pubic symphysis",
+   "Glans penis",
+   "Upper pointer: Cervix of bladder Lower pointer: Puboprostatic ligament",
+   "Articular surface of sacrum",
+   "Superior gluteal artery (cut off)",
+   "Piriform muscle (cut off)",
+   "Branch of inferior rectal artery",
+   "Pararectal fossa (peritoneum intact)",
+   "Rectum",
+   "Rectovesical space",
+   "Seminal vesicle",
+   "Rectovesical septum",
+   "Prostate",
+   "Superior fascia of urogenital diaphragm",
+   "Urethra (opened)"
+  ],
+  "T": null,
+  "foto": [
+   1906,
+   1965
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "170-6": {
+  "regiao": "pelve",
+  "titulo": "Dissection of male pelvis from a lateral approach",
+  "sub": "Interior of bladder",
+  "itens": [
+   "Left ureteric opening",
+   "Fundus of bladder (mucosal tunic intact)",
+   "Right pointer: Interureteric fold Left pointer: Trigone of urinary bladder (pointer indicates central part of trigone)",
+   "Right utereric opening",
+   "Right pointer: Apex of bladder Left pointer: Umbilicovesical fascia",
+   "Umbilical prevesical fascia",
+   "Internal urethral opening",
+   "Retropubic space",
+   "Puboprostatic ligament",
+   "Pubic symphysis",
+   "Upper pointer: Transverse perineal ligament Lower pointer: Dorsal vein of the penis (passing inward to prostatic plexus)",
+   "Ureter left (cut off)",
+   "Seminal vesicle",
+   "Rectum",
+   "Prostate (pointer on base)",
+   "Pubovesicalis muscle",
+   "Muscular tunic of bladder",
+   "Levator ani muscle (medial border of puborectalis muscle)",
+   "Superior fascia of urogenital diaphragm",
+   "Sphincter muscle of urethra (remnant surrounding wall of membranous part of urethra)",
+   "Spongy part of urethra (opened)"
+  ],
+  "T": null,
+  "foto": [
+   2435,
+   1942
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "179-3": {
+  "regiao": "membro-inferior",
+  "titulo": "Exploration of gluteal region and hip",
+  "sub": "General view of gluteal muscles",
+  "itens": [
+   "Thoracolumbar fascia (overlying erector spinae muscle)",
+   "Lumbar triangle",
+   "External oblique muscle",
+   "Iliac crest (covered by fascia and periosteum)",
+   "Sacral bone (covered by connective tissue)",
+   "Gluteus maximus muscle",
+   "Upper pointer: Coccyx bone Lower pointer: Ischiorectal fossa",
+   "Upper pointer: Adipose body of ischiorectal fossa Lower pointer: Anus",
+   "Vastus lateralis muscle",
+   "Gluteus medius muscle",
+   "Iliotibial tract",
+   "Semitendinosus muscle",
+   "Biceps femoris muscle",
+   "Adductor magnus muscle",
+   "Semimembranosus muscle",
+   "Gracilis muscle"
+  ],
+  "T": null,
+  "foto": [
+   2084,
+   1946
+  ],
+  "desenho": [
+   500,
+   500
+  ]
+ },
+ "180-2": {
+  "regiao": "membro-inferior",
+  "titulo": "Exploration of gluteal region and hip",
+  "sub": "Gluteus medius and piriformis muscles; sciatic nerve, left posterolateral view",
+  "itens": [
+   "Iliac crest",
+   "Gluteus medius muscle",
+   "Aponeurosis overlying gluteus medius (reflected)",
+   "Upper pointer: Obturator internus muscle (tendon) Lower pointer: Quadratus femoris muscle",
+   "Gluteus maximus muscle (reflected)",
+   "Trochanteric bursa of gluteus maximus",
+   "Sciatic nerve",
+   "Area of origin of Gluteus maximus muscle on ilium",
+   "Posterior superior iliac spine",
+   "Median sacral crest",
+   "Dorsal sacroiliac ligament",
+   "Superficial branch of superior gluteal artery",
+   "Medial cluneal nerve",
+   "Coccyx bone",
+   "Upper pointer: Inferior gluteal artery Lower pointer: Inferior gluteal nerve",
+   "Piriform muscle",
+   "Sacrotuberous ligament",
+   "Ischial tuberosity"
+  ],
+  "T": null,
+  "foto": [
+   2204,
+   1735
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "182-6": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of posterior aspect of left thigh",
+  "sub": "Posterior muscles of thigh",
+  "itens": [
+   "Gluteus maximus muscle",
+   "Iliotibial tract",
+   "Posterior femoral cutaneous nerve",
+   "Long head of biceps femoris muscle",
+   "Short head of biceps femoris muscle",
+   "Tibial nerve",
+   "Common peroneal nerve",
+   "Lesser saphenous.vein",
+   "Ischial tuberosity",
+   "Perineal branch of posterior femoral cutaneous nerve",
+   "Adductor magnus muscle",
+   "Semitendinosus muscle",
+   "Semimembranosus muscle",
+   "Gracilis muscle",
+   "Sartorius muscle",
+   "Greater saphenous vein",
+   "muscle gastrocnemius"
+  ],
+  "T": null,
+  "foto": [
+   876,
+   1920
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "183-1": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of posterior aspect of left thigh",
+  "sub": "Popliteal fossa, close-up view",
+  "itens": [
+   "Posterior femoral cutaneous nerve (nerve extends downward to skin at lower margin of dissection but has been partially omitted from drawing for clarity)",
+   "Iliotibial tract",
+   "Biceps femoris muscle",
+   "Tibial nerve",
+   "Common peroneal nerve",
+   "Gastrocnemius muscle",
+   "Crural fascia",
+   "Semitendinosus muscle",
+   "Semimembranosus muscle",
+   "Gracilis muscle",
+   "Popliteal fossa",
+   "Popliteal lymph node",
+   "Greater saphenous vein",
+   "Sartorius muscle",
+   "Lesser saphenous vein",
+   "Saphenous nerve"
+  ],
+  "T": null,
+  "foto": [
+   1411,
+   1961
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "185-5": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of anterior and medial aspects of thigh",
+  "sub": "Muscles of left thigh, anterior view",
+  "itens": [
+   "Inguinal ligament",
+   "Inferior epigastric artery",
+   "Fascia lata",
+   "Pectineus muscle",
+   "Adductor longus muscle",
+   "Gracilis muscle",
+   "Anterior cutaneous branch of femoral nerve",
+   "Cutaneous branch of obturator nerve (joining femoral nerve)",
+   "Lateral femoral cutaneous nerve",
+   "Tensor fasciae latae muscle (covered by upper part of iliotibial tract)",
+   "Sartorius muscle",
+   "Femoral branch of genitofemoral nerve",
+   "Iliotibial tract",
+   "Rectus femoris muscle",
+   "Vastus lateralis muscle",
+   "Vastus medialis muscle",
+   "Patella"
+  ],
+  "T": null,
+  "foto": [
+   825,
+   1917
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "186-4": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of anterior and medial aspects of thigh",
+  "sub": "Femoral vessels and nerve in femoral triangle; deep inguinal lymphatics, anterior view of left thigh",
+  "itens": [
+   "Deep circumflex iliac artery",
+   "Genital branch of genitofemoral nerve",
+   "Iliac lymph node",
+   "Inferior epigastric artery (cut off)",
+   "Left pointer: Inguinal ligament Right pointer: Femoral sheath enclosing femoral canal (note lymphatic vessels entering femoral canal)",
+   "Pubic tubercle",
+   "Deep inguinal lymph node",
+   "Upper pointer: Pectineus muscle Lower pointer: Anterior branch of obturator nerve",
+   "Adductor longus muscle",
+   "Lateral femoral cutaneous nerve",
+   "Upper pointer: Femoral branch of genitofemoral nerve Lower pointer: Femoral nerve",
+   "Superficial circumflex iliac artery",
+   "Lymph duct",
+   "Femoral artery and vein",
+   "Sartorius muscle",
+   "Tensor fasciae latae muscle",
+   "Rectus femoris muscle"
+  ],
+  "T": null,
+  "foto": [
+   2378,
+   1946
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "189-7": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of knee",
+  "sub": "Capsule, ligaments and arteries of right knee, anterior view",
+  "itens": [
+   "Vastus lateralis muscle",
+   "Iliotibial tract",
+   "Lateral patellar retinaculum",
+   "Lateral condyle of tibia",
+   "Head of fibula",
+   "Anterior tibial recurrent artery",
+   "Body of fibula",
+   "Anterior tibial artery",
+   "Interosseous membrane of leg",
+   "Quadriceps tendon",
+   "Patella",
+   "Medial epicondyle of femur",
+   "Patellar ligament",
+   "Medial condyle of tibia",
+   "Tibial tuberosity",
+   "Crural fascia",
+   "Anterior border of tibia"
+  ],
+  "T": null,
+  "foto": [
+   1748,
+   1971
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "190-5": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of knee",
+  "sub": "Interior of right knee joint, anterior cruciate ligament",
+  "itens": [
+   "Patellar femoral surface",
+   "Lateral epicondyle",
+   "Lateral condyle of femur",
+   "Superior articular surface of tibia",
+   "Lateral meniscus",
+   "Infrapatellar fat body",
+   "Patellar articular surface",
+   "Suprapatellar bursa",
+   "Anterior cruciate ligament",
+   "Medial condyle of femur",
+   "Medial meniscus",
+   "Infrapatellar synovial fold (cut off)"
+  ],
+  "T": null,
+  "foto": [
+   2019,
+   1992
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "191-7": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of anterior aspect of left leg",
+  "sub": "Muscles of left leg and foot, anterior view",
+  "itens": [
+   "Patellar ligament",
+   "Soleus muscle",
+   "Medial surface of tibia",
+   "Extensor hallucis longus muscle",
+   "Medial malleolus",
+   "Inferior extensor retinaculum",
+   "Extensor hallucis brevis muscle",
+   "metatarsal bone",
+   "1st dorsal interosseus muscle",
+   "Tibialis anterior muscle",
+   "Extensor digitorum longus muscle",
+   "Peroneus tertius muscle",
+   "Superior extensor retinaculum",
+   "Lateral malleolus"
+  ],
+  "T": null,
+  "foto": [
+   1156,
+   1931
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "193-1": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of lateral aspect of left leg",
+  "sub": "Muscles of leg, lateral view",
+  "itens": [
+   "Biceps femoris muscle (insertion)",
+   "Tibial tuberosity",
+   "Extensor digitorum longus muscle",
+   "Tibialis anterior muscle",
+   "Anterior intermuscular septum",
+   "Superficial peroneal nerve (dorsal medial cutaneous nerve)",
+   "Peroneus tertius muscle",
+   "Tendon of extensor hallucis longus muscle (visible deep to crural fascia)",
+   "Superficial peroneal nerve (dorsal intermediate cutaneous nerve)",
+   "Lateral sural cutaneous nerve",
+   "Common peroneal branch",
+   "Lesser saphenous vein",
+   "Gastrocnemius muscle",
+   "Soleus muscle",
+   "Posterior intermuscular septum",
+   "Peroneus longus muscle",
+   "Peroneus brevis muscle",
+   "Crural fascia (blending below with superior extensor retinaculum)",
+   "Tendo calcaneus (Achilles)"
+  ],
+  "T": null,
+  "foto": [
+   2073,
+   1964
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "194-4": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of posterior aspect of left leg",
+  "sub": "Muscles of leg, posterior view",
+  "itens": [
+   "Gastrocnemius muscle (lateral head)",
+   "Lateral cutaneous sural nerve",
+   "Lesser saphenous vein",
+   "Branch of medial sural cutaneous nerve",
+   "Soleus muscle",
+   "Peroneus brevis muscle (covered by crural fascia)",
+   "Gastrocnemius muscle (medial head)",
+   "Saphenous nerve",
+   "Communication between great and small saphenous veins",
+   "Sural nerve",
+   "Tendo calcaneus (Achilles)",
+   "Flexor digitorum longus muscle"
+  ],
+  "T": null,
+  "foto": [
+   1902,
+   1930
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "200-2": {
+  "regiao": "membro-inferior",
+  "titulo": "Dissection of plantar aspect of left foot",
+  "sub": "Abductor hallucis, flexor digitorum brevis and abductor digiti minimi muscles; nerve supply to flexor digitorum brevis",
+  "itens": [
+   "Flexor hallucis brevis muscle",
+   "Branch of medial plantar artery",
+   "Nerve to flexor digitorum brevis muscle",
+   "Flexor digitorum brevis muscle",
+   "Medial intermuscular septum",
+   "Abductor hallucis muscle",
+   "Plantar aponeurosis (cut at attachment to calcaneus)",
+   "Medial malleolus",
+   "Flexor retinaculum",
+   "Plantar aponeurosis (reflected)",
+   "Common plantar digital nerve",
+   "Flexor digiti minimi brevis muscle",
+   "Lateral intermuscular septum",
+   "Abductor digiti minimi muscle",
+   "Tuberosity of calcaneus"
+  ],
+  "T": null,
+  "foto": [
+   1492,
+   1954
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "202-7": {
+  "regiao": "membro-inferior",
+  "titulo": "Joints of left ankle and foot",
+  "sub": "Ligaments of ankle and foot, medial view",
+  "itens": [
+   "Upper pointer: Anterior tibiotalar ligament Lower pointer: Tibionavicular ligament (part of deltoid ligament)",
+   "Tibiocalcaneal ligament (part of deltoid ligament)",
+   "Posterior tibiotalar ligament (part of deltoid ligament)",
+   "Subtalar articular capsule",
+   "Groove for flexor hallucis longus muscle",
+   "Tendo calcaneus",
+   "Plantar aponeurosis",
+   "Medial process of tuberosity of calcaneus",
+   "Sustentaculum tali",
+   "Plantar calcaneonavicular ligament (spring ligament)",
+   "Calcaneocuboid plantar ligament",
+   "Long plantar ligament",
+   "Groove for peroneus longus tendon",
+   "Plantar cuneonavicular ligament",
+   "Tibia (pointer indicates remnant of superior extensor retinaculum)",
+   "Medial malleolus",
+   "Talocrural articular capsule",
+   "Talonavicular ligament",
+   "Tuberosity of navicular bone",
+   "Dorsal cuneonavicular ligament",
+   "Tibialis anterior muscle (tendon of insertion)",
+   "1st tarsometatarsal articular capsule",
+   "metatarsal bone"
+  ],
+  "T": null,
+  "foto": [
+   2292,
+   1607
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "212-1": {
+  "regiao": "dorso",
+  "titulo": "Dissection of thoracic and lumbosacral regions of back from a posterior approach",
+  "sub": "Superficial structures and external layer of muscles of back, general view",
+  "itens": [
+   "Superficial fascia cervical surface",
+   "Spinous process vertebra Th. II",
+   "Lateral brachial cutaneous nerve",
+   "Posterior brachial cutaneous nerve",
+   "Brachial fascia",
+   "Dorsal cutaneous branch thoracic nerve V",
+   "Posterior branch of lateral cutaneous branch intercostal nerve V",
+   "Fascia covering latissimus dorsi muscle",
+   "Superior cluneal nerves",
+   "Trapezius muscle",
+   "Acromion",
+   "Deltoid muscle",
+   "Fascia infraspinata",
+   "Teres major muscle",
+   "Latissimus dorsi muscle",
+   "Thoracolumbar fascia",
+   "External oblique muscle",
+   "Iliac crest"
+  ],
+  "T": null,
+  "foto": [
+   1811,
+   1923
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "213-5": {
+  "regiao": "dorso",
+  "titulo": "Dissection of thoracic and lumbosacral regions of back from a posterior approach",
+  "sub": "Components of erector spinae muscle separated, general view",
+  "itens": [
+   "Rib II",
+   "Iliocostalis muscle",
+   "Rib VI",
+   "Longissimus thoracis muscle",
+   "Spinalis thoracis muscle",
+   "Iliocostalis lumborum muscle",
+   "Internal oblique muscle",
+   "Multifidus muscle",
+   "Spinous process vertebra Th. III",
+   "Trapezius muscle",
+   "Latissimus dorsi muscle",
+   "Spinous process vertebra Th. XII",
+   "Thoracolumbar fascia (posterior layer)",
+   "Iliac crest",
+   "Gluteus maximus muscle"
+  ],
+  "T": null,
+  "foto": [
+   1350,
+   1965
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ },
+ "216-6": {
+  "regiao": "dorso",
+  "titulo": "Posterior cervical region and suboccipital muscles dissected from behind",
+  "sub": "Suboccipital muscles; suboccipital triangle, left posterolateral view",
+  "itens": [
+   "Superior oblique capitis muscle",
+   "Mastoid cells (dissected)",
+   "Occipital artery",
+   "Longissimus capitis muscle (cut across)",
+   "Muscular branch occipital artery",
+   "Facial nerve (VII)",
+   "Digastric muscle (cut across)",
+   "Posterior cervical plexus (of Cruveilhier)",
+   "Transverse process of atlas",
+   "Inferior oblique capitis muscle",
+   "Hypoglossal nerve (XII)",
+   "Posterior intertransverse muscle",
+   "Intervertebral joint capsule (C. II- III)",
+   "Vagus nerve (X)",
+   "Dorsal branch cervical nerve IV",
+   "Occipital bone",
+   "Minor posterior rectus capitis muscle",
+   "Major posterior rectus capitis muscle",
+   "Nuchal ligament",
+   "Suboccipital nerve (emerging through suboccipital triangle)",
+   "Posterior arch of atlas",
+   "Trapezius muscle",
+   "Greater occipital nerve",
+   "Spinous process axis",
+   "Arch of axis",
+   "Semispinalis cervicis muscle",
+   "Multifidus muscle"
+  ],
+  "T": null,
+  "foto": [
+   2004,
+   1958
+  ],
+  "desenho": [
+   640,
+   640
+  ]
+ }
+}

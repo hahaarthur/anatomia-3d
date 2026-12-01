@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>líderes</title><style>body{margin:0;background:#fff}canvas{display:block}</style></head>
+<body><canvas id="cv"></canvas>
+<script type="module">
+import { lideres } from './pecas-lideres.js';
+const id = new URLSearchParams(location.search).get('id');
+const img = new Image(); img.src = `bassett/${id}-desenho.jpg`; await img.decode();
+const R = lideres(img), S = +(new URLSearchParams(location.search).get('s') || 1.4);
+cv.width = R.W * S; cv.height = R.H * S; const x = cv.getContext('2d');
+x.globalAlpha = 0.55; x.drawImage(img, 0, 0, cv.width, cv.height); x.globalAlpha = 1;
+const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+R.labels.forEach((l, i) => {
+  x.strokeStyle = '#06f'; x.lineWidth = 1; x.strokeRect(l.box[0] * S - 1, l.box[1] * S - 1, (l.box[2] - l.box[0]) * S + 2, (l.box[3] - l.box[1]) * S + 2);
+  for (const ld of l.leaders) {
+    x.strokeStyle = '#e00'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ld.from[0] * S, ld.from[1] * S); x.lineTo(ld.tip[0] * S, ld.tip[1] * S); x.stroke();
+    x.fillStyle = '#e00'; x.beginPath(); x.arc(ld.tip[0] * S, ld.tip[1] * S, 3, 0, 7); x.fill();
+  }
+  x.font = 'bold 12px sans-serif'; x.fillStyle = '#080'; x.fillText(L[i], l.box[0] * S - 12, l.box[1] * S + 8);
+});
+window.R = R;
+</script></body></html>

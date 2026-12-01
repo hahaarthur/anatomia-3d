@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>processar peças</title>
+<style>body{margin:0;background:#fff;font:11px monospace}#sheet{display:flex;flex-wrap:wrap;gap:4px}.t{position:relative;background:#eee}.t canvas{display:block}.t span{position:absolute;left:2px;top:2px;background:#ff0;padding:0 3px;font-weight:bold}</style></head>
+<body><pre id="log"></pre><div id="sheet"></div>
+<script type="module">
+// Ferramenta de desenvolvimento: para cada foto escolhida da Bassett Collection
+// 1) casa o desenho numerado com a foto; 2) reduz a foto e salva em pecas/; 3) lê a legenda original;
+// 4) salva pecas/bassett-en.json (dados em inglês, para traduzir) e mostra uma folha de conferência.
+import { casar } from './pecas-casar.js';
+import { REGIOES } from './pecas-ids.js';
+const q = new URLSearchParams(location.search), only = q.get('ids')?.split(','), save = q.has('save');
+const log = (s) => { document.getElementById('log').textContent += s + '\n'; };
+const load = (u) => new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = er; i.src = u; });
+const put = (path, body) => fetch('../' + path, { method: 'PUT', body });
+const old = await fetch('../pecas/bassett-en.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+const out = { ...old };
+for (const [regiao, ids] of Object.entries(REGIOES)) for (const id of ids) {
+  if (only && !only.includes(id)) continue;
+  const ph = await load(`bassett/${id}-foto.jpg`), dr = await load(`bassett/${id}-desenho.jpg`);
+  const T = q.has('noreg') ? (old[id]?.T ?? null) : await casar(id);
+  // legenda original
+  const d = new DOMParser().parseFromString(await (await fetch(`bassett/${id}.html`)).text(), 'text/html');
+  const box = d.querySelector('main ol')?.parentElement;
+  const heads = [...(d.querySelectorAll('main h2, main h3, main h4, main .bassett-title, main strong'))].map((e) => e.textContent.trim()).filter(Boolean);
+  const items = [...d.querySelectorAll('main ol li')].map((li) => li.textContent.replace(/\s+/g, ' ').trim());
+  const txt = d.querySelector('main').innerText ?? d.querySelector('main').textContent;
+  const lines = txt.split('\n').map((s) => s.trim()).filter(Boolean), iImg = lines.findIndex((l) => /^Image #/.test(l));
+  out[id] = { regiao, titulo: lines[iImg - 2] ?? '', sub: lines[iImg - 1] ?? '', itens: items, T, foto: [ph.naturalWidth, ph.naturalHeight], desenho: [dr.naturalWidth, dr.naturalHeight] };
+  if (save) {
+    // foto reduzida (lado maior 1600 px)
+    const k = Math.min(1, 1600 / Math.max(ph.naturalWidth, ph.naturalHeight)), w = Math.round(ph.naturalWidth * k), h = Math.round(ph.naturalHeight * k);
+    const c = new OffscreenCanvas(w, h); c.getContext('2d').drawImage(ph, 0, 0, w, h);
+    await put(`pecas/${id}.jpg`, await c.convertToBlob({ type: 'image/jpeg', quality: 0.84 }));
+    await put(`pecas/${id}-n.jpg`, await (await fetch(`bassett/${id}-desenho.jpg`)).blob());
+  }
+  if (save) { // miniatura da galeria
+    const k = 480 / Math.max(ph.naturalWidth, ph.naturalHeight), c = new OffscreenCanvas(Math.round(ph.naturalWidth * k), Math.round(ph.naturalHeight * k)); c.getContext('2d').drawImage(ph, 0, 0, c.width, c.height);
+    await put(`pecas/${id}-p.jpg`, await c.convertToBlob({ type: 'image/jpeg', quality: 0.8 }));
+  }
+  if (!T) { log(`${id} itens=${items.length} ${out[id].titulo.slice(0, 40)}`); continue; }
+  // miniatura de conferência
+  const W = 270, H = Math.round(W * ph.naturalHeight / ph.naturalWidth), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'); x.drawImage(ph, 0, 0, W, H); x.globalCompositeOperation = 'multiply'; x.globalAlpha = 0.8;
+  x.setTransform(T.ax * W, 0, 0, T.ay * H, T.bx * W, T.by * H); x.drawImage(dr, 0, 0);
+  const t = document.createElement('div'); t.className = 't'; t.innerHTML = `<span>${id} c=${T.c}</span>`; t.prepend(cv); document.getElementById('sheet').append(t);
+  log(`${id} c=${T.c} itens=${items.length} ${out[id].titulo.slice(0, 40)}`);
+}
+if (save) { await put('pecas/bassett-en.json', JSON.stringify(out, null, 1)); log('salvo'); }
+window.done = true;
+</script></body></html>

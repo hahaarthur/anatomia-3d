@@ -542,6 +542,10 @@ function closeSheet() {
   $('#sheet-toggle').setAttribute('aria-expanded', 'false');
 }
 
+// ---------- Abas ----------
+let pecasMod = null;
+document.addEventListener('keydown', (e) => { if (state.mode === 'pecas' && pecasMod?.teclaPecas(e)) e.preventDefault(); });
+
 // ---------- Quiz ----------
 function setMode(m) {
   state.mode = m;
@@ -557,6 +561,7 @@ function setMode(m) {
   viewport.hidden = panel.hidden = m === 'pecas';
   $('.search').style.visibility = m === 'pecas' ? 'hidden' : '';
   closeSheet();
+  if (m === 'pecas') import('./pecas.js').then((P) => { pecasMod = P; P.abrirPecas($('#pecas')); });
   tip.hidden = true;
   state.selected = null;
   state.ghost = false;

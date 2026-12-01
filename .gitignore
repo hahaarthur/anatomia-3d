@@ -7,3 +7,5 @@ _dev/video.html
 _dev/netter/
 _dev/netter-*.json
 _dev/netter-index.html
+# fotos originais da Bassett Collection (pesadas; o site usa as versões reduzidas em pecas/)
+_dev/bassett/

@@ -18,6 +18,10 @@ Depois abra http://localhost:8080
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), baseados no
   [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) © The Database Center for Life Science
   (CC BY 4.0). Os arquivos convertidos e adaptados neste repositório seguem a mesma licença **CC BY-SA 4.0**.
+- **Peças reais** (`pecas/`): fotografias e esquemas numerados de David L. Bassett, MD —
+  [Bassett Collection of Stereoscopic Images of Human Anatomy](https://lane.stanford.edu/biomed-resources/bassett/),
+  © Stanford University, licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Fotos reduzidas e
+  legendas traduzidas para o português; as versões adaptadas seguem a mesma licença **CC BY-SA 4.0**.
 - **Texturas** (`textures/`): CC0 —
   [ambientCG Sponge001](https://ambientcg.com/view?id=Sponge001),
   [TextureCan Others 0001](https://www.texturecan.com/details/137/),
