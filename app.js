@@ -21,6 +21,7 @@ function stepBvh() { // uma malha por vez, sem travar a tela
   if (bvhQueue.length) setTimeout(stepBvh, 16);
 }
 import { applyOrganLook, prepareCavity, loadOrganTextures } from './organ-look.js';
+import { prepareBoneCurvature, applyBoneMaterial } from './bone-look.js';
 loadOrganTextures();
 
 const $ = (s) => document.querySelector(s);
@@ -135,6 +136,7 @@ function ensureLayer(sys) {
             buildBvhLater(c.geometry);
             if (p.system === 'musculos') { prepareMuscleGeometry(c.geometry); applyMuscleMaterial(p.material); }
             if (p.system === 'orgaos') { prepareCavity(c.geometry); applyOrganLook(p.material, p.id, p.region); }
+            if (p.system === 'esqueleto') { prepareBoneCurvature(c.geometry, c.scale.x); applyBoneMaterial(p.material); }
             c.material = p.material;
             c.userData.part = p;
             if (p.system === 'pele') c.renderOrder = 2;
