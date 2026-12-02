@@ -70,7 +70,7 @@ const sysById = Object.fromEntries(SYSTEMS.map((s) => [s.id, s]));
 const CAMADAS = await fetch('models/camadas.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 for (const p of parts) if (p.system === 'musculos') p.camada = CAMADAS[p.id] || 1;
 const MAX_CAMADA = Math.max(1, ...Object.values(CAMADAS));
-if (new URLSearchParams(location.search).has('debug')) window.__dbg = { THREE, scene, camera, controls, parts, renderer };
+if (new URLSearchParams(location.search).has('debug')) window.__dbg = { THREE, scene, camera, controls, parts, renderer, get state() { return state; }, get quiz() { return quiz; } };
 
 const state = {
   layers: Object.fromEntries(SYSTEMS.map((s) => [s.id, { visible: s.visible, opacity: s.opacity }])),
@@ -166,9 +166,11 @@ function applyLayers() {
     const L = state.layers[p.system];
     const isSel = p === state.selected;
     const descascado = p.system === 'musculos' && p.camada <= state.tirar; // camada de fora retirada
-    p.group.visible = state.isolated ? p === state.isolated : (L.visible && !descascado) || (focus && isSel);
+    // quiz: só o conjunto escolhido para a pergunta (sem o órgão inteiro cobrindo a divisão perguntada, etc.)
+    p.group.visible = state.isolated ? p === state.isolated : state.quizSet ? state.quizSet.has(p) || isSel : (L.visible && !descascado) || (focus && isSel);
     let op = state.isolated ? 1 : L.opacity;
     if (focus) op = isSel ? 1 : Math.min(op, GHOST_OPACITY);
+    else if (state.quizGhost?.has(p)) op = Math.min(op, 0.14); // quiz "onde": o que tapa a região fica translúcido (e não responde ao toque)
     const changed = p.material.opacity !== op || p.material.transparent !== op < 1;
     p.material.opacity = op;
     p.material.transparent = op < 1;
@@ -233,7 +235,7 @@ canvas.addEventListener('pointerup', (e) => {
   down = null;
   if (moved > 6) return; // foi arrasto, não clique
   const p = pick(e.clientX, e.clientY);
-  if (state.mode === 'quiz') quiz.tocar(p);
+  if (state.mode === 'quiz') quiz.tocar(p, e);
   else select(p);
 });
 
@@ -392,6 +394,87 @@ function frameRegion(p) {
   const size = box.getSize(new THREE.Vector3()).length();
   const dir = camera.position.clone().sub(controls.target).normalize();
   animateTo(center.clone().add(dir.multiplyScalar(THREE.MathUtils.clamp(size * 1.2 + 0.25, 0.45, 4))), center);
+}
+
+// ---------- Câmera do quiz ----------
+// caixa de cada estrutura (os modelos não se mexem: calcula uma vez, depois de carregados)
+function boxOf(p) {
+  if (p._box) return p._box;
+  const was = p.group.visible; p.group.visible = true;
+  const b = new THREE.Box3().setFromObject(p.group); p.group.visible = was;
+  if (!b.isEmpty() && p.real) p._box = b;
+  return b;
+}
+// Escolhe de que lado olhar: testa direções em volta (e uma de cima) e fica com a que enxerga mais
+// pontos da estrutura sem nada visível na frente. Empate: prefere a frente.
+const DIRS = [[0, 0, 1], [0.7, 0, 0.7], [-0.7, 0, 0.7], [1, 0, 0], [-1, 0, 0], [0.7, 0, -0.7], [-0.7, 0, -0.7], [0, 0, -1], [0, 0.8, 0.6]]
+  .map((d) => new THREE.Vector3(...d).add(new THREE.Vector3(0, 0.18, 0)).normalize());
+function bestView(pontos, alvo) {
+  const occ = parts.filter((q) => q.group.visible && q !== alvo && q.material.opacity >= 0.3).map((q) => q.group);
+  const rc = new THREE.Raycaster(); rc.firstHitOnly = true;
+  let best = DIRS[0], bestScore = -1;
+  DIRS.forEach((d, i) => {
+    let score = 0;
+    for (const pt of pontos) {
+      rc.set(pt.clone().addScaledVector(d, 2), d.clone().negate()); rc.far = 1.997;
+      if (!rc.intersectObjects(occ, true).length) score++;
+    }
+    score += (i === 0 ? 0.6 : 0) + d.z * 0.3; // empate: de frente
+    if (score > bestScore) { bestScore = score; best = d; }
+  });
+  return best.clone();
+}
+// pontos da superfície da estrutura (até ~400)
+function surfacePoints(p) {
+  const out = [];
+  p.group.updateWorldMatrix(true, true);
+  p.group.traverse((m) => {
+    if (!m.isMesh || !m.geometry?.attributes?.position) return;
+    const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 400));
+    for (let i = 0; i < pos.count; i += step) out.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
+  });
+  return out.length ? out : [boxOf(p).getCenter(new THREE.Vector3())];
+}
+// Estruturas pares costumam ser uma peça só com os dois lados (os dois pisiformes, os dois bíceps...).
+// Para enquadrar, usa só o lado direito do corpo (x < 0) quando a peça tem as duas metades separadas.
+// Guarda só o resultado (par ou não, e a caixa do lado direito), não os pontos.
+function lado(p) {
+  if (p._lado) return p._lado;
+  const b = boxOf(p);
+  let paired = false, box = b;
+  if (b.min.x < -0.03 && b.max.x > 0.03) {
+    const pts = surfacePoints(p);
+    paired = !pts.some((v) => Math.abs(v.x) < 0.012);
+    if (paired) box = new THREE.Box3().setFromPoints(pts.filter((v) => v.x < 0));
+  }
+  const r = { paired, box };
+  if (p.real && !b.isEmpty()) p._lado = r;
+  return r;
+}
+const isPaired = (p) => lado(p).paired;
+const boxLado = (p) => lado(p).box;
+function sidePoints(p) { const pts = surfacePoints(p); return isPaired(p) ? pts.filter((v) => v.x < 0) : pts; }
+const samplePoints = (p, n = 10) => [...sidePoints(p)].sort(() => Math.random() - 0.5).slice(0, n);
+// enquadra uma esfera (centro, raio) na área livre acima do cartão do quiz, olhando de "dir"
+function fitSphere(center, radius, dir) {
+  const bar = $('#quizbar'), H = viewport.clientHeight, W = viewport.clientWidth;
+  const livre = bar.hidden ? H : Math.max(H * 0.35, H - bar.offsetHeight - 14);
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dist = THREE.MathUtils.clamp(radius / Math.min(t * (livre / H), t * (W / H)), controls.minDistance + 0.02, 4);
+  animateTo(center.clone().addScaledVector(dir.clone().normalize(), dist), center.clone());
+}
+// quiz: mostra a estrutura com um pouco de contexto ('qual') ou a região em volta dela ('onde'), pelo melhor lado
+function frameQuiz(p, modo = 'qual') {
+  const b = boxLado(p), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
+  const dir = bestView(samplePoints(p), p);
+  if (modo === 'qual') return fitSphere(c, Math.max(r * 1.6, 0.05), dir);
+  const reg = new THREE.Box3();
+  for (const q of parts) if (q.region === p.region && q.system === p.system && q.real && q.group.visible) reg.union(boxLado(q));
+  if (reg.isEmpty()) reg.copy(b);
+  if (isPaired(p)) reg.max.x = Math.min(reg.max.x, 0.02); // estrutura par: só o lado direito
+  // a região, mas sem deixar a estrutura perguntada fora da tela
+  const rc = reg.getCenter(new THREE.Vector3()), rr = Math.min(reg.getSize(new THREE.Vector3()).length() / 2, 0.45);
+  fitSphere(rc, Math.max(rr, c.distanceTo(rc) + r, 0.14), dir);
 }
 
 function animateTo(pos, target) {
@@ -591,6 +674,7 @@ function closeSheet() {
 // ---------- Abas ----------
 const quiz = createQuiz({
   parts, state, AREA_OF_REGION, ensureLayer, applyLayers: () => { applyLayers(); renderLayers(); }, paint, focusOn, frameRegion, flash,
+  frameQuiz, fitSphere, boxOf, boxLado, landmarks, THREE,
   el: { setup: $('#quiz-setup'), result: $('#quiz-result'), bar: $('#quizbar'), prompt: $('#quiz-prompt'), opts: $('#quiz-opts'),
     feedback: $('#quiz-feedback'), prog: $('#quiz-prog'), skip: $('#quiz-skip'), exit: $('#quiz-exit') },
 });
@@ -607,6 +691,7 @@ function setMode(m) {
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
   if (m !== 'quiz') { quiz.fechar(); renderLayers(); }
+  controls.minDistance = m === 'quiz' ? 0.05 : 0.25; // quiz: chega perto dos ossos pequenos (falanges, ossículos)
   // Peças reais: tela própria, o 3D fica escondido
   $('#pecas').hidden = m !== 'pecas';
   viewport.hidden = panel.hidden = m === 'pecas';

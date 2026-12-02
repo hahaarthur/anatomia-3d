@@ -226,6 +226,8 @@ body[data-mode=quiz] .list-section { display: none; }
 .lm-lines polyline { fill: none; stroke: #ff9a4d; stroke-width: 1; opacity: 0.85; }
 .lm-lines polyline.behind { opacity: 0.25; stroke-dasharray: 3 3; }
 .lm-lines polyline.active { stroke: #fff; stroke-width: 1.5; opacity: 1; }
+.lm-lines .lm-ring { fill: none; stroke: #00e5ff; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: lm-pulse 1.3s ease-in-out infinite; }
+@keyframes lm-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.45; } }
 .lm-label.left { transform: translate(-100%, -50%); }
 .lm-label.right { transform: translate(0, -50%); }
 /* com os acidentes na tela, a ficha do osso vira uma barra fina no rodapÃ© */
@@ -254,6 +256,7 @@ body[data-mode=quiz] .list-section { display: none; }
 body[data-mode=quiz] .note { display: none; }
 .quiz-prompt { margin: 0; font-size: 18px; }
 .quiz-prompt strong { color: var(--accent); }
+.quiz-prompt small { color: var(--muted, #9a9a9a); font-size: 0.8em; font-weight: 400; white-space: nowrap; }
 .quiz-feedback { margin: 4px 0 0; min-height: 1.45em; font-size: 14px; }
 .quiz-feedback.ok { color: var(--ok); }
 .quiz-feedback.err { color: var(--err); }

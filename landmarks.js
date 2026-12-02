@@ -97,8 +97,67 @@ export function createLandmarks({ scene, camera, viewport, onPick, reservedBotto
   function setSide(s) { side = s; }
 
   function hide() {
-    for (const it of items) { group.remove(it.marker); it.el.remove(); it.line.remove(); }
+    for (const it of items) { group.remove(it.marker); it.el?.remove(); it.line?.remove(); }
     items = []; bonePart = null; active = null;
+    quiz = null; ring.remove();
+  }
+
+  // ---------- quiz: um ponto sem nome (ou vários, para tocar no certo) ----------
+  let quiz = null;
+  const ring = document.createElementNS(SVGNS, 'circle'); ring.setAttribute('class', 'lm-ring'); ring.setAttribute('r', '14');
+  const quizGeo = new THREE.SphereGeometry(0.0032, 16, 12);
+  const quizHot = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+  const quizOk = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+  const quizBad = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+  const entries = (partId) => (data && data[partId]) || [];
+  // modo 'qual'/'latim': só o ponto perguntado, com um anel; 'onde': todos os pontos daquele lado, para tocar
+  async function quizShow(part, lista, alvo, modo) {
+    await loading;
+    hide();
+    bonePart = part; side = 'all';
+    for (const lm of lista) {
+      const anchor = new THREE.Vector3(...lm.anchor);
+      const marker = new THREE.Mesh(quizGeo, lm === alvo && modo !== 'onde' ? quizHot : markerMat); marker.position.copy(anchor);
+      group.add(marker);
+      items.push({ lm, info: lm.info, anchor, marker, sx: 0, sy: 0 });
+    }
+    computeNormals(part);
+    quiz = { alvo: items.find((i) => i.lm === alvo), modo };
+    if (modo !== 'onde') svg.appendChild(ring);
+    return quiz.alvo;
+  }
+  // depois de responder: pinta o certo de verde (e o tocado errado de vermelho)
+  function quizMark(lm, ok) {
+    const it = items.find((i) => i.lm === lm); if (!it) return;
+    it.marker.material = ok ? quizOk : quizBad;
+    if (ok && quiz) { quiz.modo = 'revelado'; quiz.alvo = it; svg.appendChild(ring); }
+  }
+  // toque na tela: o ponto mais perto (até ~28 px), virado para a câmera
+  function quizPick(clientX, clientY) {
+    const r = viewport.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+    let best = null, bd = 28;
+    for (const it of items) {
+      if (!it.marker.visible) continue;
+      const d = Math.hypot(it.sx - x, it.sy - y);
+      if (d < bd) { bd = d; best = it; }
+    }
+    return best?.lm || null;
+  }
+  function updateQuiz() {
+    const W = viewport.clientWidth, H = viewport.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    for (const it of items) {
+      const facing = !it.normal || it.normal.dot(v.copy(camera.position).sub(it.anchor).normalize()) > -0.15;
+      v.copy(it.anchor).project(camera);
+      it.sx = ((v.x + 1) / 2) * W; it.sy = ((1 - v.y) / 2) * H;
+      it.marker.visible = facing;
+      it.marker.scale.setScalar(THREE.MathUtils.clamp(it.anchor.distanceTo(camera.position) * 2.4, 0.25, 1.6)); // mesmo tamanho na tela
+    }
+    const a = quiz.alvo;
+    if (a && ring.parentNode) {
+      ring.setAttribute('cx', a.sx); ring.setAttribute('cy', a.sy);
+      ring.style.display = a.marker.visible ? '' : 'none';
+    }
   }
 
   function select(item) {
@@ -118,6 +177,7 @@ export function createLandmarks({ scene, camera, viewport, onPick, reservedBotto
   const v = new THREE.Vector3();
   function update(now) {
     if (!items.length) return;
+    if (quiz) return updateQuiz();
     // o lado fica travado (troca só pelo botão); 'all' = osso da linha média, mostra tudo
     if (side !== 'all' && !items.some((i) => i.lm.side === side)) side = items.some((i) => i.lm.side === 'r') ? 'r' : 'l';
     const check = now - lastCheck > 120; if (check) lastCheck = now;
@@ -182,5 +242,5 @@ export function createLandmarks({ scene, camera, viewport, onPick, reservedBotto
     }
   }
 
-  return { ready: loading, has, show, hide, update, select, sideBox, setSide, hasBothSides, get side() { return side; }, get active() { return active; } };
+  return { ready: loading, has, show, hide, update, select, sideBox, setSide, hasBothSides, entries, quizShow, quizMark, quizPick, get side() { return side; }, get active() { return active; } };
 }
