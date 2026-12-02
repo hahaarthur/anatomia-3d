@@ -177,10 +177,10 @@ function applyLayers() {
     const isSel = p === state.selected;
     const descascado = p.system === 'musculos' && p.camada <= state.tirar; // camada de fora retirada
     // quiz: só o conjunto escolhido para a pergunta (sem o órgão inteiro cobrindo a divisão perguntada, etc.)
-    p.group.visible = state.isolated ? p === state.isolated : state.quizSet ? state.quizSet.has(p) || isSel : (L.visible && !descascado) || (focus && isSel);
+    p.group.visible = state.isolated ? p === state.isolated : state.quizSet ? (state.quizSet.has(p) && !state.quizGhost?.has(p)) || isSel : (L.visible && !descascado) || (focus && isSel);
     let op = state.isolated ? 1 : L.opacity;
     if (focus) op = isSel ? 1 : Math.min(op, state.quizSet ? 0.2 : GHOST_OPACITY); // quiz: pouca coisa em volta, pode ser mais visível
-    else if (state.quizGhost?.has(p)) op = Math.min(op, 0.14); // quiz "onde": o que tapa a região fica translúcido (e não responde ao toque)
+    // quiz: nada translúcido (órgão transparente fica ilegível); o que tapa some em vez de ficar fantasma
     const changed = p.material.opacity !== op || p.material.transparent !== op < 1;
     p.material.opacity = op;
     p.material.transparent = op < 1;

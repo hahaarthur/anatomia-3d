@@ -311,7 +311,7 @@ export function createQuiz(app) {
       app.frameQuiz(p, 'onde');
       return;
     }
-    // qual / latim: a estrutura destacada; em volta, só a vizinhança, translúcida
+    // qual / latim: a estrutura destacada; em volta, só a vizinhança (opaca)
     mostrarSistemas(sist);
     state.quizSet = conjunto(p, sist, 'qual');
     if (q.tipo === 'qual') { el.prompt.textContent = 'Qual é a estrutura destacada?'; opcoes(alternativas(p, 'name'), p.name); }
@@ -320,7 +320,7 @@ export function createQuiz(app) {
     app.applyLayers(); app.paint();
     app.frameQuiz(p, 'qual'); // escolhe o lado com a vizinhança ainda opaca (o que menos tapa a estrutura)
     tirarDaFrente(p);
-    state.ghost = true; app.applyLayers();
+    app.applyLayers(); // vizinhança continua opaca: o que tapava a estrutura já saiu do conjunto
   }
 
   async function perguntaAcidente(q) {
