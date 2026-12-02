@@ -106,9 +106,11 @@ export function createLandmarks({ scene, camera, viewport, onPick, reservedBotto
   let quiz = null;
   const ring = document.createElementNS(SVGNS, 'circle'); ring.setAttribute('class', 'lm-ring'); ring.setAttribute('r', '14');
   const quizGeo = new THREE.SphereGeometry(0.0032, 16, 12);
-  const quizHot = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
-  const quizOk = new THREE.MeshBasicMaterial({ color: 0x22c55e });
-  const quizBad = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+  // desenhados por cima (o ponto não afunda no osso alisado); pontos do lado de trás já somem pela normal
+  const quizHot = new THREE.MeshBasicMaterial({ color: 0x00e5ff, depthTest: false });
+  const quizOk = new THREE.MeshBasicMaterial({ color: 0x22c55e, depthTest: false });
+  const quizBad = new THREE.MeshBasicMaterial({ color: 0xef4444, depthTest: false });
+  const quizDot = new THREE.MeshBasicMaterial({ color: 0xff7a1a, depthTest: false });
   const entries = (partId) => (data && data[partId]) || [];
   // modo 'qual'/'latim': só o ponto perguntado, com um anel; 'onde': todos os pontos daquele lado, para tocar
   async function quizShow(part, lista, alvo, modo) {
@@ -117,7 +119,7 @@ export function createLandmarks({ scene, camera, viewport, onPick, reservedBotto
     bonePart = part; side = 'all';
     for (const lm of lista) {
       const anchor = new THREE.Vector3(...lm.anchor);
-      const marker = new THREE.Mesh(quizGeo, lm === alvo && modo !== 'onde' ? quizHot : markerMat); marker.position.copy(anchor);
+      const marker = new THREE.Mesh(quizGeo, lm === alvo && modo !== 'onde' ? quizHot : quizDot); marker.position.copy(anchor); marker.renderOrder = 10;
       group.add(marker);
       items.push({ lm, info: lm.info, anchor, marker, sx: 0, sy: 0 });
     }

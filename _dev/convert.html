@@ -19,7 +19,8 @@ import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as G from './z-groups.js';
 import { MeshoptEncoder } from 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.21.0/meshopt_encoder.module.js';
-await MeshoptEncoder.ready;
+import { MeshoptSimplifier } from 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.21.0/meshopt_simplifier.module.js';
+await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
 
 const out = document.getElementById('out');
 const log = (s) => { out.textContent += s + '\n'; console.log(s); };
@@ -106,6 +107,86 @@ function writeGlb(parts) {
   return new Blob([head, jb, binHead, ...chunks]);
 }
 
+// ---------- Refino de malha (meio-termo entre qualidade e peso) ----------
+// As malhas do Z-Anatomy/BodyParts3D são simplificadas e algumas ficam facetadas (aresta média de 3-4 mm).
+// Para cada estrutura mais grossa que o alvo: 1 subdivisão de Loop (arredonda as facetas) e depois
+// simplifica de volta até o orçamento de triângulos pela área (aresta-alvo). As que já são finas ficam como estão.
+const REFINE = { esqueleto: { edge: 0.0016 }, musculos: { edge: 0.0026 } }; // metros
+function meshStats(pos, idx) {
+  let area = 0; const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let t = 0; t < idx.length; t += 3) {
+    a.fromArray(pos, idx[t] * 3); b.fromArray(pos, idx[t + 1] * 3); c.fromArray(pos, idx[t + 2] * 3);
+    area += b.sub(a).cross(c.sub(a)).length() / 2;
+  }
+  const tris = idx.length / 3, triArea = area / Math.max(1, tris);
+  return { area, tris, edge: Math.sqrt(triArea / 0.433) }; // aresta de um triângulo equilátero de mesma área
+}
+// Loop: vértices novos no meio das arestas (3/8, 3/8, 1/8, 1/8); os antigos vão para a média de Loop
+// (arredonda as quinas; a peça encolhe só décimos de mm). Aresta de borda/não-manifold: ponto médio.
+function loopSubdivide(pos, idx) {
+  const nv = pos.length / 3, edges = new Map(), ek = (a, b) => (a < b ? a * 4194304 + b : b * 4194304 + a);
+  for (let t = 0; t < idx.length; t += 3) for (let k = 0; k < 3; k++) {
+    const a = idx[t + k], b = idx[t + (k + 1) % 3], o = idx[t + (k + 2) % 3], key = ek(a, b);
+    const e = edges.get(key); if (e) e.opp.push(o); else edges.set(key, { a, b, opp: [o], id: -1 });
+  }
+  const np = new Float64Array((nv + edges.size) * 3);
+  const nb = Array.from({ length: nv }, () => []), bad = new Uint8Array(nv);
+  let n = nv;
+  for (const e of edges.values()) {
+    e.id = n++;
+    const { a, b, opp } = e;
+    for (let k = 0; k < 3; k++) {
+      np[e.id * 3 + k] = opp.length === 2
+        ? 0.375 * (pos[a * 3 + k] + pos[b * 3 + k]) + 0.125 * (pos[opp[0] * 3 + k] + pos[opp[1] * 3 + k])
+        : 0.5 * (pos[a * 3 + k] + pos[b * 3 + k]);
+    }
+    nb[a].push(b); nb[b].push(a);
+    if (opp.length !== 2) { bad[a] = 1; bad[b] = 1; }
+  }
+  for (let i = 0; i < nv; i++) {
+    const m = nb[i].length;
+    for (let k = 0; k < 3; k++) {
+      const v0 = pos[i * 3 + k];
+      if (bad[i] || m < 3) { np[i * 3 + k] = v0; continue; }
+      const beta = m === 3 ? 3 / 16 : 3 / (8 * m);
+      let s = 0; for (const j of nb[i]) s += pos[j * 3 + k];
+      const loop = (1 - m * beta) * v0 + beta * s;
+      np[i * 3 + k] = loop;
+    }
+  }
+  const ni = new Uint32Array(idx.length * 4);
+  for (let t = 0, o = 0; t < idx.length; t += 3) {
+    const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+    const ab = edges.get(ek(a, b)).id, bc = edges.get(ek(b, c)).id, ca = edges.get(ek(c, a)).id;
+    ni.set([a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca], o); o += 12;
+  }
+  return { pos: Float32Array.from(np), idx: ni };
+}
+function refine(p, { edge }) {
+  if (!p.idx.length) return null;
+  const s = meshStats(p.pos, p.idx);
+  if (s.edge < edge * 1.2) return null; // já é fina o bastante
+  const budget = Math.ceil(s.area / (0.433 * edge * edge)); // triângulos com a aresta-alvo
+  const sub = loopSubdivide(p.pos, p.idx);
+  const target = Math.min(sub.idx.length, Math.max(p.idx.length, budget * 3)); // em índices
+  let idx = sub.idx;
+  if (target < sub.idx.length) {
+    // erro máximo de 0,3 mm (o simplificador mede o erro relativo ao tamanho da peça)
+    const bb = new THREE.Box3().setFromArray(sub.pos), diag = bb.getSize(new THREE.Vector3()).length();
+    const [out] = MeshoptSimplifier.simplify(sub.idx, sub.pos, 3, Math.floor(target / 3) * 3, 0.0003 / Math.max(1e-4, diag), []);
+    idx = out;
+  }
+  // tira os vértices que sobraram sem triângulo
+  const map = new Int32Array(sub.pos.length / 3).fill(-1), pos = [];
+  const nidx = new Uint32Array(idx.length);
+  for (let i = 0; i < idx.length; i++) {
+    let m = map[idx[i]]; if (m < 0) { m = map[idx[i]] = pos.length / 3; pos.push(sub.pos[idx[i] * 3], sub.pos[idx[i] * 3 + 1], sub.pos[idx[i] * 3 + 2]); }
+    nidx[i] = m;
+  }
+  const before = s.tris; p.pos = Float32Array.from(pos); p.idx = nidx;
+  return { before, after: nidx.length / 3 };
+}
+
 // Remove triângulos de "trim" que ficam na frente (+z) de "keep", dentro da área dele (grade x/y de 3 mm)
 function trimCover(keep, trim) {
   if (!keep || !trim) return;
@@ -184,6 +265,11 @@ async function convert(layer, sources) {
     trimCover(reto, byKey('Internal_abdominal_oblique_muscle') || acc.get('obliquo-interno'));
   }
   const parts = [...acc.values()].map((a) => ({ id: a.id, pos: Float32Array.from(a.pos), idx: Uint32Array.from(a.idx), n: a.n }));
+  if (REFINE[layer] && !new URLSearchParams(location.search).has('cru')) {
+    let antes = 0, depois = 0, mexidas = 0;
+    for (const p of parts) { const t0 = p.idx.length / 3; const r = refine(p, REFINE[layer]); antes += t0; depois += p.idx.length / 3; if (r) mexidas++; }
+    log(`  refino: ${mexidas} de ${parts.length} estruturas refinadas; triângulos ${antes} -> ${depois} (${(depois / antes).toFixed(2)}x)`);
+  }
   if (items.size) { // lista de estruturas individuais (para traduzir e para o app)
     await fetch(`${layer}-items.json`, { method: 'PUT', body: JSON.stringify([...items.values()], null, 1) });
     log(`  ${items.size} estruturas individuais -> _dev/${layer}-items.json`);

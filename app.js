@@ -7,6 +7,9 @@ import { SYSTEMS, buildParts, REGION_LABELS, BODY_AREAS, AREA_OF_REGION, regionS
 import { prepareMuscleGeometry, applyMuscleMaterial } from './muscle-look.js';
 import { createLandmarks } from './landmarks.js';
 import { createQuiz } from './quiz.js';
+import { createRefino } from './refino.js';
+const refino = createRefino(); // malha mais lisa só na peça em foco
+let refinoTimer = 0;
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 // Estrutura de busca (BVH): clique, passar do mouse e "tem osso na frente?" ficam milhares de vezes mais leves
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -183,6 +186,9 @@ function applyLayers() {
     if (changed) p.material.needsUpdate = true;
   }
   $('#show-all').hidden = !state.isolated && !focus;
+  // peça em foco/isolada: malha lisa. Roda quando a câmera para (no celular leva um instante; assim não engasga a animação)
+  const quer = [state.isolated, focus ? state.selected : null];
+  clearTimeout(refinoTimer); refinoTimer = setTimeout(() => refino.focar(quer), state.anim ? 760 : 30);
 }
 
 // cor de seleção: ciano elétrico, que se destaca de músculo (vermelho), osso (marfim), nervo (amarelo) e órgãos
