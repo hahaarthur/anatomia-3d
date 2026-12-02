@@ -47,13 +47,18 @@ controls.minDistance = 0.25;
 controls.maxDistance = 7;
 controls.update();
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3440, 0.35));
-const key = new THREE.DirectionalLight(0xfff4e6, 1.6);
-key.position.set(2, 3, 2.5);
-scene.add(key);
-const rim = new THREE.DirectionalLight(0x9fc4ff, 0.8);
-rim.position.set(-2, 1.5, -2.5);
-scene.add(rim);
+// As luzes andam junto com a câmera: o lado que está sendo visto fica sempre iluminado
+// (antes, olhando por trás ou por baixo, o osso ficava na sombra). A luz principal vem de cima e
+// de lado, meio rasante, para marcar relevos, fissuras e acidentes ósseos.
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3440, 0.3));
+scene.add(camera);
+const lightAim = new THREE.Object3D(); lightAim.position.set(0, 0, -1); camera.add(lightAim);
+const key = new THREE.DirectionalLight(0xfff4e6, 1.9);
+key.position.set(-1.1, 1.4, 0.6); key.target = lightAim; camera.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.45);
+fill.position.set(1.4, -0.3, 0.8); fill.target = lightAim; camera.add(fill);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 0.7);
+rim.position.set(0.6, 1, -1.2); rim.target = lightAim; camera.add(rim);
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(0.55, 48),
   new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25 })
@@ -169,7 +174,7 @@ function applyLayers() {
     // quiz: só o conjunto escolhido para a pergunta (sem o órgão inteiro cobrindo a divisão perguntada, etc.)
     p.group.visible = state.isolated ? p === state.isolated : state.quizSet ? state.quizSet.has(p) || isSel : (L.visible && !descascado) || (focus && isSel);
     let op = state.isolated ? 1 : L.opacity;
-    if (focus) op = isSel ? 1 : Math.min(op, GHOST_OPACITY);
+    if (focus) op = isSel ? 1 : Math.min(op, state.quizSet ? 0.2 : GHOST_OPACITY); // quiz: pouca coisa em volta, pode ser mais visível
     else if (state.quizGhost?.has(p)) op = Math.min(op, 0.14); // quiz "onde": o que tapa a região fica translúcido (e não responde ao toque)
     const changed = p.material.opacity !== op || p.material.transparent !== op < 1;
     p.material.opacity = op;
@@ -182,6 +187,7 @@ function applyLayers() {
 
 // cor de seleção: ciano elétrico, que se destaca de músculo (vermelho), osso (marfim), nervo (amarelo) e órgãos
 const SELECT_COLOR = 0x00e5ff;
+const QUIZ_TINT = new THREE.Color(SELECT_COLOR);
 function paint() {
   for (const p of parts) {
     const sel = p === state.selected && p !== state.lmPart; // no modo acidentes o osso fica na cor normal
@@ -190,6 +196,8 @@ function paint() {
     m.color.setHex(sel ? SELECT_COLOR : m.userData.baseColor); // pinta a estrutura toda (não só soma brilho)
     m.emissive.setHex(sel ? SELECT_COLOR : p === state.hovered ? 0x2a2a2a : 0x000000);
     m.emissiveIntensity = sel ? 0.35 : 1; // o brilho da seleção pulsa no loop (tick)
+    // quiz: ciano mais suave (mistura com a cor de verdade e quase sem brilho), para o relevo da estrutura aparecer
+    if (sel && state.mode === 'quiz') { m.color.setHex(m.userData.baseColor).lerp(QUIZ_TINT, 0.5); m.emissive.setHex(0x0099aa); m.emissiveIntensity = 0.12; }
   }
 }
 
@@ -674,7 +682,7 @@ function closeSheet() {
 // ---------- Abas ----------
 const quiz = createQuiz({
   parts, state, AREA_OF_REGION, ensureLayer, applyLayers: () => { applyLayers(); renderLayers(); }, paint, focusOn, frameRegion, flash,
-  frameQuiz, fitSphere, boxOf, boxLado, landmarks, THREE,
+  frameQuiz, fitSphere, boxOf, boxLado, samplePoints, landmarks, THREE,
   el: { setup: $('#quiz-setup'), result: $('#quiz-result'), bar: $('#quizbar'), prompt: $('#quiz-prompt'), opts: $('#quiz-opts'),
     feedback: $('#quiz-feedback'), prog: $('#quiz-prog'), skip: $('#quiz-skip'), exit: $('#quiz-exit') },
 });

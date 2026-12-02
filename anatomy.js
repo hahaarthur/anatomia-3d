@@ -701,9 +701,10 @@ export function buildParts(extra = {}) {
     const Mat = def.system === 'orgaos' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
     const material = new Mat({
       color: bone ? 0xcdb48e : def.color, // osso real: marfim levemente amarelado, não branco chapado
-      roughness: bone ? 0.72 : def.system === 'orgaos' ? 0.42 : def.system === 'musculos' ? 0.55 : 0.6,
+      // osso: um pouco menos fosco e menos luz "de ambiente", para a luz direta desenhar o relevo
+      roughness: bone ? 0.62 : def.system === 'orgaos' ? 0.42 : def.system === 'musculos' ? 0.55 : 0.6,
       metalness: 0,
-      envMapIntensity: bone ? 0.9 : 0.7,
+      envMapIntensity: bone ? 0.6 : 0.7,
       // nariz e orelha vêm da pele (casca com face de dentro): só a face de fora, senão a de dentro aparece em manchas
       side: SKIN_SHELL.has(def.id) ? THREE.FrontSide : THREE.DoubleSide,
     });

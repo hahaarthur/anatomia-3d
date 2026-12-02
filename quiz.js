@@ -219,6 +219,18 @@ export function createQuiz(app) {
     const vp = vol(bp), r = bp.getSize(new THREE.Vector3()).length() / 2;
     const perto = Math.max(0.12, r * 3);
     const set = new Set([p]);
+    // "qual": de contexto, só as estruturas da mesma região e do mesmo sistema (os outros brônquios, os outros
+    // segmentos do fígado...). Região com pouca coisa: as do mesmo sistema que estão perto.
+    if (modo === 'qual') {
+      const mesmas = parts.filter((q) => q !== p && q.real && q.system === p.system && q.region === p.region && !(q.system === 'musculos' && q.camada <= state.tirar));
+      const lista = mesmas.length >= 2 ? mesmas : parts.filter((q) => q !== p && q.real && q.system === p.system && app.boxLado(q).distanceToPoint(c) < perto);
+      for (const q of lista) {
+        const bq = app.boxLado(q);
+        if (bq.containsBox(bp) && vol(bq) > vp * 3) continue; // quem embrulha a estrutura
+        set.add(q);
+      }
+      return set;
+    }
     for (const q of parts) {
       if (q === p || !q.real || !sistemas.includes(q.system)) continue;
       if (q.system === 'musculos' && q.camada <= state.tirar) continue;
@@ -238,6 +250,23 @@ export function createQuiz(app) {
     const out = new Set();
     for (const q of set) if (q !== p && !(q.region === p.region && q.system === p.system) && app.boxLado(q).intersectsBox(reg)) out.add(q);
     return out;
+  }
+
+  // "qual": tira o que fica entre a câmera (onde ela vai parar) e a estrutura. O resto da vizinhança
+  // continua translúcido em volta, para dar a noção de onde ela está.
+  function tirarDaFrente(p) {
+    const cam = state.anim?.p1; if (!cam || !state.quizSet) return;
+    const pts = [...app.samplePoints(p, 14), app.boxLado(p).getCenter(new THREE.Vector3())];
+    const rc = new THREE.Raycaster(); rc.firstHitOnly = true;
+    for (const q of [...state.quizSet]) {
+      if (q === p) continue;
+      if (app.boxLado(q).containsPoint(cam)) { state.quizSet.delete(q); continue; }
+      for (const pt of pts) {
+        const d = cam.distanceTo(pt);
+        rc.set(cam, pt.clone().sub(cam).normalize()); rc.far = d - 0.003;
+        if (rc.intersectObject(q.group, true).length) { state.quizSet.delete(q); break; }
+      }
+    }
   }
 
   function mostrarSistemas(sistemas, tirar = 0) {
@@ -290,6 +319,7 @@ export function createQuiz(app) {
     state.selected = p; state.ghost = false;
     app.applyLayers(); app.paint();
     app.frameQuiz(p, 'qual'); // escolhe o lado com a vizinhança ainda opaca (o que menos tapa a estrutura)
+    tirarDaFrente(p);
     state.ghost = true; app.applyLayers();
   }
 
