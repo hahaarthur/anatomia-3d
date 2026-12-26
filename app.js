@@ -172,6 +172,7 @@ function ensureLayer(sys) {
 const GHOST_OPACITY = 0.08; // baixo porque várias camadas translúcidas se somam na frente
 const focusing = () => state.ghost && !!state.selected && !state.isolated;
 function applyLayers() {
+  if (!state.terr && !$('#traj-ctl').hidden) { $('#traj-ctl').hidden = true; $('#btn-traj').setAttribute('aria-pressed', 'false'); } // saiu do trajeto por outro caminho
   for (const s of SYSTEMS) if (state.layers[s.id].visible || state.isolated?.system === s.id) ensureLayer(s.id);
   const T = state.isolated || state.quizSet ? null : state.terr;
   const focus = focusing();
@@ -783,6 +784,81 @@ function mostrarExame(k) {
 }
 $('#corte-exame').addEventListener('click', (e) => { const b = e.target.closest('[data-exame]'); if (b) { exameTipo = b.dataset.exame; ligarCorte(corte.eixo); } });
 $('#btn-corte').addEventListener('click', () => ligarCorte(corte.eixo ? null : 'axial'));
+// Trajetos: uma rede inteira (plexo braquial, polígono de Willis) mostrada sozinha, na ordem do caminho, com o que cada parte faz
+const TRAJETOS = {
+  plexo: { nome: 'Plexo braquial', sistema: 'nervos', dica: 'Raízes, troncos, divisões, fascículos e ramos terminais (C5 a T1). Toque numa parte para destacar.', passos: [
+    ['Raízes', 'n-roots-of-brachial-plexus', 'Ramos anteriores de C5 a T1, entre os escalenos anterior e médio.'],
+    ['Troncos', 'n-superior-trunk-of-brachial-plexus', 'C5 e C6. Lesão alta (Erb): braço aduzido e rodado para dentro, "gorjeta de garçom".'],
+    ['Troncos', 'n-middle-trunk-of-brachial-plexus', 'Só C7.'],
+    ['Troncos', 'n-inferior-trunk-of-brachial-plexus', 'C8 e T1. Lesão baixa (Klumpke): mão em garra, pode vir com Horner.'],
+    ['Ramos dos troncos', 'n-suprascapular-nerve', 'Do tronco superior: supraespinal e infraespinal.'],
+    ['Ramos dos troncos', 'n-subclavian-nerve', 'Do tronco superior: músculo subclávio.'],
+    ['Divisões', 'n-anterior-division-of-superior-trunk-of-brachial-plexus', 'Com a anterior do tronco médio forma o fascículo lateral.'],
+    ['Divisões', 'n-anterior-division-of-middle-trunk-of-brachial-plexus', 'Vai para o fascículo lateral.'],
+    ['Divisões', 'n-anterior-division-of-inferior-trunk-of-brachial-plexus', 'Continua como fascículo medial.'],
+    ['Divisões', 'n-posterior-division-of-superior-trunk-of-brachial-plexus', 'As três divisões posteriores formam o fascículo posterior.'],
+    ['Divisões', 'n-posterior-division-of-middle-trunk-of-brachial-plexus', 'Vai para o fascículo posterior.'],
+    ['Divisões', 'n-posterior-division-of-inferior-trunk-of-brachial-plexus', 'Vai para o fascículo posterior.'],
+    ['Fascículos', 'n-lateral-cord-of-brachial-plexus', 'Lateral à artéria axilar. Dá o peitoral lateral, o musculocutâneo e a raiz lateral do mediano.'],
+    ['Fascículos', 'n-medial-cord-of-brachial-plexus', 'Medial à artéria axilar. Dá o peitoral medial, os cutâneos mediais, o ulnar e a raiz medial do mediano.'],
+    ['Fascículos', 'n-posterior-cord-of-brachial-plexus', 'Atrás da artéria axilar. Dá os subescapulares, o toracodorsal, o axilar e o radial.'],
+    ['Ramos dos fascículos', 'n-lateral-pectoral-nerve', 'Peitoral maior.'],
+    ['Ramos dos fascículos', 'n-medial-pectoral-nerve', 'Peitoral menor e maior.'],
+    ['Ramos dos fascículos', 'n-medial-brachial-cutaneous-nerve', 'Pele da face medial do braço.'],
+    ['Ramos dos fascículos', 'n-medial-antebrachial-cutaneous-nerve', 'Pele da face medial do antebraço.'],
+    ['Ramos dos fascículos', 'n-superior-subscapular-nerve', 'Subescapular.'],
+    ['Ramos dos fascículos', 'n-thoracodorsal-nerve', 'Latíssimo do dorso.'],
+    ['Ramos dos fascículos', 'n-inferior-subscapular-nerve', 'Subescapular e redondo maior.'],
+    ['Ramos terminais', 'n-musculocutaneous-nerve', 'C5 a C7. Fura o coracobraquial; flexores do braço (bíceps, braquial).'],
+    ['Ramos terminais', 'n-median-nerve', 'C6 a T1. Flexores do antebraço e eminência tenar; túnel do carpo.'],
+    ['Ramos terminais', 'n-ulnar-nerve', 'C8 e T1. Passa atrás do epicôndilo medial; intrínsecos da mão, garra ulnar.'],
+    ['Ramos terminais', 'n-axillary-nerve', 'C5 e C6. Contorna o colo cirúrgico do úmero; deltoide e redondo menor.'],
+    ['Ramos terminais', 'n-radial-nerve', 'C5 a T1. Sulco do nervo radial; todos os extensores, mão caída.'],
+  ] },
+  willis: { nome: 'Polígono de Willis', sistema: 'arterias', dica: 'Anel na base do cérebro que une as carótidas internas ao sistema vertebrobasilar. Toque numa parte para destacar.', passos: [
+    ['Chegada posterior', 'a-vertebral-artery', 'Sobe pelos forames transversários e entra pelo forame magno. As duas se unem na basilar.'],
+    ['Chegada posterior', 'a-posterior-inferior-cerebellar-artery', 'Ramo da vertebral. Oclusão: síndrome bulbar lateral (Wallenberg).'],
+    ['Chegada posterior', 'a-basilar-artery', 'Sobe na frente da ponte e termina nas duas cerebrais posteriores.'],
+    ['Chegada posterior', 'a-anterior-inferior-cerebellar-artery', 'Ramo da basilar para o cerebelo e a ponte lateral.'],
+    ['Chegada posterior', 'a-superior-cerebellar-artery', 'Último ramo antes da bifurcação; o nervo oculomotor passa entre ela e a cerebral posterior.'],
+    ['Chegada anterior', 'a-internal-carotid-artery', 'Entra pelo canal carótico e termina em cerebral anterior e cerebral média.'],
+    ['O anel', 'a-posterior-cerebral-artery', 'Lobo occipital. Oclusão: hemianopsia homônima contralateral.'],
+    ['O anel', 'a-posterior-communicating-artery', 'Une a carótida interna à cerebral posterior. Aneurisma aqui comprime o nervo oculomotor.'],
+    ['O anel', 'a-anterior-cerebral-artery', 'Face medial do hemisfério. Oclusão: fraqueza maior na perna contralateral.'],
+    ['O anel', 'a-anterior-communicating-artery', 'Une as duas cerebrais anteriores. Local mais comum de aneurisma sacular.'],
+    ['Saída lateral', 'a-middle-cerebral-artery-m1-segment', 'Não faz parte do anel. Oclusão: fraqueza em face e braço contralaterais e afasia no hemisfério dominante.'],
+  ] },
+};
+const traj = { qual: null };
+async function verTrajeto(qual) {
+  const t = TRAJETOS[qual], ctl = $('#traj-ctl');
+  traj.qual = qual || null; ctl.hidden = !t; $('#btn-traj').setAttribute('aria-pressed', String(!!t));
+  if (!t) { if (state.terr && !state.terr.de) { state.terr = null; applyLayers(); renderInfo(); } return; }
+  if (corte.eixo) ligarCorte(corte.eixo);
+  ctl.querySelector('.qz-chips').innerHTML = Object.entries(TRAJETOS).map(([k, x]) => `<button type="button" class="qz-chip qz-n${k === qual ? ' on' : ''}" data-traj="${k}">${x.nome}</button>`).join('');
+  ctl.querySelector('.traj-dica').textContent = t.dica;
+  stopLandmarks(); select(null);
+  state.isolated = null; state.ghost = false; state.terr = { de: null, set: new Set() };
+  ctl.hidden = false; $('#btn-traj').setAttribute('aria-pressed', 'true');
+  await Promise.all([ensureLayer(t.sistema), ensureLayer('esqueleto')]);
+  if (traj.qual !== qual || !state.terr) return;
+  const acha = (id) => parts.find((p) => p.id === id), ps = t.passos.map(([, id]) => acha(id)).filter((p) => p?.real);
+  let grupo = '';
+  ctl.querySelector('.traj-lista').innerHTML = t.passos.map(([g, id, nota]) => { const p = acha(id); if (!p?.real) return ''; const cab = g !== grupo ? `<li class="traj-grupo">${g}</li>` : ''; grupo = g; return `${cab}<li><button type="button" data-passo="${id}"><strong>${p.name}</strong><span>${nota}</span></button></li>`; }).join('');
+  state.terr = { de: null, set: new Set(ps) };
+  applyLayers(); paint(); renderInfo();
+  const box = new THREE.Box3(); for (const p of ps) box.union(boxOf(p));
+  if (!box.isEmpty()) fitSphere(box.getCenter(new THREE.Vector3()), Math.max(box.getSize(new THREE.Vector3()).length() / 2, 0.08), camera.position.clone().sub(controls.target));
+}
+$('#btn-traj').addEventListener('click', () => verTrajeto($('#traj-ctl').hidden ? 'plexo' : null));
+$('#traj-ctl').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-traj]'), b = e.target.closest('[data-passo]');
+  if (c) return verTrajeto(c.dataset.traj);
+  if (!b) return;
+  const p = parts.find((x) => x.id === b.dataset.passo); if (!p) return;
+  for (const x of $('#traj-ctl').querySelectorAll('[data-passo]')) x.classList.toggle('on', x === b);
+  select(p);
+});
 $('#btn-derm').addEventListener('click', () => import('./dermatomos.js').then((m) => m.abrirDermatomos()));
 $('#corte-ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-eixo]'); if (b) ligarCorte(b.dataset.eixo); });
 $('#corte-pos').addEventListener('input', () => ligarCorte(corte.eixo));
