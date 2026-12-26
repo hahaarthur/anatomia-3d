@@ -32,6 +32,7 @@ export const salvarArquivo = (arq) => tx('arquivos', 'readwrite', (a) => a.put(a
 export const apagar = (materia) => tx(['materias', 'arquivos'], 'readwrite', (m, a) => {
   m.delete(materia.id);
   for (const f of materia.fontes || []) if (f.arquivo) a.delete(f.arquivo);
+  for (const id of new Set((materia.cartoes || []).map((c) => c.img).filter(Boolean))) a.delete(id);
 });
 // pede ao navegador para não limpar os dados sozinho quando faltar espaço
 export const persistir = () => navigator.storage?.persist?.().catch(() => false);

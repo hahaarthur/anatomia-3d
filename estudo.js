@@ -3,6 +3,7 @@
 import * as DB from './estudo-db.js';
 import * as IA from './estudo-ia.js';
 import { lerFonte, ACEITA } from './estudo-arquivos.js';
+import { instalar } from './estudo-mais.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const embaralhar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -14,6 +15,8 @@ const NOVOS_POR_VEZ = 20, SEG_POR_QUESTAO = 90, MAX_ENVIO = 23e6; // 23 MB viram
 let root = null, app = null, materias = null;
 let tela = { nome: 'inicio' }; // o que está aberto; continua igual ao trocar de aba e voltar
 let form = null, geracao = null, relogio = 0;
+// pontos de encaixe do estudo-mais.js (telas e ações extras)
+const EXTRA = {}, CHIPS = {}, ENVIOS = {}, MUDANCAS = {};
 
 export async function abrirEstudo(el, ctx) {
   if (!root) { root = el; app = ctx; root.addEventListener('click', aoClicar); root.addEventListener('change', aoMudar); root.addEventListener('submit', aoEnviar); root.addEventListener('input', aoDigitar); }
@@ -65,9 +68,11 @@ function render(manterRolagem = false) {
   const y = root.scrollTop;
   root.innerHTML = `<div class="es-pagina">${(TELAS[tela.nome] || TELAS.inicio)()}</div>`;
   root.scrollTop = manterRolagem ? y : 0;
+  EXTRA.aposRender?.();
   if (tela.nome === 'prova' && tela.fim) { tique(); relogio = setInterval(tique, 1000); }
 }
 const ir = (nome, extra = {}) => { tela = { nome, ...extra }; render(); };
+const abrirTela = (t) => { tela = t; render(); };
 
 const TELAS = {
   inicio() {
@@ -81,6 +86,7 @@ const TELAS = {
         <button type="button" class="btn" data-a="nova">Criar do meu material</button>
         <button type="button" class="btn ghost" data-a="ir" data-v="atlas">Criar do atlas</button>
       </div>
+      ${EXTRA.inicio?.() || ''}
       ${ord.length ? `<ul class="es-lista">${ord.map((m) => {
         const r = vistosHoje(m).length, h = m.historico?.at(-1);
         return `<li><button type="button" class="es-materia" data-a="abrir" data-v="${esc(m.id)}">
@@ -103,9 +109,12 @@ const TELAS = {
         </div>
         <label class="es-campo"><span>Ou cole um texto</span><textarea name="texto" rows="4" placeholder="Anotações da aula, trecho do livro…">${esc(form.texto)}</textarea></label>
         <p class="qz-label">Questões</p>${chips('nQuestoes', [[0, 'Nenhuma'], [10, '10'], [20, '20'], [30, '30']], form.nQuestoes)}
+        <p class="qz-label">Estilo das questões</p>${chips('estilo', [['padrao', 'Prova da faculdade'], ['residencia', 'Residência (caso clínico, 5 alternativas)']], form.estilo)}
+        ${form.estilo === 'residencia' ? `<p class="qz-label">Grande área</p>${chips('area', [['', 'Qualquer'], ...IA.GRANDES_AREAS], form.area)}` : ''}
         <p class="qz-label">Dificuldade</p>${chips('nivel', [['facil', 'Fácil'], ['medio', 'Média'], ['dificil', 'Difícil']], form.nivel)}
         <p class="qz-label">Flashcards</p>${chips('nCartoes', [[0, 'Nenhum'], [15, '15'], [30, '30'], [50, '50']], form.nCartoes)}
         <p class="qz-label">Resumo</p>${chips('resumo', [[1, 'Fazer'], [0, 'Não fazer']], form.resumo)}
+        <p class="qz-label">Mnemônicos (macetes)</p>${chips('mnemonicos', [[1, 'Fazer'], [0, 'Não fazer']], form.mnemonicos)}
         <p class="es-erro" role="alert">${esc(form.erro || '')}</p>
         ${chave ? `<button class="btn qz-go" ${form.lendo ? 'disabled' : ''}>Gerar</button>
           <button type="button" class="es-link" data-a="copiar-modo">Usar outro chat de IA em vez da minha chave</button>`
@@ -136,10 +145,10 @@ const TELAS = {
   materia() {
     const m = materiaAtual(); if (!m) return TELAS.inicio();
     const aba = tela.aba || (m.resumo ? 'resumo' : m.questoes.length ? 'questoes' : 'cartoes');
-    const abas = [['resumo', 'Resumo'], ['questoes', `Questões (${m.questoes.length})`], ['cartoes', `Flashcards (${m.cartoes.length})`]];
+    const abas = [['resumo', 'Resumo'], ['questoes', `Questões (${m.questoes.length})`], ['cartoes', `Flashcards (${m.cartoes.length})`], ['mais', 'Mais']];
     return `${topo(m.nome, 'inicio', `<button type="button" class="btn ghost" data-a="opcoes">Opções</button>`)}
       <div class="es-abas">${abas.map(([k, t]) => `<button type="button" class="${k === aba ? 'on' : ''}" aria-pressed="${k === aba}" data-a="aba" data-v="${k}">${t}</button>`).join('')}</div>
-      ${{ resumo: abaResumo, questoes: abaQuestoes, cartoes: abaCartoes }[aba](m)}`;
+      ${{ resumo: abaResumo, questoes: abaQuestoes, cartoes: abaCartoes, mais: EXTRA.abaMais }[aba](m)}`;
   },
 
   prova() {
@@ -152,7 +161,7 @@ const TELAS = {
         const c = viu ? (a === q.certa ? 'certa' : k === r ? 'errada' : '') : k === r ? 'marcada' : '';
         return `<button type="button" class="es-alt ${c}" data-a="responder" data-v="${k}" ${viu ? 'disabled' : ''} ${sim ? `aria-pressed="${k === r}"` : ''}><b>${'ABCDEF'[k]}</b><span>${esc(a)}</span></button>`;
       }).join('')}</div>
-      ${viu ? `<div class="es-explica" role="status"><strong class="${q.alts[r] === q.certa ? 'ok' : 'err'}">${q.alts[r] === q.certa ? 'Certa' : 'Errada'}</strong>${q.explicacao ? `<p>${esc(q.explicacao)}</p>` : ''}${ver3d(q)}</div>` : ''}
+      ${viu ? `<div class="es-explica" role="status"><strong class="${q.alts[r] === q.certa ? 'ok' : 'err'}">${q.alts[r] === q.certa ? 'Certa' : 'Errada'}</strong>${q.explicacao ? `<p>${esc(q.explicacao)}</p>` : ''}${ver3d(q)}<button type="button" class="es-link" data-a="duvida" data-v="${i}">Não entendi: tirar dúvida com a IA</button></div>` : ''}
       <footer class="es-rodape">
         ${sim ? `<button type="button" class="btn ghost" data-a="passo" data-v="-1" ${i ? '' : 'disabled'}>Anterior</button>
           ${i < t.itens.length - 1 ? '<button type="button" class="btn" data-a="passo" data-v="1">Próxima</button>' : '<button type="button" class="btn" data-a="entregar">Entregar</button>'}`
@@ -165,14 +174,14 @@ const TELAS = {
     const certas = t.itens.filter((_, i) => ok(i)).length, pct = Math.round((certas / n) * 100), topicos = {};
     t.itens.forEach((q, i) => { const x = (topicos[q.topico] ??= [0, 0]); x[1]++; if (ok(i)) x[0]++; });
     const lista = Object.entries(topicos).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
-    const erros = t.itens.map((q, i) => [q, t.respostas[i]]).filter((_, i) => !ok(i));
+    const erros = t.itens.map((q, i) => [q, t.respostas[i], i]).filter((_, i) => !ok(i));
     return `${topo('Resultado', 'materia')}
       <p class="qz-placar"><strong>${pct}%</strong> <span>${certas} de ${n} certas</span></p>
       ${lista.length > 1 ? `<p class="qz-label">Por assunto</p><ul class="es-topicos">${lista.map(([k, [a, b]]) => `<li><span>${esc(k)}</span><em>${a}/${b}</em><i><u style="width:${(a / b) * 100}%"></u></i></li>`).join('')}</ul>` : ''}
       <div class="qz-acoes">${erros.length ? `<button type="button" class="btn" data-a="refazer">Refazer as erradas</button>
         <button type="button" class="btn ghost" data-a="erros-cartoes" ${t.virou ? 'disabled' : ''}>${t.virou ? 'Flashcards criados' : 'Virar flashcards'}</button>` : ''}</div>
-      ${erros.length ? `<p class="qz-label">Para revisar</p>${erros.map(([q, r]) => `<article class="es-erro-item"><p>${esc(q.enunciado)}</p>
-        <p class="ok">${esc(q.certa)}</p><p class="err">${r == null ? 'Sem resposta' : `Você marcou: ${esc(q.alts[r])}`}</p>${q.explicacao ? `<p class="es-dica">${esc(q.explicacao)}</p>` : ''}</article>`).join('')}` : '<p>Você acertou todas.</p>'}`;
+      ${erros.length ? `<p class="qz-label">Para revisar</p>${erros.map(([q, r, i]) => `<article class="es-erro-item"><p>${esc(q.enunciado)}</p>
+        <p class="ok">${esc(q.certa)}</p><p class="err">${r == null ? 'Sem resposta' : `Você marcou: ${esc(q.alts[r])}`}</p>${q.explicacao ? `<p class="es-dica">${esc(q.explicacao)}</p>` : ''}<button type="button" class="es-link" data-a="duvida" data-v="${i}">Tirar dúvida com a IA</button></article>`).join('')}` : '<p>Você acertou todas.</p>'}`;
   },
 
   revisao() {
@@ -182,7 +191,7 @@ const TELAS = {
     const prazo = (n) => { const d = DB.agendar(c.srs, n).dias; return d === 0 ? 'de novo' : pl(d, 'dia', 'dias'); };
     return `${topo(`Faltam ${t.fila.length}`, t.id ? 'materia' : 'inicio')}
       <button type="button" class="es-cartao ${t.virado ? 'virado' : ''}" data-a="virar" ${t.virado ? 'aria-disabled="true"' : ''}>
-        <span class="es-frente">${esc(c.frente)}</span>${t.virado ? `<span class="es-verso" role="status">${esc(c.verso)}</span>` : '<small>Toque para ver a resposta</small>'}</button>
+        ${c.img ? EXTRA.imagemCartao(c, t.virado) : `<span class="es-frente">${esc(c.frente)}</span>`}${t.virado ? `<span class="es-verso" role="status">${esc(c.verso || (c.img ? 'Confira na imagem.' : ''))}</span>` : '<small>Toque para ver a resposta</small>'}</button>
       ${t.virado ? `${ver3d(c)}<div class="es-notas">${[['Errei', 'err'], ['Difícil', ''], ['Bom', ''], ['Fácil', 'ok']].map(([n, k], i) => `<button type="button" class="${k}" data-a="nota" data-v="${i}"><b>${n}</b><small>${prazo(i)}</small></button>`).join('')}</div>` : ''}`;
   },
 
@@ -208,14 +217,14 @@ const TELAS = {
       <section class="es-bloco"><h2>Cópia de segurança</h2>
         <p class="es-dica">Seus estudos ficam só neste aparelho. Baixe uma cópia para não perder ou para levar a outro. Os arquivos enviados e a chave não entram na cópia.</p>
         <div class="qz-acoes"><button type="button" class="btn ghost" data-a="exportar" ${materias.length ? '' : 'disabled'}>Baixar cópia</button>
-        <label class="btn ghost es-importar">Restaurar cópia<input type="file" name="importar" accept=".json,application/json"></label></div>
+        <label class="btn ghost es-importar">Restaurar cópia ou abrir matéria recebida<input type="file" name="importar" accept=".json,application/json"></label></div>
       </section>`;
   },
 };
 
 const ver3d = (x) => (x.peca ? `<button type="button" class="es-link es-3d" data-a="ver3d" data-v="${esc(x.peca)}">Ver no 3D</button>` : '');
 function abaResumo(m) {
-  return m.resumo ? `<article class="es-resumo">${markdown(m.resumo)}</article>` : `<div class="es-vazio"><p>Esta matéria ainda não tem resumo.</p><button type="button" class="btn" data-a="mais" data-v="resumo">Gerar resumo</button></div>`;
+  return m.resumo ? `${EXTRA.audio(m)}<article class="es-resumo">${markdown(m.resumo)}</article>` : `<div class="es-vazio"><p>Esta matéria ainda não tem resumo.</p><button type="button" class="btn" data-a="mais" data-v="resumo">Gerar resumo</button></div>`;
 }
 function abaQuestoes(m) {
   const n = m.questoes.length, erradas = m.questoes.filter((q) => q.ultima === false).length;
@@ -235,6 +244,7 @@ function abaCartoes(m) {
   return `${m.cartoes.length ? (r + nv ? `<button type="button" class="btn qz-go" data-a="revisar">Estudar ${pl(r + nv, 'cartão', 'cartões')}</button><p class="es-dica">${r} para revisar, ${pl(nv, 'novo', 'novos')} desta vez.</p>` : '<p class="es-dica">Tudo em dia. Volte amanhã para a próxima revisão.</p>') : ''}
     <form class="es-form es-novo" data-f="cartao"><p class="qz-label">Escrever um cartão</p>
       <input name="frente" aria-label="Frente" placeholder="Frente: pergunta ou termo" required maxlength="500" autocomplete="off"><textarea name="verso" rows="2" aria-label="Verso" placeholder="Verso: resposta" required maxlength="2000"></textarea><button class="btn ghost">Adicionar</button></form>
+    <label class="btn ghost es-importar">Cartão de imagem (tapar partes)<input type="file" name="oclusao" accept="image/*"></label>
     <button type="button" class="es-link" data-a="mais" data-v="cartoes">Gerar mais flashcards</button>
     ${m.cartoes.length ? `<details class="es-todas"><summary>Ver todos os cartões</summary>${m.cartoes.map((c) => `<div class="es-linha"><div><p>${esc(c.frente)}</p><p class="es-dica">${esc(c.verso)}</p></div><button type="button" data-a="apagar-c" data-v="${esc(c.id)}" aria-label="Apagar cartão">×</button></div>`).join('')}</details>` : ''}`;
 }
@@ -258,7 +268,7 @@ function criarDoAtlas(f) {
 }
 
 // ---------- Geração ----------
-const formNovo = (extra = {}) => ({ id: null, tema: '', texto: '', fontes: [], nQuestoes: 10, nCartoes: 15, resumo: 1, nivel: 'medio', erro: '', ...extra });
+const formNovo = (extra = {}) => ({ id: null, tema: '', texto: '', fontes: [], nQuestoes: 10, nCartoes: 15, resumo: 1, nivel: 'medio', estilo: 'padrao', area: '', mnemonicos: 0, erro: '', ...extra });
 async function juntarFontes() {
   const m = form.id && materias.find((x) => x.id === form.id), antigas = [];
   for (const f of m?.fontes || []) { const a = f.arquivo && await DB.lerArquivo(f.arquivo).catch(() => null); if (a) antigas.push(a); }
@@ -269,13 +279,13 @@ async function juntarFontes() {
 function pedidoDoForm() {
   const m = form.id && materias.find((x) => x.id === form.id);
   return IA.montarPedido({
-    tema: form.tema.trim() || (m && !m.fontes.length ? m.nome : ''), nQuestoes: +form.nQuestoes, nCartoes: +form.nCartoes, resumo: !!+form.resumo, nivel: form.nivel,
+    tema: form.tema.trim() || (m && !m.fontes.length ? m.nome : ''), nQuestoes: +form.nQuestoes, nCartoes: +form.nCartoes, resumo: !!+form.resumo, nivel: form.nivel, estilo: form.estilo, area: form.area, mnemonicos: !!+form.mnemonicos,
     evitar: m ? [...(+form.nQuestoes ? m.questoes.slice(-100).map((q) => q.enunciado) : []), ...(+form.nCartoes ? m.cartoes.slice(-150).map((c) => c.frente) : [])] : [],
   });
 }
 function faltaAlgo() {
   if (!form.id && !form.tema.trim() && !form.texto.trim() && !form.fontes.length) return 'Escreva um tema, cole um texto ou escolha um arquivo.';
-  if (!+form.nQuestoes && !+form.nCartoes && !+form.resumo) return 'Escolha pelo menos um: questões, flashcards ou resumo.';
+  if (!+form.nQuestoes && !+form.nCartoes && !+form.resumo && !+form.mnemonicos) return 'Escolha pelo menos um: questões, flashcards, resumo ou mnemônicos.';
   return '';
 }
 async function receber(f, novas, r) { // guarda o que chegou na matéria nova ou na que já existia
@@ -285,6 +295,7 @@ async function receber(f, novas, r) { // guarda o que chegou na matéria nova ou
   if (r.resumo) m.resumo = r.resumo;
   m.questoes.push(...r.questoes.map((q) => ({ ...q, id: DB.novoId() })));
   m.cartoes.push(...r.cartoes.map((c) => ({ ...c, id: DB.novoId() })));
+  if (r.mnemonicos?.length) (m.mnemonicos ??= []).push(...r.mnemonicos);
   m.usado = Date.now();
   await guardar(m); DB.persistir();
   return m;
@@ -344,8 +355,9 @@ function entregar() {
   let certas = 0;
   t.itens.forEach((q, i) => {
     const ok = q.alts[t.respostas[i]] === q.certa; if (ok) certas++;
-    const orig = m?.questoes.find((x) => x.id === q.id); if (orig) orig.ultima = ok;
+    const orig = m?.questoes.find((x) => x.id === q.id); if (orig) { orig.ultima = ok; orig.vezes = (orig.vezes || 0) + 1; orig.acertos = (orig.acertos || 0) + (ok ? 1 : 0); }
   });
+  EXTRA.registrar?.({ q: t.itens.length, ok: certas });
   if (m) { (m.historico ??= []).push({ quando: Date.now(), modo: t.modo, certas, total: t.itens.length }); m.usado = Date.now(); guardar(m); }
   ir('resultado', { id: t.id, itens: t.itens, respostas: t.respostas, modo: t.modo });
 }
@@ -360,10 +372,10 @@ const ACOES = {
   nova() { form = form && !form.id ? form : formNovo(); ir('nova'); },
   abrir(v) { ir('materia', { id: v }); },
   aba(v) { tela.aba = v; render(); },
-  mais(v) { form = formNovo({ id: tela.id, nQuestoes: v === 'questoes' ? 10 : 0, nCartoes: v === 'cartoes' ? 15 : 0, resumo: v === 'resumo' ? 1 : 0 }); ir('nova', { id: tela.id }); },
+  mais(v) { form = formNovo({ id: tela.id, nQuestoes: v === 'questoes' ? 10 : 0, nCartoes: v === 'cartoes' ? 15 : 0, resumo: v === 'resumo' ? 1 : 0, mnemonicos: v === 'mnemonicos' ? 1 : 0 }); ir('nova', { id: tela.id }); },
   chip(v, b) {
     const c = b.dataset.c;
-    if (c === 'modelo') IA.guardarModelo(v); else if (c === 'qtd') tela.qtd = +v; else if (c === 'area' || c === 'sis') tela.f[c] = v; else form[c] = v;
+    if (CHIPS[c]) CHIPS[c](v); else if (c === 'modelo') IA.guardarModelo(v); else if (c === 'qtd') tela.qtd = +v; else if (tela.nome === 'atlas' && (c === 'area' || c === 'sis')) tela.f[c] = v; else form[c] = v;
     render(true);
   },
   'tirar-arq'(v) { form.fontes.splice(+v, 1); render(true); },
@@ -415,7 +427,7 @@ const ACOES = {
   nota(v) {
     const t = tela, x = t.fila.shift(); if (!x) return;
     x.c.srs = DB.agendar(x.c.srs, +v); x.m.usado = Date.now(); guardar(x.m);
-    if (+v === 0) t.fila.splice(Math.min(4, t.fila.length), 0, x); else t.feitos++;
+    if (+v === 0) t.fila.splice(Math.min(4, t.fila.length), 0, x); else { t.feitos++; EXTRA.registrar?.({ c: 1 }); }
     t.virado = false; render();
   },
   ver3d(v) { app.verNo3D(v); },
@@ -433,7 +445,7 @@ const ACOES = {
   },
   'tirar-chave'() { IA.guardarChave(''); render(true); },
   exportar() {
-    const dados = { app: 'anatomia-estudo', versao: 1, materias: materias.map((m) => ({ ...m, fontes: [] })) };
+    const dados = { app: 'anatomia-estudo', versao: 1, materias: materias.map((m) => ({ ...m, fontes: [], cartoes: m.cartoes.filter((c) => !c.img) })) }; // as imagens dos cartões ficam só no aparelho
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(dados)], { type: 'application/json' }));
     a.download = `estudos-${new Date().toLocaleDateString('sv')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   },
@@ -466,8 +478,9 @@ async function aoMudar(e) {
       const t = (v) => (typeof v === 'string' ? v : ''), num = (v) => (Number.isFinite(v) ? v : 0);
       const srs = (x) => (x && Number.isFinite(x.vence) ? { srs: { dias: num(x.dias), facil: num(x.facil) || 2.5, vezes: num(x.vezes), vence: x.vence } } : {});
       const lidas = j.materias.map((m) => ({ id: t(m.id) || DB.novoId(), nome: t(m.nome) || 'Sem título', criado: num(m.criado) || Date.now(), usado: num(m.usado), fontes: [], resumo: t(m.resumo),
-        questoes: (m.questoes || []).filter((q) => t(q.enunciado) && t(q.certa) && Array.isArray(q.erradas)).map((q) => ({ id: t(q.id) || DB.novoId(), enunciado: q.enunciado, certa: q.certa, erradas: q.erradas.map(t).filter(Boolean), explicacao: t(q.explicacao), topico: t(q.topico) || 'Geral', ...(t(q.peca) && { peca: q.peca }), ...(typeof q.ultima === 'boolean' && { ultima: q.ultima }) })),
+        questoes: (m.questoes || []).filter((q) => t(q.enunciado) && t(q.certa) && Array.isArray(q.erradas)).map((q) => ({ id: t(q.id) || DB.novoId(), enunciado: q.enunciado, certa: q.certa, erradas: q.erradas.map(t).filter(Boolean), explicacao: t(q.explicacao), topico: t(q.topico) || 'Geral', ...(t(q.peca) && { peca: q.peca }), ...(q.vezes > 0 && { vezes: num(q.vezes), acertos: Math.min(num(q.acertos), num(q.vezes)) }), ...(typeof q.ultima === 'boolean' && { ultima: q.ultima }) })),
         cartoes: (m.cartoes || []).filter((c) => t(c.frente) && t(c.verso)).map((c) => ({ id: t(c.id) || DB.novoId(), frente: c.frente, verso: c.verso, ...(t(c.peca) && { peca: c.peca }), ...srs(c.srs) })),
+        mnemonicos: (Array.isArray(m.mnemonicos) ? m.mnemonicos : []).filter((x) => t(x?.frase)).map((x) => ({ tema: t(x.tema), frase: x.frase, explica: t(x.explica) })),
         historico: (m.historico || []).filter((h) => h.total > 0).map((h) => ({ quando: num(h.quando), modo: t(h.modo), certas: num(h.certas), total: num(h.total) })) }));
       const novas = lidas.filter((m) => !materias.some((x) => x.id === m.id)); // a versão deste aparelho nunca é sobrescrita
       for (const m of novas) { await DB.salvar(m); materias.push(m); }
@@ -475,7 +488,7 @@ async function aoMudar(e) {
       ir('inicio');
     } catch { aviso('Esse arquivo não é uma cópia dos seus estudos.'); }
     e.target.value = '';
-  }
+  } else if (MUDANCAS[e.target.name]) MUDANCAS[e.target.name](e);
 }
 async function aoEnviar(e) {
   e.preventDefault();
@@ -488,7 +501,7 @@ async function aoEnviar(e) {
   } else if (tipo === 'colar') {
     try { const r = IA.lerResposta(f.resposta.value), m = await receber(form, tela.novas, r); form = null; ir('materia', { id: m.id }); }
     catch (er) { f.querySelector('.es-erro').textContent = er.message; }
-  }
+  } else if (ENVIOS[tipo]) ENVIOS[tipo](f);
 }
 // teclado: A–F ou 1–6 respondem; espaço vira o cartão e 1–4 dão a nota
 export function teclaEstudo(e) {
@@ -505,3 +518,8 @@ export function teclaEstudo(e) {
   }
   return false;
 }
+
+instalar({
+  TELAS, ACOES, EXTRA, CHIPS, ENVIOS, MUDANCAS, DB, IA, esc, pl, topo, chips, markdown, dialogo, aviso, ir, abrirTela, render, embaralhar, guardar, materiaAtual,
+  get tela() { return tela; }, get materias() { return materias; }, get app() { return app; }, get root() { return root; },
+});

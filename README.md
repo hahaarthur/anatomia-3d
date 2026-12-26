@@ -6,6 +6,10 @@ Camadas: pele, esqueleto, músculos, órgãos, artérias, veias, nervos e articu
 
 A aba **Estudar** transforma PDF, slides, fotos e textos em resumo, questões, simulado e flashcards com revisão espaçada. Tudo fica guardado no aparelho. A geração usa a chave da API da Anthropic de quem está usando (guardada só no aparelho) ou qualquer chat de IA, copiando o pedido e colando a resposta. Também cria questões e flashcards a partir das fichas do atlas, sem IA.
 
+Também na aba Estudar: caso clínico interativo (a IA faz o paciente), tirar dúvida de uma questão, questões no estilo residência, mnemônicos, mapa mental e áudio do resumo, flashcards de imagem (tapar partes), plano de estudos até a prova, painel de progresso e compartilhamento de matéria por arquivo.
+
+No 3D, cada músculo tem ficha de estudo (origem, inserção, inervação, irrigação e ação) e as estruturas mais cobradas têm correlação clínica (`fichas.js`, dados em `models/fichas-*.json` e `models/clinica-*.json`). Nervos e artérias mostram o território que suprem, e há um plano de corte axial, coronal ou sagital. O quiz ganhou perguntas de ficha, casos clínicos para tocar na estrutura e a prova prática (30 s por estação, resposta escrita). Esses textos foram escritos com IA a partir de conteúdo de livro-texto e ainda não passaram por revisão de um professor.
+
 ## Rodar localmente
 
 ```powershell

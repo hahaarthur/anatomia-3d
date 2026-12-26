@@ -8,6 +8,7 @@ import { prepareMuscleGeometry, applyMuscleMaterial } from './muscle-look.js';
 import { createLandmarks } from './landmarks.js';
 import { createQuiz } from './quiz.js';
 import { createRefino } from './refino.js';
+import { FICHAS, CAMPOS, territorio, pronto as fichasProntas } from './fichas.js';
 const refino = createRefino(); // malha mais lisa só na peça em foco
 let refinoTimer = 0;
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
@@ -79,7 +80,7 @@ const sysById = Object.fromEntries(SYSTEMS.map((s) => [s.id, s]));
 const CAMADAS = await fetch('models/camadas.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 for (const p of parts) if (p.system === 'musculos') p.camada = CAMADAS[p.id] || 1;
 const MAX_CAMADA = Math.max(1, ...Object.values(CAMADAS));
-if (new URLSearchParams(location.search).has('debug')) window.__dbg = { THREE, scene, camera, controls, parts, renderer, get state() { return state; }, get quiz() { return quiz; } };
+if (new URLSearchParams(location.search).has('debug')) window.__dbg = { THREE, scene, camera, controls, parts, renderer, get state() { return state; }, get quiz() { return quiz; }, openPart: (id) => openPart(parts.find((p) => p.id === id)) };
 
 const state = {
   layers: Object.fromEntries(SYSTEMS.map((s) => [s.id, { visible: s.visible, opacity: s.opacity }])),
@@ -88,6 +89,7 @@ const state = {
   isolated: null,
   ghost: false, // modo foco: a estrutura escolhida inteira e o resto translúcido em volta
   tirar: 0, // camadas de músculos retiradas (0 = todas à mostra; 1 = sem a mais superficial...)
+  terr: null, // território de um nervo/artéria: { de: estrutura, set: músculos que ela supre }
   mode: 'explore',
   anim: null,
 };
@@ -171,14 +173,16 @@ const GHOST_OPACITY = 0.08; // baixo porque várias camadas translúcidas se som
 const focusing = () => state.ghost && !!state.selected && !state.isolated;
 function applyLayers() {
   for (const s of SYSTEMS) if (state.layers[s.id].visible || state.isolated?.system === s.id) ensureLayer(s.id);
+  const T = state.isolated || state.quizSet ? null : state.terr;
   const focus = focusing();
   for (const p of parts) {
     const L = state.layers[p.system];
     const isSel = p === state.selected;
     const descascado = p.system === 'musculos' && p.camada <= state.tirar; // camada de fora retirada
     // quiz: só o conjunto escolhido para a pergunta (sem o órgão inteiro cobrindo a divisão perguntada, etc.)
-    p.group.visible = state.isolated ? p === state.isolated : state.quizSet ? (state.quizSet.has(p) && !state.quizGhost?.has(p)) || isSel : (L.visible && !descascado) || (focus && isSel);
+    p.group.visible = state.isolated ? p === state.isolated : state.quizSet ? (state.quizSet.has(p) && !state.quizGhost?.has(p)) || isSel : T ? T.set.has(p) || p === T.de || isSel || p.system === 'esqueleto' : (L.visible && !descascado) || (focus && isSel);
     let op = state.isolated ? 1 : L.opacity;
+    if (T) op = p.system === 'esqueleto' && !isSel && p !== T.de ? 0.2 : 1; // o esqueleto fica de referência, apagado
     if (focus) op = isSel ? 1 : Math.min(op, state.quizSet ? 0.2 : GHOST_OPACITY); // quiz: pouca coisa em volta, pode ser mais visível
     // quiz: nada translúcido (órgão transparente fica ilegível); o que tapa some em vez de ficar fantasma
     const changed = p.material.opacity !== op || p.material.transparent !== op < 1;
@@ -187,7 +191,7 @@ function applyLayers() {
     p.material.depthWrite = op >= 0.6;
     if (changed) p.material.needsUpdate = true;
   }
-  $('#show-all').hidden = !state.isolated && !focus;
+  $('#show-all').hidden = !state.isolated && !focus && !T;
   // peça em foco/isolada: malha lisa. Roda quando a câmera para (no celular leva um instante; assim não engasga a animação)
   const quer = [state.isolated, focus ? state.selected : null];
   clearTimeout(refinoTimer); refinoTimer = setTimeout(() => refino.focar(quer), state.anim ? 760 : 30);
@@ -285,12 +289,14 @@ function processHover() {
 // focus: aproxima a câmera e liga o modo foco (resto translúcido)
 function select(p, { focus = false } = {}) {
   if (state.lmPart && p !== state.lmPart) stopLandmarks();
+  const saiuTerr = state.terr && !(p && (p === state.terr.de || state.terr.set.has(p)));
+  if (saiuTerr) state.terr = null;
   const wasGhost = state.ghost;
   state.selected = p;
   if (!p) state.ghost = false;
   else if (focus) state.ghost = true;
   if (p) openGroupsOf(p);
-  if (state.ghost || wasGhost) applyLayers();
+  if (state.ghost || wasGhost || saiuTerr) applyLayers();
   paint();
   renderInfo();
   renderList();
@@ -318,6 +324,7 @@ function renderInfo() {
   const bilateral = !!state.lmPart && !lm && landmarks.side !== 'all' && landmarks.hasBothSides();
   $('#btn-side').hidden = !bilateral;
   if (bilateral) $('#btn-side').textContent = landmarks.side === 'r' ? 'Ver lado esquerdo' : 'Ver lado direito';
+  renderFicha(p, lm);
 }
 
 // ---------- Acidentes ósseos ----------
@@ -673,7 +680,7 @@ $('#btn-isolate').addEventListener('click', () => {
   renderInfo();
   if (state.isolated) focusOn(p);
 });
-$('#show-all').addEventListener('click', () => { state.isolated = null; state.ghost = false; applyLayers(); renderInfo(); });
+$('#show-all').addEventListener('click', () => { state.isolated = null; state.ghost = false; state.terr = null; applyLayers(); renderInfo(); });
 $('#reset-view').addEventListener('click', () => animateTo(HOME.pos.clone(), HOME.target.clone()));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.mode === 'explore') select(null); });
 
@@ -686,6 +693,75 @@ function closeSheet() {
   panel.classList.remove('open');
   $('#sheet-toggle').setAttribute('aria-expanded', 'false');
 }
+
+// ---------- Ficha de estudo, território e corte ----------
+const partById = Object.fromEntries(parts.map((p) => [p.id, p]));
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const territorioDe = (p) => territorio(p.id).map((id) => partById[id]).filter(Boolean);
+fichasProntas.then(() => renderInfo());
+// origem/inserção/inervação/ação do músculo, a clínica e atalhos para o nervo e a artéria dele
+function renderFicha(p, lm) {
+  const det = $('#info-ficha'), f = !lm && !state.lmPart && FICHAS[p.id], terr = lm || state.lmPart ? [] : territorioDe(p);
+  $('#btn-terr').hidden = !terr.length;
+  $('#btn-terr').textContent = state.terr?.de === p ? 'Sair do território' : `Território (${terr.length})`;
+  if (!f) { det.hidden = true; return; }
+  const linhas = CAMPOS.filter(([k]) => f[k]).map(([k, r]) => `<dt>${r}</dt><dd>${escH(f[k])}</dd>`).join('');
+  const liga = [...new Set([...(f.nn || []), ...(f.vv || [])])].map((id) => partById[id]).filter(Boolean)
+    .map((q) => `<button type="button" class="ficha-liga" data-ir="${escH(q.id)}"><i style="background:${sysById[q.system].swatch}"></i>${escH(q.name)}</button>`).join('');
+  const html = (linhas ? `<dl>${linhas}</dl>` : '') + (f.s ? `<p><b>Sensibilidade:</b> ${escH(f.s)}</p>` : '')
+    + (f.c ? `<p class="ficha-clin"><b>Na clínica:</b> ${escH(f.c)}</p>` : '') + (liga ? `<div class="ficha-ligas">${liga}</div>` : '');
+  det.hidden = !html;
+  $('#info-ficha-corpo').innerHTML = html;
+  det.querySelector('summary').textContent = linhas ? 'Ficha de estudo' : 'Na clínica';
+}
+{ // a ficha lembra se estava aberta
+  const det = $('#info-ficha');
+  try { det.open = localStorage.getItem('ficha-aberta') !== '0'; } catch { det.open = true; }
+  det.addEventListener('toggle', () => { try { localStorage.setItem('ficha-aberta', det.open ? '1' : '0'); } catch { /* sem armazenamento */ } });
+  det.addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b && partById[b.dataset.ir]) openPart(partById[b.dataset.ir]); });
+}
+// mostra só o nervo (ou artéria) e os músculos que ele supre, com o esqueleto apagado de referência
+async function verTerritorio(p) {
+  if (state.terr?.de === p) { state.terr = null; applyLayers(); renderInfo(); return; }
+  const lista = territorioDe(p); if (!lista.length) return;
+  await Promise.all([ensureLayer('musculos'), ensureLayer(p.system), ensureLayer('esqueleto')]);
+  if (state.selected !== p) return; // a pessoa já foi para outra estrutura enquanto baixava
+  stopLandmarks();
+  state.isolated = null; state.ghost = false; state.terr = { de: p, set: new Set(lista) };
+  applyLayers(); paint(); renderInfo();
+  const box = new THREE.Box3(); for (const q of [p, ...lista]) if (q.real) box.union(boxOf(q));
+  if (!box.isEmpty()) fitSphere(box.getCenter(new THREE.Vector3()), Math.max(box.getSize(new THREE.Vector3()).length() / 2, 0.12), camera.position.clone().sub(controls.target));
+}
+$('#btn-terr').addEventListener('click', () => { if (state.selected) verTerritorio(state.selected); });
+
+// Corte: um plano (axial, coronal ou sagital) que esconde tudo que está de um lado dele
+const corte = { eixo: null, plano: new THREE.Plane(), lim: null };
+const EIXO = { axial: 'y', coronal: 'z', sagital: 'x' };
+// altura do corte (fração do corpo, dos pés à cabeça) -> região e busca de exames normais
+const ALTURAS = [[0.88, 'cabeça', 'normal brain'], [0.81, 'pescoço', 'normal neck CT'], [0.67, 'tórax', 'normal chest CT'], [0.56, 'abdome', 'normal abdomen CT'], [0.46, 'pelve', 'normal pelvis'], [0.26, 'coxa e joelho', 'normal knee MRI'], [0, 'perna e pé', 'normal ankle MRI']];
+function ligarCorte(eixo) {
+  corte.eixo = eixo;
+  $('#corte-ctl').hidden = !eixo;
+  $('#btn-corte').setAttribute('aria-pressed', !!eixo); $('#btn-corte').classList.toggle('ligado', !!eixo);
+  for (const b of document.querySelectorAll('[data-eixo]')) { b.classList.toggle('on', b.dataset.eixo === eixo); b.setAttribute('aria-pressed', b.dataset.eixo === eixo); }
+  if (!eixo) { renderer.clippingPlanes = []; return; }
+  if (!corte.lim) { // tamanho do corpo, pelo esqueleto já carregado
+    const b = new THREE.Box3(); for (const p of parts) if (p.system === 'esqueleto' && p.real) b.union(boxOf(p));
+    if (!b.isEmpty()) corte.lim = b.expandByScalar(0.03);
+  }
+  const lim = corte.lim || new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.2), new THREE.Vector3(0.5, 1.8, 0.2));
+  const a = EIXO[eixo], k = $('#corte-pos').value / 1000;
+  corte.plano.normal.set(a === 'x' ? -1 : 0, a === 'y' ? -1 : 0, a === 'z' ? -1 : 0);
+  corte.plano.constant = lim.min[a] + (lim.max[a] - lim.min[a]) * k; // fica visível o que está abaixo / atrás / à direita do plano
+  // no corte axial, um atalho para exames reais (TC e RM) da mesma altura do corpo, num acervo aberto de radiologia
+  const ex = $('#corte-exames'), faixa = eixo === 'axial' && ALTURAS.find(([min]) => k >= min);
+  ex.hidden = !faixa;
+  if (faixa) { ex.textContent = `Ver TC e RM reais: ${faixa[1]}`; ex.href = `https://radiopaedia.org/search?lang=us&scope=cases&q=${encodeURIComponent(faixa[2])}`; }
+  renderer.clippingPlanes = [corte.plano];
+}
+$('#btn-corte').addEventListener('click', () => ligarCorte(corte.eixo ? null : 'axial'));
+$('#corte-ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-eixo]'); if (b) ligarCorte(b.dataset.eixo); });
+$('#corte-pos').addEventListener('input', () => ligarCorte(corte.eixo));
 
 // ---------- Abas ----------
 const quiz = createQuiz({
@@ -731,6 +807,8 @@ function setMode(m) {
   tip.hidden = true;
   state.selected = null;
   state.ghost = false;
+  state.terr = null;
+  if (m !== 'explore') ligarCorte(null);
   applyLayers();
   paint();
   renderInfo();

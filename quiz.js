@@ -2,6 +2,7 @@
 // e responde em cima do modelo 3D. No fim, vê o resultado e pode refazer só as que errou.
 // Com "Ossos" marcado, entram também os acidentes ósseos (ponto marcado no osso).
 import TERMOS from './quiz-termos.js';
+import { FICHAS, CAMPOS, camposDe, pronto as fichasProntas } from './fichas.js';
 
 const TEMAS = [
   ['terminologia', 'Terminologia'],
@@ -16,7 +17,10 @@ const TEMAS = [
   ['neuro', 'Neuroanatomia'],
 ];
 const SISTEMAS = [['esqueleto', 'Ossos'], ['musculos', 'Músculos'], ['nervos', 'Nervos'], ['arterias', 'Artérias'], ['veias', 'Veias'], ['orgaos', 'Órgãos'], ['articulacoes', 'Ligamentos']];
-const TIPOS = [['qual', 'Qual é esta estrutura?'], ['onde', 'Onde fica? (tocar no 3D)'], ['latim', 'Nome em latim']];
+const TIPOS = [['qual', 'Qual é esta estrutura?'], ['onde', 'Onde fica? (tocar no 3D)'], ['latim', 'Nome em latim'], ['ficha', 'Origem, inserção, inervação e ação'], ['caso', 'Caso clínico (tocar no 3D)']];
+const T3D = ['qual', 'onde', 'latim']; // tipos que valem para qualquer estrutura (e para acidente ósseo)
+const ROTULO = Object.fromEntries(CAMPOS);
+const TEMPO_ESTACAO = 30; // prova prática: segundos por estação
 const QTDS = [10, 20, 30];
 const NEURO = /^(nervos-cranianos|nucleos-nervos-cranianos|ramos-trigemeo|ramos-facial|partes-vestibulococlear|arterias-cerebrais|seios-durais|veias-encefalo)$/;
 
@@ -47,12 +51,16 @@ export function createQuiz(app) {
     tipos: new Set(salvo.tipos ?? ['qual', 'onde']),
     texto: salvo.texto ?? '',
     qtd: salvo.qtd ?? 10,
+    pratica: !!salvo.pratica, // prova prática: tempo por estação e resposta escrita
   };
-  const guardar = () => { try { localStorage.setItem('quiz-config', JSON.stringify({ temas: [...cfg.temas], sistemas: [...cfg.sistemas], tipos: [...cfg.tipos], texto: cfg.texto, qtd: cfg.qtd })); } catch {} };
+  const guardar = () => { try { localStorage.setItem('quiz-config', JSON.stringify({ temas: [...cfg.temas], sistemas: [...cfg.sistemas], tipos: [...cfg.tipos], texto: cfg.texto, qtd: cfg.qtd, pratica: cfg.pratica })); } catch {} };
 
   let run = null; // { perguntas, i, acertos, erros, atual, travado, tentativas }
   let camadasAntes = null;
   let acidOk = false; landmarks.ready.then(() => { acidOk = true; if (!el.setup.hidden) contar(); });
+  fichasProntas.then(() => { if (!el.setup.hidden) contar(); });
+  // tipos de pergunta (dos escolhidos) que servem para a estrutura: ficha só para quem tem ficha, caso só para quem tem caso
+  const tiposDe = (p) => [...cfg.tipos].filter((t) => (t === 'ficha' ? camposDe(p.id).length : t === 'caso' ? !!FICHAS[p.id]?.q : true));
 
   const termosTexto = () => cfg.texto.split(/[,;]/).map((t) => norm(t.trim())).filter(Boolean);
   // estruturas que entram, pelas escolhas
@@ -109,6 +117,8 @@ export function createQuiz(app) {
         <div class="qz-chips">${SISTEMAS.map(([id, l]) => chip('sistemas', id, l, cfg.sistemas.has(id))).join('')}</div>
         <p class="qz-label">Tipo de pergunta</p>
         <div class="qz-chips">${TIPOS.map(([id, l]) => chip('tipos', id, l, cfg.tipos.has(id))).join('')}</div>
+        <p class="qz-label">Modo</p>
+        <div class="qz-chips">${chip('pratica', 'on', 'Prova prática: 30 s por estação, escrevendo o nome', cfg.pratica)}</div>
         <p class="qz-label">Quantas perguntas</p>
         <div class="qz-chips">${QTDS.map((n) => `<button type="button" class="qz-chip qz-n${cfg.qtd === n ? ' on' : ''}" data-g="qtd" data-id="${n}">${n}</button>`).join('')}</div>
         <p class="qz-conta" aria-live="polite"></p>
@@ -118,6 +128,7 @@ export function createQuiz(app) {
     box.onclick = (e) => {
       const b = e.target.closest('.qz-chip'); if (b) {
         if (b.dataset.g === 'qtd') { cfg.qtd = +b.dataset.id; for (const c of box.querySelectorAll('.qz-n')) c.classList.toggle('on', c === b); }
+        else if (b.dataset.g === 'pratica') { cfg.pratica = !cfg.pratica; b.classList.toggle('on', cfg.pratica); b.setAttribute('aria-pressed', cfg.pratica); }
         else { const s = cfg[b.dataset.g]; s.has(b.dataset.id) ? s.delete(b.dataset.id) : s.add(b.dataset.id); b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); }
         guardar(); contar(); return;
       }
@@ -127,8 +138,9 @@ export function createQuiz(app) {
   }
   function contar() {
     const conta = el.setup.querySelector('.qz-conta'); if (!conta) return;
-    const n = pool().length, a = poolAcidentes().length, termos = cfg.temas.has('terminologia');
-    const temTipo3D = cfg.tipos.size > 0;
+    const pr = cfg.pratica, tem3 = pr || T3D.some((t) => cfg.tipos.has(t));
+    const n = pool().filter((p) => pr || tiposDe(p).length).length, a = tem3 ? poolAcidentes().length : 0, termos = !pr && cfg.temas.has('terminologia');
+    const temTipo3D = pr || cfg.tipos.size > 0;
     const ok = ((n + a) > 0 && temTipo3D) || termos;
     const partes = [];
     if (n) partes.push(`${n} estrutura${n === 1 ? '' : 's'}`);
@@ -143,14 +155,15 @@ export function createQuiz(app) {
   // ---------- perguntas ----------
   function gerar(qtd, so = null) {
     if (so) return so.map((q) => ({ ...q })); // refazer as erradas
-    const P = shuffle(pool().filter((p) => p.real !== false));
-    const A = shuffle(poolAcidentes());
-    const tipos = [...cfg.tipos];
+    const pr = cfg.pratica;
+    const P = shuffle(pool().filter((p) => p.real !== false && (pr || tiposDe(p).length)));
+    const tipos = pr ? ['qual'] : [...cfg.tipos].filter((t) => T3D.includes(t)); // os que servem para acidente ósseo
+    const A = tipos.length ? shuffle(poolAcidentes()) : [];
     const out = [];
-    const termos = cfg.temas.has('terminologia') ? shuffle(TERMOS) : [];
+    const termos = !pr && cfg.temas.has('terminologia') ? shuffle(TERMOS) : [];
     const n3D = P.length + A.length;
     // mistura: proporção de terminologia pelo tamanho do que foi escolhido
-    const nTerm = !termos.length ? 0 : !n3D || !tipos.length ? qtd : Math.round(qtd * Math.min(0.5, termos.length / (termos.length + n3D)) + 0.5);
+    const nTerm = !termos.length ? 0 : !n3D ? qtd : Math.round(qtd * Math.min(0.5, termos.length / (termos.length + n3D)) + 0.5);
     for (let k = 0; k < nTerm && k < termos.length; k++) out.push({ tipo: 'termo', ...termos[k] });
     // acidentes ósseos: cerca de metade do que sobra quando há ossos (ou tudo, se só eles entraram)
     const resto = qtd - out.length;
@@ -159,14 +172,16 @@ export function createQuiz(app) {
       const { bone, lm } = A[k % A.length];
       let tipo = tipos[(Math.random() * tipos.length) | 0];
       if (tipo === 'latim' && !lm.info[1]) tipo = 'qual';
-      out.push({ tipo, acid: true, bone: bone.id, key: lm.key, side: lm.side });
+      out.push({ tipo, acid: true, bone: bone.id, key: lm.key, side: lm.side, escrita: pr });
     }
     let i = 0;
-    while (out.length < qtd && P.length && tipos.length) {
+    while (out.length < qtd && P.length) {
       const p = P[i % P.length]; i++;
-      let tipo = tipos[(Math.random() * tipos.length) | 0];
-      if (tipo === 'latim' && !p.latin) tipo = 'qual';
-      out.push({ tipo, id: p.id });
+      const ts = pr ? ['qual'] : tiposDe(p);
+      let tipo = ts[(Math.random() * ts.length) | 0];
+      if (tipo === 'latim' && !p.latin) tipo = ts.find((t) => t !== 'latim') || 'qual';
+      const campos = tipo === 'ficha' ? camposDe(p.id) : null;
+      out.push({ tipo, id: p.id, campo: campos?.[(Math.random() * campos.length) | 0], escrita: pr });
       if (i > qtd * 3) break;
     }
     return shuffle(out).slice(0, qtd);
@@ -196,6 +211,11 @@ export function createQuiz(app) {
 
   async function comecar(refazer = null) {
     await landmarks.ready;
+    if (!refazer) { // os modelos dos sistemas escolhidos precisam estar baixados para entrarem no sorteio
+      const go = el.setup.querySelector('.qz-go'); if (go) { go.disabled = true; go.textContent = 'Carregando modelos…'; }
+      await Promise.all([...cfg.sistemas].map((s) => app.ensureLayer(s)));
+      if (go) { go.disabled = false; go.textContent = 'Começar'; }
+    }
     const lista = gerar(cfg.qtd, refazer);
     if (!lista.length) return;
     // guarda como estavam as camadas para devolver no fim
@@ -275,6 +295,7 @@ export function createQuiz(app) {
   }
   let cortado = null;
   function limpar() {
+    pararRelogio();
     landmarks.hide();
     if (cortado) { cortado.material.clippingPlanes = []; cortado.material.needsUpdate = true; cortado = null; }
     state.selected = null; state.ghost = false; state.isolated = null; state.quizSet = null; state.quizGhost = null;
@@ -299,13 +320,14 @@ export function createQuiz(app) {
     const p = parts.find((x) => x.id === q.id);
     run.atual = { ...q, part: p, nome: p.name, latim: p.latin };
     const sist = p.system === 'esqueleto' ? ['esqueleto'] : [p.system, 'esqueleto'];
-    if (q.tipo === 'onde') {
+    el.opts.classList.toggle('longas', q.tipo === 'ficha');
+    if (q.tipo === 'onde' || q.tipo === 'caso') {
       // músculo: tira as camadas de cima para ele ficar à mostra
       mostrarSistemas(sist, p.system === 'musculos' ? Math.max(0, (p.camada || 1) - 1) : 0);
       state.quizSet = conjunto(p, sist, 'onde');
       state.quizGhost = tapando(p, state.quizSet);
-      el.prompt.innerHTML = 'Toque em: <strong></strong>';
-      el.prompt.querySelector('strong').textContent = p.name;
+      if (q.tipo === 'caso') { el.prompt.innerHTML = '<span></span> <strong>Toque na estrutura.</strong>'; el.prompt.querySelector('span').textContent = FICHAS[p.id].q; }
+      else { el.prompt.innerHTML = 'Toque em: <strong></strong>'; el.prompt.querySelector('strong').textContent = p.name; }
       el.opts.innerHTML = '';
       app.applyLayers(); app.paint();
       app.frameQuiz(p, 'onde');
@@ -314,7 +336,13 @@ export function createQuiz(app) {
     // qual / latim: a estrutura destacada; em volta, só a vizinhança (opaca)
     mostrarSistemas(sist);
     state.quizSet = conjunto(p, sist, 'qual');
-    if (q.tipo === 'qual') { el.prompt.textContent = 'Qual é a estrutura destacada?'; opcoes(alternativas(p, 'name'), p.name); }
+    if (q.escrita) { el.prompt.textContent = 'Qual é a estrutura destacada?'; escrever(p.name, p.latin); }
+    else if (q.tipo === 'ficha') {
+      const certa = run.atual.certa = FICHAS[p.id][q.campo];
+      el.prompt.innerHTML = `${ROTULO[q.campo]} de: <strong></strong>`; el.prompt.querySelector('strong').textContent = p.name;
+      opcoes(alternativasFicha(p, q.campo), certa);
+    }
+    else if (q.tipo === 'qual') { el.prompt.textContent = 'Qual é a estrutura destacada?'; opcoes(alternativas(p, 'name'), p.name); }
     else { el.prompt.innerHTML = 'Nome em latim de: <strong></strong>'; el.prompt.querySelector('strong').textContent = p.name; opcoes(alternativas(p, 'latin'), p.latin); }
     state.selected = p; state.ghost = false;
     app.applyLayers(); app.paint();
@@ -345,6 +373,7 @@ export function createQuiz(app) {
     else { el.prompt.innerHTML = 'Nome em latim de: <strong></strong> <small></small>'; el.prompt.querySelector('strong').textContent = nome; }
     el.prompt.querySelector('small').textContent = `(${bone.name})`;
     if (onde) el.opts.innerHTML = '';
+    else if (q.escrita) escrever(nome, latim);
     else opcoes(alternativasAcid(bone, lm, q.tipo === 'qual' ? 0 : 1), q.tipo === 'qual' ? nome : latim);
     const alvo = await landmarks.quizShow(bone, onde ? lista : [lm], lm, q.tipo);
     if (run !== meu || run.atual?.lm !== lm || !alvo) return;
@@ -369,6 +398,51 @@ export function createQuiz(app) {
     }
   }
 
+  // alternativas de ficha: o mesmo campo de outros músculos, primeiro os da mesma região
+  function alternativasFicha(p, campo) {
+    const todos = parts.filter((q) => q !== p && q.system === p.system && FICHAS[q.id]?.[campo]);
+    const perto = todos.filter((q) => q.region === p.region), mesmaArea = todos.filter((q) => area(q) === area(p));
+    return escolher(FICHAS[p.id][campo], [...shuffle(perto), ...shuffle(mesmaArea), ...shuffle(todos)].map((q) => FICHAS[q.id][campo]));
+  }
+
+  // ---------- prova prática: resposta escrita, com tempo ----------
+  let relogio = null, avanca = null;
+  function pararRelogio() { clearInterval(relogio); clearTimeout(avanca); relogio = avanca = null; }
+  const lev = (a, b) => { // distância de edição (para perdoar erro de digitação)
+    let ant = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) { const at = [i]; for (let j = 1; j <= b.length; j++) at[j] = Math.min(ant[j] + 1, at[j - 1] + 1, ant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); ant = at; }
+    return ant[b.length];
+  };
+  // sem o tipo da estrutura ("músculo", "osso"...), artigos e pontuação; palavras em ordem alfabética
+  const limpa = (s) => base(s).replace(/[^a-z0-9 ]/g, ' ').split(' ').filter((w) => w && !/^(musculos?|ossos?|nervos?|arterias?|veias?|ligamentos?|o|a|os|as|de|do|da|dos|das|e)$/.test(w)).sort().join(' ');
+  function confere(dada, ...certas) {
+    const a = limpa(dada); if (!a) return false;
+    return certas.filter(Boolean).some((c) => { const b = limpa(c); return b && (a === b || lev(a, b) <= (b.length >= 12 ? 2 : b.length >= 6 ? 1 : 0)); });
+  }
+  function escrever(certa, latim) {
+    el.opts.onclick = null;
+    el.opts.innerHTML = '<form class="qz-escrita"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escreva o nome" aria-label="Nome da estrutura"><button class="btn">Responder</button></form>';
+    const f = el.opts.querySelector('form'), inp = f.querySelector('input'), meu = run, a = run.atual;
+    a.certa = certa;
+    const fechar = () => { pararRelogio(); run.travado = true; inp.disabled = true; f.querySelector('button').disabled = true; a.dada = inp.value.trim(); };
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      if (run !== meu || run.atual !== a || run.travado || !inp.value.trim()) return;
+      fechar(); registrar(confere(inp.value, certa, latim), certa); el.skip.focus();
+    };
+    if (matchMedia('(pointer: fine)').matches) inp.focus(); // no celular o teclado taparia o modelo antes de a pessoa olhar
+    const fim = Date.now() + TEMPO_ESTACAO * 1000, base0 = el.prog.textContent;
+    const bate = () => {
+      if (run !== meu || run.atual !== a) return pararRelogio();
+      const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+      el.prog.textContent = `${base0} · ${s} s`;
+      if (s > 0) return;
+      fechar(); registrar(false, certa); el.feedback.textContent = `Tempo! Resposta: ${certa}`;
+      avanca = setTimeout(() => { if (run === meu && run.atual === a) proxima(); }, 3500); // como na bancada: a fila anda
+    };
+    relogio = setInterval(bate, 250); bate();
+  }
+
   function opcoes(lista, certa) {
     el.opts.innerHTML = lista.map((t) => `<button type="button" class="qz-opt">${esc(t)}</button>`).join('');
     el.opts.onclick = (e) => {
@@ -385,18 +459,23 @@ export function createQuiz(app) {
     const a = run.atual;
     if (ok) run.acertos++;
     else {
-      const texto = a.tipo === 'termo' ? `${a.p} → ${a.r}` : a.tipo === 'latim' ? `${a.nome} → ${a.latim}` : a.nome;
-      run.erros.push({ q: { tipo: a.tipo, id: a.id, p: a.p, r: a.r, e: a.e, acid: a.acid, bone: a.bone, key: a.key, side: a.side }, texto: a.acid ? `${texto} (${a.osso})` : texto });
+      const texto = a.tipo === 'termo' ? `${a.p} → ${a.r}` : a.tipo === 'latim' ? `${a.nome} → ${a.latim}` : a.tipo === 'ficha' ? `${a.nome}: ${ROTULO[a.campo].toLowerCase()} → ${certa}`
+        : a.tipo === 'caso' ? `${a.nome} (caso clínico)` : a.dada ? `${a.nome} (você escreveu: ${a.dada})` : a.nome;
+      run.erros.push({ q: { tipo: a.tipo, id: a.id, p: a.p, r: a.r, e: a.e, acid: a.acid, bone: a.bone, key: a.key, side: a.side, campo: a.campo, escrita: a.escrita }, texto: a.acid ? `${texto} (${a.osso})` : texto });
     }
     el.feedback.textContent = ok ? 'Isso!' : `Resposta: ${certa}`;
     el.feedback.className = `quiz-feedback ${ok ? 'ok' : 'err'}`;
+    if (a.tipo === 'caso') { // a explicação do caso
+      el.opts.innerHTML = '<p class="qz-nota"><b></b> <span></span></p>';
+      el.opts.querySelector('b').textContent = `${a.nome}:`; el.opts.querySelector('span').textContent = FICHAS[a.id]?.c || '';
+    }
     el.skip.textContent = run.i + 1 >= run.perguntas.length ? 'Ver resultado' : 'Próxima';
     run.travado = 'esperando';
   }
 
   // toque no 3D (perguntas "onde fica")
   function tocar(p, ev) {
-    if (!run || !run.atual || run.atual.tipo !== 'onde' || run.travado) return;
+    if (!run || !run.atual || !['onde', 'caso'].includes(run.atual.tipo) || run.travado) return;
     const a = run.atual;
     if (a.acid) {
       const lm = ev && landmarks.quizPick(ev.clientX, ev.clientY);
@@ -436,10 +515,12 @@ export function createQuiz(app) {
     if (!run) return;
     if (run.travado === 'esperando') return proxima();
     if (run.travado) return;
-    if (run.atual.tipo === 'onde') return revelar();
+    if (['onde', 'caso'].includes(run.atual.tipo)) return revelar();
     // múltipla escolha: mostra a certa e conta como erro
     const a = run.atual;
-    const certa = a.tipo === 'termo' ? a.r : a.tipo === 'latim' ? a.latim : a.nome;
+    pararRelogio();
+    for (const x of el.opts.querySelectorAll('.qz-escrita input, .qz-escrita button')) x.disabled = true;
+    const certa = a.certa ?? (a.tipo === 'termo' ? a.r : a.tipo === 'latim' ? a.latim : a.nome);
     run.travado = true;
     for (const o of el.opts.querySelectorAll('.qz-opt')) { o.disabled = true; if (o.textContent === certa) o.classList.add('certa'); }
     registrar(false, certa);

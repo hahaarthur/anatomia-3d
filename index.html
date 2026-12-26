@@ -77,10 +77,12 @@
         <h1 id="info-name"></h1>
         <p id="info-latin" class="latin"></p>
         <p id="info-desc" class="desc"></p>
+        <details id="info-ficha" class="ficha" hidden><summary>Ficha de estudo</summary><div id="info-ficha-corpo"></div></details>
         <div class="info-actions">
           <button id="btn-focus" type="button" class="btn">Focar</button>
           <button id="btn-isolate" type="button" class="btn ghost">Isolar</button>
           <button id="btn-landmarks" type="button" class="btn ghost" hidden>Acidentes ósseos</button>
+          <button id="btn-terr" type="button" class="btn ghost" hidden>Território</button>
           <button id="btn-side" type="button" class="btn ghost" hidden>Ver lado esquerdo</button>
         </div>
       </article>
@@ -88,6 +90,16 @@
       <div class="view-tools">
         <button id="show-all" type="button" class="btn" hidden>Mostrar tudo</button>
         <button id="reset-view" type="button" class="btn ghost icon" title="Recentralizar" aria-label="Recentralizar">⟲</button>
+        <button id="btn-corte" type="button" class="btn ghost" aria-pressed="false">Corte</button>
+      </div>
+      <div id="corte-ctl" class="corte" hidden>
+        <div class="qz-chips" role="group" aria-label="Plano de corte">
+          <button type="button" class="qz-chip qz-n" data-eixo="axial">Axial</button>
+          <button type="button" class="qz-chip qz-n" data-eixo="coronal">Coronal</button>
+          <button type="button" class="qz-chip qz-n" data-eixo="sagital">Sagital</button>
+        </div>
+        <input id="corte-pos" type="range" min="0" max="1000" value="600" aria-label="Posição do corte">
+        <a id="corte-exames" target="_blank" rel="noopener" hidden></a>
       </div>
       <p class="note">Modelos provisórios simplificados</p>
     </div>
