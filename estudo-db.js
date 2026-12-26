@@ -26,10 +26,13 @@ async function tx(lojas, modo, fn) {
 
 export const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 export const listar = () => tx('materias', 'readonly', (m) => m.getAll());
-export const salvar = (materia) => tx('materias', 'readwrite', (m) => m.put(materia));
+// sinc: gravação feita pela sincronização (não muda a data de alteração nem pede outra sincronização)
+const mudou = () => { try { dispatchEvent(new Event('estudo-mudou')); } catch { /* sem janela */ } };
+export const salvar = (materia, sinc) => { if (!sinc) { materia.atualizado = Date.now(); mudou(); } return tx('materias', 'readwrite', (m) => m.put(materia)); };
 export const lerArquivo = (id) => tx('arquivos', 'readonly', (a) => a.get(id));
 export const salvarArquivo = (arq) => tx('arquivos', 'readwrite', (a) => a.put(arq));
-export const apagar = (materia) => tx(['materias', 'arquivos'], 'readwrite', (m, a) => {
+export const apagar = (materia, sinc) => { if (!sinc) { try { const a = JSON.parse(localStorage.getItem('sync-apagadas')) || {}; a[materia.id] = Date.now(); localStorage.setItem('sync-apagadas', JSON.stringify(a)); } catch { /* armazenamento bloqueado */ } mudou(); } return apagarTudo(materia); };
+const apagarTudo = (materia) => tx(['materias', 'arquivos'], 'readwrite', (m, a) => {
   m.delete(materia.id);
   for (const f of materia.fontes || []) if (f.arquivo) a.delete(f.arquivo);
   for (const id of new Set((materia.cartoes || []).map((c) => c.img).filter(Boolean))) a.delete(id);

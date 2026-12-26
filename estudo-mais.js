@@ -267,6 +267,7 @@ function abaMais(m) {
     <section class="es-bloco"><h2>Compartilhar com a turma</h2>
       <p class="es-dica">Envia esta matéria (resumo, questões, flashcards e mnemônicos) como um arquivo, sem o seu progresso. Quem receber abre em Estudar, Configurar, Restaurar cópia.</p>
       <button type="button" class="btn ghost" data-a="compartilhar">Compartilhar matéria</button>
+      <button type="button" class="btn ghost" data-a="turma-publicar">Publicar na turma</button>
     </section>`;
 }
 

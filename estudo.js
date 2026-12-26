@@ -4,6 +4,7 @@ import * as DB from './estudo-db.js';
 import * as IA from './estudo-ia.js';
 import { lerFonte, ACEITA } from './estudo-arquivos.js';
 import { instalar } from './estudo-mais.js';
+import { instalarSync } from './estudo-sync.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const embaralhar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -215,6 +216,10 @@ const TELAS = {
         ${IA.temChave() ? '<p><strong class="ok">Chave salva neste aparelho.</strong></p><button type="button" class="btn ghost" data-a="tirar-chave">Remover chave</button>'
         : `<form data-f="chave"><label class="es-campo"><span>Chave da API</span><input name="chave" type="password" autocomplete="off" spellcheck="false" required></label><button class="btn">Salvar chave</button></form>`}
         <p class="qz-label">Modelo</p>${chips('modelo', IA.MODELOS.map((x) => [x.id, `${x.nome}: ${x.nota}`]), m.id)}
+      </section>
+      <section class="es-bloco"><h2>Sincronizar e turma</h2>
+        <p class="es-dica">Opcional: mantenha os estudos iguais em todos os seus aparelhos e troque baralhos com a turma, usando um servidor seu.</p>
+        <button type="button" class="btn ghost" data-a="ir" data-v="nuvem">Abrir</button>
       </section>
       <section class="es-bloco"><h2>Cópia de segurança</h2>
         <p class="es-dica">Seus estudos ficam só neste aparelho. Baixe uma cópia para não perder ou para levar a outro. Os arquivos enviados e a chave não entram na cópia.</p>
@@ -482,13 +487,7 @@ async function aoMudar(e) {
   } else if (e.target.name === 'importar') {
     try {
       const j = JSON.parse(await e.target.files[0].text()); if (j.app !== 'anatomia-estudo' || !Array.isArray(j.materias)) throw 0;
-      const t = (v) => (typeof v === 'string' ? v : ''), num = (v) => (Number.isFinite(v) ? v : 0);
-      const srs = (x) => (x && Number.isFinite(x.vence) ? { srs: { dias: num(x.dias), facil: num(x.facil) || 2.5, vezes: num(x.vezes), vence: x.vence } } : {});
-      const lidas = j.materias.map((m) => ({ id: t(m.id) || DB.novoId(), nome: t(m.nome) || 'Sem título', criado: num(m.criado) || Date.now(), usado: num(m.usado), fontes: [], resumo: t(m.resumo),
-        questoes: (m.questoes || []).filter((q) => t(q.enunciado) && t(q.certa) && Array.isArray(q.erradas)).map((q) => ({ id: t(q.id) || DB.novoId(), enunciado: q.enunciado, certa: q.certa, erradas: q.erradas.map(t).filter(Boolean), explicacao: t(q.explicacao), topico: t(q.topico) || 'Geral', ...(t(q.peca) && { peca: q.peca }), ...(q.vezes > 0 && { vezes: num(q.vezes), acertos: Math.min(num(q.acertos), num(q.vezes)) }), ...(typeof q.ultima === 'boolean' && { ultima: q.ultima }) })),
-        cartoes: (m.cartoes || []).filter((c) => t(c.frente) && t(c.verso)).map((c) => ({ id: t(c.id) || DB.novoId(), frente: c.frente, verso: c.verso, ...(t(c.peca) && { peca: c.peca }), ...srs(c.srs) })),
-        mnemonicos: (Array.isArray(m.mnemonicos) ? m.mnemonicos : []).filter((x) => t(x?.frase)).map((x) => ({ tema: t(x.tema), frase: x.frase, explica: t(x.explica) })),
-        historico: (m.historico || []).filter((h) => h.total > 0).map((h) => ({ quando: num(h.quando), modo: t(h.modo), certas: num(h.certas), total: num(h.total) })) }));
+      const lidas = lerCopia(j);
       const novas = lidas.filter((m) => !materias.some((x) => x.id === m.id)); // a versão deste aparelho nunca é sobrescrita
       for (const m of novas) { await DB.salvar(m); materias.push(m); }
       await aviso(novas.length ? `${pl(novas.length, 'matéria restaurada', 'matérias restauradas')}.${lidas.length > novas.length ? ' As que já estavam aqui ficaram como estavam.' : ''}` : 'Tudo que está nessa cópia já existe neste aparelho.');
@@ -526,7 +525,21 @@ export function teclaEstudo(e) {
   return false;
 }
 
-instalar({
-  TELAS, ACOES, EXTRA, CHIPS, ENVIOS, MUDANCAS, DB, IA, esc, pl, topo, chips, markdown, dialogo, aviso, ir, abrirTela, render, embaralhar, guardar, materiaAtual,
+const recarregar = async () => { materias = await DB.listar(); if (['inicio', 'nuvem', 'config'].includes(tela.nome)) render(true); };
+const KIT = {
+  TELAS, ACOES, EXTRA, CHIPS, ENVIOS, MUDANCAS, DB, IA, esc, pl, topo, chips, markdown, dialogo, aviso, ir, abrirTela, render, embaralhar, guardar, materiaAtual, lerCopia, recarregar,
   get tela() { return tela; }, get materias() { return materias; }, get app() { return app; }, get root() { return root; },
-});
+};
+instalar(KIT);
+instalarSync(KIT);
+
+// Lê matérias vindas de fora (cópia, arquivo da turma, servidor) aceitando só os campos conhecidos.
+function lerCopia(j) {
+  const t = (v) => (typeof v === 'string' ? v : ''), num = (v) => (Number.isFinite(v) ? v : 0);
+  const srs = (x) => (x && Number.isFinite(x.vence) ? { srs: { dias: num(x.dias), facil: num(x.facil) || 2.5, vezes: num(x.vezes), vence: x.vence } } : {});
+  return (j.materias || []).filter(Boolean).map((m) => ({ id: t(m.id) || DB.novoId(), nome: t(m.nome) || 'Sem título', criado: num(m.criado) || Date.now(), usado: num(m.usado), fontes: [], resumo: t(m.resumo),
+    questoes: (m.questoes || []).filter((q) => t(q.enunciado) && t(q.certa) && Array.isArray(q.erradas)).map((q) => ({ id: t(q.id) || DB.novoId(), enunciado: q.enunciado, certa: q.certa, erradas: q.erradas.map(t).filter(Boolean), explicacao: t(q.explicacao), topico: t(q.topico) || 'Geral', ...(t(q.peca) && { peca: q.peca }), ...(q.vezes > 0 && { vezes: num(q.vezes), acertos: Math.min(num(q.acertos), num(q.vezes)) }), ...(typeof q.ultima === 'boolean' && { ultima: q.ultima }) })),
+    cartoes: (m.cartoes || []).filter((c) => t(c.frente) && t(c.verso)).map((c) => ({ id: t(c.id) || DB.novoId(), frente: c.frente, verso: c.verso, ...(t(c.peca) && { peca: c.peca }), ...srs(c.srs) })),
+    mnemonicos: (Array.isArray(m.mnemonicos) ? m.mnemonicos : []).filter((x) => t(x?.frase)).map((x) => ({ tema: t(x.tema), frase: x.frase, explica: t(x.explica) })),
+    historico: (m.historico || []).filter((h) => h.total > 0).map((h) => ({ quando: num(h.quando), modo: t(h.modo), certas: num(h.certas), total: num(h.total) })) }));
+}

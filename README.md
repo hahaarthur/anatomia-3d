@@ -39,3 +39,5 @@ Depois abra http://localhost:8080
 As ferramentas de conversão ficam em `_dev/` (os arquivos brutos do Z-Anatomy não estão no repositório).
 
 Os exames de TC e RM mostrados no corte axial (`exames/`) são cortes reduzidos do Visible Human Project. Courtesy of the U.S. National Library of Medicine.
+
+A sincronização entre aparelhos e os baralhos da turma são opcionais e usam um projeto Supabase de quem configura (Estudar, Configurar, Sincronizar e turma). As tabelas estão em `sync.sql`. Para o site inteiro já abrir ligado a um servidor, preencha `sync-config.json` com a Project URL e a chave pública (nunca a secreta).
