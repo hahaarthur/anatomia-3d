@@ -110,7 +110,7 @@ function telaNuvem() {
       <ol class="es-passos"><li>Crie uma conta e um projeto em <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a>.</li>
         <li>No projeto, abra o SQL Editor, cole o conteúdo de <a href="sync.sql" target="_blank" rel="noopener">sync.sql</a> e rode. <button type="button" class="es-link" data-a="sync-sql">Copiar o SQL</button></li>
         <li>Em Project Settings, API, copie a Project URL e a chave pública (anon ou publishable) e cole abaixo. Nunca use a chave service_role ou secret.</li></ol>
-      <form data-f="sync-servidor"><label class="es-campo"><span>Project URL</span><input name="url" type="url" placeholder="https://xxxx.supabase.co" required></label>
+      <form data-f="sync-servidor"><label class="es-campo"><span>Project URL</span><input name="url" placeholder="https://xxxx.supabase.co" required></label>
         <label class="es-campo"><span>Chave pública</span><input name="chave" autocomplete="off" spellcheck="false" required></label>
         <button class="btn">Salvar</button></form>${msg}
     </section>`;
@@ -161,7 +161,7 @@ export function instalarSync(kit) {
   k.EXTRA.inicio = () => `${inicioAntes?.() || ''}${ligado() ? `<p class="es-nuvem"><button type="button" class="es-link" data-a="ir" data-v="nuvem">${erro ? 'Sincronização com erro' : 'Sincronizado entre aparelhos'}</button></p>` : ''}`;
   Object.assign(k.ENVIOS, {
     'sync-servidor'(f) {
-      const url = f.url.value.trim().replace(/\/+$/, ''), chave = f.chave.value.trim();
+      const painel = f.url.value.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/), url = painel ? `https://${painel[1]}.supabase.co` : f.url.value.trim().replace(/\/+$/, ''), chave = f.chave.value.trim();
       if (!/^https:\/\/[\w.-]+(:\d+)?$/.test(url)) return dizer('A Project URL deve ser como https://xxxx.supabase.co, sem nada depois.');
       if (/service_role|^sb_secret_/.test(chave) || (() => { try { return JSON.parse(atob(chave.split('.')[1] || '')).role === 'service_role'; } catch { return false; } })()) return dizer('Essa é a chave secreta. Use a chave pública (anon ou publishable).');
       LS.gravar('sync-servidor', { url, chave }); k.ir('nuvem');
