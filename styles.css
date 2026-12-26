@@ -522,3 +522,39 @@ body[data-mode=quiz] #btn-corte { display: none; }
 .es-mnems button { border: 0; background: none; color: var(--muted); font-size: 18px; align-self: start; }
 @media (max-width: 520px) { .es-atalhos { grid-template-columns: 1fr; } .es-mapa-corpo { grid-template-columns: 100px 1fr; } .es-corpo { width: 100px; } }
 .corte a { display: block; margin-top: 8px; font-size: 13px; color: var(--accent); }
+
+/* Peças reais: prova prática */
+.pc-head-acoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.pc-prova { max-width: 760px; margin: 0 auto; padding: 14px 16px 30px; }
+.pc-prova .pc-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pc-prova .pc-photo { position: relative; display: inline-block; }
+.pc-prova .pc-photo img { max-width: 100%; height: auto; max-height: 62vh; width: auto; display: block; }
+.pc-tempo { font-variant-numeric: tabular-nums; font-weight: 600; }
+.pc-tempo.err, .pc-fb.err { color: var(--err); }
+.pc-fb.ok { color: var(--ok); }
+.pc-alfinete { pointer-events: none; }
+.pc-resp { display: flex; gap: 8px; margin-top: 12px; }
+.pc-resp input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel-2); color: inherit; border-radius: 10px; padding: 10px 12px; font: inherit; }
+.pc-fb { min-height: 1.5em; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pc-fb strong { color: var(--text); }
+.pc-resultado ul { padding: 0; list-style: none; display: grid; gap: 8px; }
+.pc-resultado li span { display: block; color: var(--muted); font-size: 14px; }
+
+/* Dermátomos */
+body[data-mode=quiz] #btn-derm { display: none; }
+.dm { width: min(720px, calc(100% - 24px)); }
+.dm-corpo { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: start; }
+.dm-fig { width: 100%; height: auto; }
+.dm-fig rect[data-d] { cursor: pointer; stroke: var(--bg); stroke-width: .6; }
+.dm-fig rect.sel { fill: #fff; }
+.dm-fig text { font-size: 8px; fill: #fff; text-anchor: middle; pointer-events: none; font-weight: 600; }
+.dm-fig .dm-face { font-size: 14px; fill: var(--muted); }
+.dm-sel { display: grid; gap: 3px; margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); min-height: 3em; font-size: 14px; }
+.dm-lista { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow-y: auto; display: grid; gap: 4px; }
+.dm-lista button { width: 100%; display: grid; grid-template-columns: 12px 52px 1fr; gap: 2px 8px; text-align: left; border: 1px solid transparent; background: none; border-radius: 8px; padding: 6px 8px; font-size: 13.5px; }
+.dm-lista button.sel { border-color: var(--accent); }
+.dm-lista i { width: 10px; height: 10px; border-radius: 3px; margin-top: 4px; }
+.dm-lista span { grid-column: 3; color: var(--muted); }
+.dm-lista strong + span { grid-column: 3; grid-row: 1; color: var(--text); }
+.dm-clin { color: var(--accent) !important; }
+@media (max-width: 560px) { .dm-corpo { grid-template-columns: 1fr; } .dm-fig { max-width: 190px; margin: 0 auto; display: block; } }

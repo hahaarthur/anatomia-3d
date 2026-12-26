@@ -760,6 +760,7 @@ function ligarCorte(eixo) {
   renderer.clippingPlanes = [corte.plano];
 }
 $('#btn-corte').addEventListener('click', () => ligarCorte(corte.eixo ? null : 'axial'));
+$('#btn-derm').addEventListener('click', () => import('./dermatomos.js').then((m) => m.abrirDermatomos()));
 $('#corte-ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-eixo]'); if (b) ligarCorte(b.dataset.eixo); });
 $('#corte-pos').addEventListener('input', () => ligarCorte(corte.eixo));
 

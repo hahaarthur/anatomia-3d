@@ -202,7 +202,9 @@ const TELAS = {
       <p class="qz-label">Região</p>${chips('area', app.areas, f.area)}
       <p class="qz-label">Sistema</p>${chips('sis', app.sistemas, f.sis)}
       <p class="qz-conta">${n ? pl(n, 'estrutura', 'estruturas') : 'Nenhuma estrutura deste sistema nesta região.'}</p>
-      <button type="button" class="btn qz-go" data-a="criar-atlas" ${n ? '' : 'disabled'}>Criar</button>`;
+      <button type="button" class="btn qz-go" data-a="criar-atlas" ${n ? '' : 'disabled'}>Criar</button>
+      <p class="qz-label">Matéria pronta</p>
+      <button type="button" class="btn ghost" data-a="criar-derm">Dermátomos, miótomos e reflexos</button>`;
   },
 
   config() {
@@ -432,6 +434,11 @@ const ACOES = {
   },
   ver3d(v) { app.verNo3D(v); },
   async 'criar-atlas'() { const m = criarDoAtlas(tela.f); materias.push(m); await guardar(m); DB.persistir(); ir('materia', { id: m.id }); },
+  async 'criar-derm'() {
+    const { materiaDermatomos } = await import('./dermatomos.js');
+    const m = { id: DB.novoId(), nome: 'Dermátomos, miótomos e reflexos', criado: Date.now(), fontes: [], resumo: '', historico: [], ...materiaDermatomos(DB.novoId, embaralhar) };
+    materias.push(m); await guardar(m); DB.persistir(); ir('materia', { id: m.id });
+  },
   'apagar-q'(v) { const m = materiaAtual(); m.questoes = m.questoes.filter((q) => q.id !== v); guardar(m); manterAberto(); },
   'apagar-c'(v) { const m = materiaAtual(); m.cartoes = m.cartoes.filter((c) => c.id !== v); guardar(m); manterAberto(); },
   async opcoes() {

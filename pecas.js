@@ -39,7 +39,8 @@ function montar() {
     <div class="pc-gallery">
       <header class="pc-head">
         <div><h1>Peças reais</h1><p class="pc-lead">Dissecções reais fotografadas por David L. Bassett (Stanford), com o esquema numerado original.</p></div>
-        <button type="button" class="btn ghost" data-act="creditos">Créditos</button>
+<div class="pc-head-acoes"><button type="button" class="btn" data-act="prova">Prova prática</button>
+        <button type="button" class="btn ghost" data-act="creditos">Créditos</button></div>
       </header>
       <div class="pc-chips" role="group" aria-label="Região">
         <button type="button" data-reg="" class="on">Todas</button>
@@ -72,6 +73,7 @@ function montar() {
         </aside>
       </div>
     </div>
+    <div class="pc-prova" hidden></div>
     <dialog class="pc-dialog">
       <h2>Créditos das imagens anatômicas</h2>
       <p>Fotografias e esquemas: <strong>David L. Bassett, MD</strong>.<br>
@@ -113,6 +115,7 @@ function onClick(e) {
     case 'ant': st.atual = (st.atual - 1 + L.length) % L.length; st.vistos.clear(); st.sel = null; return render();
     case 'prox': st.atual = (st.atual + 1) % L.length; st.vistos.clear(); st.sel = null; return render();
     case 'cheia': { const f = root.querySelector('.pc-fotobox'); const on = f.classList.toggle('cheia'); b.textContent = on ? '✕' : '⤢'; b.setAttribute('aria-label', on ? 'Sair da tela cheia' : 'Ver a foto em tela cheia'); return; }
+    case 'prova': return iniciarProva();
     case 'creditos': return root.querySelector('.pc-dialog').showModal();
     case 'fechar': return root.querySelector('.pc-dialog').close();
     case 'copiar': navigator.clipboard?.writeText(CREDITOS).then(() => { b.textContent = 'Copiado!'; setTimeout(() => { b.textContent = 'Copiar créditos'; }, 1500); }); return;
@@ -120,6 +123,7 @@ function onClick(e) {
 }
 
 export function teclaPecas(e) {
+  if (prova) return false;
   if (!root || st.atual < 0 || root.querySelector('.pc-dialog').open) return false;
   if (e.key === 'ArrowRight') { root.querySelector('[data-act=prox]').click(); return true; }
   if (e.key === 'ArrowLeft') { root.querySelector('[data-act=ant]').click(); return true; }
@@ -189,4 +193,75 @@ function renderLegenda(rolar = false) {
     return `<li data-n="${n}" class="${oculto ? 'oculto' : ''}${st.sel === n ? ' sel' : ''}${temPonto[n] ? '' : ' sem-ponto'}"><span class="pc-num">${n}</span><span class="pc-nome">${oculto ? 'toque para ver' : esc(t)}</span></li>`;
   }).join('');
   if (rolar && st.sel) root.querySelector('.pc-list li.sel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// ---------- Prova prática: como na bancada, um alfinete por peça, 30 s para escrever o nome ----------
+const ESTACOES = 10, SEGUNDOS = 30;
+let prova = null; // { fila, i, certas, erros, fim, relogio, respondida }
+const semAcento = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const limpa = (s) => semAcento(s).replace(/\b(direit[oa]s?|esquerd[oa]s?)\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(' ')
+  .filter((w) => w && !/^(musculos?|ossos?|nervos?|arterias?|veias?|ligamentos?|o|a|os|as|de|do|da|dos|das|e)$/.test(w)).sort().join(' ');
+const distancia = (a, b) => {
+  let ant = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const at = [i]; for (let j = 1; j <= b.length; j++) at[j] = Math.min(ant[j] + 1, at[j - 1] + 1, ant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); ant = at; }
+  return ant[b.length];
+};
+// aceita o nome com ou sem o que vem entre parênteses e perdoa erro pequeno de digitação
+function confere(dada, certa) {
+  const a = limpa(dada); if (!a) return false;
+  return [certa, certa.replace(/\s*\([^)]*\)/g, '')].some((c) => { const b = limpa(c); return b && (a === b || distancia(a, b) <= (b.length >= 12 ? 2 : b.length >= 6 ? 1 : 0)); });
+}
+function iniciarProva() {
+  const todas = lista().flatMap((p) => Object.keys(pontos[p.id] || {}).filter((n) => p.itens[+n - 1]).map((n) => ({ p, n })));
+  for (let i = todas.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [todas[i], todas[j]] = [todas[j], todas[i]]; }
+  const fila = [], usadas = new Set(); // uma estrutura por peça, para variar
+  for (const x of todas) { if (fila.length === ESTACOES) break; if (!usadas.has(x.p.id)) { usadas.add(x.p.id); fila.push(x); } }
+  if (!fila.length) return;
+  prova = { fila, i: 0, certas: 0, erros: [] };
+  root.querySelector('.pc-gallery').hidden = true;
+  const box = root.querySelector('.pc-prova'); box.hidden = false;
+  box.onclick = (e) => { const a = e.target.closest('[data-pv]')?.dataset.pv; if (a === 'sair') sairProva(); else if (a === 'prox') proximaEstacao(); else if (a === 'de-novo') { sairProva(); iniciarProva(); } };
+  box.onsubmit = (e) => { e.preventDefault(); const v = box.querySelector('input').value.trim(); if (v && !prova.respondida) corrigir(v); };
+  estacao();
+}
+function sairProva() { clearInterval(prova?.relogio); clearTimeout(prova?.avanca); prova = null; const box = root.querySelector('.pc-prova'); box.hidden = true; box.innerHTML = ''; root.querySelector('.pc-gallery').hidden = false; }
+function estacao() {
+  const t = prova, { p, n } = t.fila[t.i], [u, v] = pontos[p.id][n][0];
+  t.respondida = false; t.fim = Date.now() + SEGUNDOS * 1000;
+  root.querySelector('.pc-prova').innerHTML = `
+    <div class="pc-bar"><span class="pc-pos">Estação ${t.i + 1} de ${t.fila.length}</span><span class="pc-tempo" role="timer"></span><button type="button" class="btn ghost" data-pv="sair">Sair</button></div>
+    <div class="pc-img pc-fotobox"><div class="pc-photo"><img src="pecas/${p.id}.jpg" alt="Peça anatômica" width="${p.foto[0]}" height="${p.foto[1]}">
+      <span class="pc-dot sel pc-alfinete" style="left:${(u * 100).toFixed(2)}%;top:${(v * 100).toFixed(2)}%">?</span></div></div>
+    <form class="pc-resp"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Que estrutura é esta?" aria-label="Nome da estrutura"><button class="btn">Responder</button></form>
+    <p class="pc-fb" role="status"></p>
+    <p class="pc-credit">Foto: David L. Bassett, Bassett Collection (imagem ${esc(p.id)}), © Stanford University, CC BY-SA 4.0. Foto reduzida.</p>`;
+  if (window.matchMedia('(pointer: fine)').matches) root.querySelector('.pc-resp input').focus();
+  clearInterval(t.relogio);
+  const bate = () => {
+    if (prova !== t) return clearInterval(t.relogio);
+    const s = Math.max(0, Math.ceil((t.fim - Date.now()) / 1000)), e = root.querySelector('.pc-tempo');
+    if (e) { e.textContent = `${s} s`; e.classList.toggle('err', s <= 5); }
+    if (!s && !t.respondida) { corrigir(''); t.avanca = setTimeout(() => { if (prova === t) proximaEstacao(); }, 3500); } // a fila anda
+  };
+  t.relogio = setInterval(bate, 250); bate();
+}
+function corrigir(dada) {
+  const t = prova, { p, n } = t.fila[t.i], certa = p.itens[+n - 1], ok = !!dada && confere(dada, certa);
+  t.respondida = true; clearInterval(t.relogio);
+  if (ok) t.certas++; else t.erros.push({ certa, dada, peca: p.sub });
+  const box = root.querySelector('.pc-prova'), fb = box.querySelector('.pc-fb');
+  for (const x of box.querySelectorAll('.pc-resp input, .pc-resp button')) x.disabled = true;
+  fb.className = `pc-fb ${ok ? 'ok' : 'err'}`;
+  fb.innerHTML = `${ok ? 'Isso!' : dada ? 'Resposta:' : 'Tempo! Resposta:'} <strong>${esc(certa)}</strong> <button type="button" class="btn" data-pv="prox">${t.i + 1 < t.fila.length ? 'Próxima estação' : 'Ver resultado'}</button>`;
+  fb.querySelector('button').focus();
+}
+function proximaEstacao() {
+  const t = prova; if (!t) return; clearTimeout(t.avanca);
+  if (++t.i < t.fila.length) return estacao();
+  const n = t.fila.length, pct = Math.round((t.certas / n) * 100);
+  root.querySelector('.pc-prova').innerHTML = `<div class="pc-resultado">
+    <h1>${pct >= 80 ? 'Mandou bem!' : pct >= 50 ? 'Bom treino!' : 'Vamos treinar mais?'}</h1>
+    <p><strong>${t.certas}</strong> de ${n} certas (${pct}%)</p>
+    ${t.erros.length ? `<ul>${t.erros.map((e) => `<li><strong>${esc(e.certa)}</strong> <span>${esc(e.peca)}${e.dada ? `. Você escreveu: ${esc(e.dada)}` : '. Sem resposta'}</span></li>`).join('')}</ul>` : ''}
+    <div class="pc-dialog-actions"><button type="button" class="btn" data-pv="de-novo">Outra prova</button><button type="button" class="btn ghost" data-pv="sair">Voltar às peças</button></div></div>`;
 }
