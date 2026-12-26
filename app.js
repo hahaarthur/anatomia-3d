@@ -697,6 +697,18 @@ const quiz = createQuiz({
 let pecasMod = null;
 document.addEventListener('keydown', (e) => { if (state.mode === 'pecas' && pecasMod?.teclaPecas(e)) e.preventDefault(); });
 
+// Estudar: resumo, questões, simulado e flashcards (só carrega quando a aba é aberta)
+let estudoMod = null;
+const sem3D = (m) => m === 'pecas' || m === 'estudar'; // telas próprias, com o 3D escondido e parado
+const estudoCtx = {
+  parts, areas: BODY_AREAS, areaDe: (p) => AREA_OF_REGION[p.region],
+  regiaoDe: (p) => (REGION_LABELS[p.region] ? regionShort(REGION_LABELS[p.region]) : 'Geral'),
+  sistemas: SYSTEMS.filter((s) => parts.some((p) => p.system === s.id)).map((s) => [s.id, s.label || s.name]),
+  verNo3D(id) { const p = parts.find((x) => x.id === id); if (p) { setMode("explore"); openPart(p); } },
+  avisar(t) { document.querySelector('.es-aviso')?.remove(); const d = document.createElement('div'); d.className = 'es-aviso'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 6000); },
+};
+document.addEventListener('keydown', (e) => { if (state.mode === 'estudar' && estudoMod?.teclaEstudo(e)) e.preventDefault(); });
+
 // ---------- Quiz ----------
 function setMode(m) {
   state.mode = m;
@@ -710,10 +722,12 @@ function setMode(m) {
   controls.minDistance = m === 'quiz' ? 0.05 : 0.25; // quiz: chega perto dos ossos pequenos (falanges, ossículos)
   // Peças reais: tela própria, o 3D fica escondido
   $('#pecas').hidden = m !== 'pecas';
-  viewport.hidden = panel.hidden = m === 'pecas';
-  $('.search').style.visibility = m === 'pecas' ? 'hidden' : '';
+  $('#estudo').hidden = m !== 'estudar';
+  viewport.hidden = panel.hidden = sem3D(m);
+  $('.search').style.visibility = sem3D(m) ? 'hidden' : '';
   closeSheet();
   if (m === 'pecas') import('./pecas.js').then((P) => { pecasMod = P; P.abrirPecas($('#pecas')); });
+  if (m === 'estudar') import('./estudo.js').then((E) => { estudoMod = E; E.abrirEstudo($('#estudo'), estudoCtx); });
   tip.hidden = true;
   state.selected = null;
   state.ghost = false;
@@ -744,7 +758,7 @@ function tick(now) {
     controls.target.lerpVectors(a.t0, a.t1, k);
     if (k >= 1) state.anim = null;
   }
-  if (state.mode === 'pecas') { requestAnimationFrame(tick); return; } // 3D escondido: não desenha
+  if (sem3D(state.mode)) { requestAnimationFrame(tick); return; } // 3D escondido: não desenha
   processHover();
   controls.update();
   landmarks.update(now);

@@ -4,6 +4,8 @@ Atlas de anatomia humana em 3D para estudo, feito para o navegador (funciona com
 
 Camadas: pele, esqueleto, músculos, órgãos, artérias, veias, nervos e articulações/ligamentos, com fichas em português, quiz e acidentes ósseos.
 
+A aba **Estudar** transforma PDF, slides, fotos e textos em resumo, questões, simulado e flashcards com revisão espaçada. Tudo fica guardado no aparelho. A geração usa a chave da API da Anthropic de quem está usando (guardada só no aparelho) ou qualquer chat de IA, copiando o pedido e colando a resposta. Também cria questões e flashcards a partir das fichas do atlas, sem IA.
+
 ## Rodar localmente
 
 ```powershell
