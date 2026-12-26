@@ -964,3 +964,7 @@ $('.note').innerHTML = 'Modelos: <a href="https://github.com/LluisV/Z-Anatomy" t
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// convite de turma por link (?turma=CODIGO): abre direto na aba Estudar
+
+if (new URLSearchParams(location.search).has('turma')) setTimeout(() => setMode('estudar'), 0);

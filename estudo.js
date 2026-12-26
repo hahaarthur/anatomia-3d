@@ -217,9 +217,9 @@ const TELAS = {
         : `<form data-f="chave"><label class="es-campo"><span>Chave da API</span><input name="chave" type="password" autocomplete="off" spellcheck="false" required></label><button class="btn">Salvar chave</button></form>`}
         <p class="qz-label">Modelo</p>${chips('modelo', IA.MODELOS.map((x) => [x.id, `${x.nome}: ${x.nota}`]), m.id)}
       </section>
-      <section class="es-bloco"><h2>Sincronizar e turma</h2>
-        <p class="es-dica">Opcional: crie uma conta para manter os estudos iguais em todos os seus aparelhos e trocar baralhos com a turma.</p>
-        <button type="button" class="btn ghost" data-a="ir" data-v="nuvem">Abrir</button>
+      <section class="es-bloco"><h2>Conta e turma</h2>
+        <p class="es-dica">Com uma conta, seus estudos ficam iguais em todos os aparelhos e você troca baralhos com a turma.</p>
+        <div class="qz-acoes"><button type="button" class="btn ghost" data-a="ir" data-v="nuvem">Conta</button><button type="button" class="btn ghost" data-a="ir" data-v="turma">Turma</button></div>
       </section>
       <section class="es-bloco"><h2>Cópia de segurança</h2>
         <p class="es-dica">Seus estudos ficam só neste aparelho. Baixe uma cópia para não perder ou para levar a outro. Os arquivos enviados e a chave não entram na cópia.</p>
@@ -525,7 +525,7 @@ export function teclaEstudo(e) {
   return false;
 }
 
-const recarregar = async () => { materias = await DB.listar(); if (['inicio', 'nuvem', 'config'].includes(tela.nome)) render(true); };
+const recarregar = async () => { materias = await DB.listar(); if (['inicio', 'nuvem', 'turma', 'config'].includes(tela.nome)) render(true); };
 const KIT = {
   TELAS, ACOES, EXTRA, CHIPS, ENVIOS, MUDANCAS, DB, IA, esc, pl, topo, chips, markdown, dialogo, aviso, ir, abrirTela, render, embaralhar, guardar, materiaAtual, lerCopia, recarregar,
   get tela() { return tela; }, get materias() { return materias; }, get app() { return app; }, get root() { return root; },
