@@ -265,7 +265,7 @@ function abaMais(m) {
       <button type="button" class="btn ghost" data-a="mais" data-v="mnemonicos">${mn.length ? 'Gerar mais mnemônicos' : 'Gerar mnemônicos'}</button>
     </section>
     <section class="es-bloco"><h2>Compartilhar com a turma</h2>
-      <p class="es-dica">Envia esta matéria (resumo, questões, flashcards e mnemônicos) como um arquivo, sem o seu progresso. Quem receber abre em Estudar, Configurar, Restaurar cópia.</p>
+      <p class="es-dica">Envia esta matéria (resumo, questões, flashcards e mnemônicos) como um arquivo, sem o seu progresso. Quem receber abre em Estudar, Conta, Restaurar cópia.</p>
       <button type="button" class="btn ghost" data-a="compartilhar">Compartilhar matéria</button>
       <button type="button" class="btn ghost" data-a="turma-publicar">Publicar na turma</button>
     </section>`;
@@ -306,7 +306,7 @@ async function compartilhar(m) {
   const arq = new File([JSON.stringify({ app: 'anatomia-estudo', versao: 1, materias: [limpa] })], nome, { type: 'application/json' });
   if (navigator.canShare?.({ files: [arq] })) { try { await navigator.share({ files: [arq], title: m.nome }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(arq); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  k.aviso(`O arquivo "${nome}" foi baixado. Mande para a turma; quem receber abre em Estudar, Configurar, Restaurar cópia.`);
+  k.aviso(`O arquivo "${nome}" foi baixado. Mande para a turma; quem receber abre em Estudar, Conta, Restaurar cópia.`);
 }
 
 // ---------- Ligação com o estudo.js ----------

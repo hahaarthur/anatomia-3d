@@ -587,3 +587,4 @@ body[data-mode=quiz] #btn-derm { display: none; }
 .es-convite { padding: 10px 12px; border: 1px solid var(--accent, #ff7a1a); border-radius: 10px; margin: 0 0 12px; }
 .es-faixa b { white-space: nowrap; flex: none; }
 .es-faixa span strong { display: block; }
+.es-topo-acoes { display: flex; gap: 8px; margin-left: auto; }

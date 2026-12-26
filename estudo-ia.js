@@ -96,7 +96,7 @@ function traduzErro(e) {
   if (!sdk || !e || e.name === 'AbortError') return e;
   const E = sdk;
   if (sdk.default.APIUserAbortError && e instanceof sdk.default.APIUserAbortError) return Object.assign(new Error('Cancelado.'), { name: 'AbortError' });
-  if (e instanceof sdk.default.AuthenticationError) return new Error('A chave da IA não foi aceita. Confira em Configurar.');
+  if (e instanceof sdk.default.AuthenticationError) return new Error('A chave da IA não foi aceita. Confira em Estudar, Conta.');
   if (e instanceof E.PermissionDeniedError) return new Error('Essa chave não tem permissão para usar este modelo.');
   if (e instanceof E.PaymentRequiredError || /credit balance/i.test(e.message)) return new Error('A conta da IA está sem créditos. Adicione créditos no console da Anthropic.');
   if (e instanceof E.ContentTooLargeError || /too (long|large)|maximum.*(pages|size)/i.test(e.message)) return new Error('O material é grande demais para um pedido só. Divida o PDF em partes.');

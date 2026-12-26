@@ -86,7 +86,7 @@ export function sincronizar() {
   pendente = false;
   return (ocupado ??= rodar().then((r) => { erro = ''; return r; }, (e) => { erro = e.message; throw e; }).finally(() => { ocupado = null; }));
 }
-const quieto = () => { if (ligado() && navigator.onLine !== false) sincronizar().catch(() => {}).then(() => { if (k.tela.nome === 'nuvem' && !k.root.querySelector('input:focus')) k.render(true); }); };
+const quieto = () => { if (ligado() && navigator.onLine !== false) sincronizar().catch(() => {}).then(() => { if (['nuvem', 'config'].includes(k.tela.nome) && !k.root.querySelector('input:focus')) k.render(true); }); };
 
 // ---------- Turma ----------
 const paraTurma = (m) => ({ id: `c-${m.id}`, nome: m.nome, criado: Date.now(), fontes: [], resumo: m.resumo, historico: [], mnemonicos: m.mnemonicos || [],
@@ -114,10 +114,22 @@ function blocoInicio() {
   if (!servidor()) return '';
   const tu = turma();
   if (!sessao()) return `<button type="button" class="es-faixa" data-a="ir" data-v="nuvem"><span><strong>Entrar ou criar conta</strong>${convite() ? ` Você foi convidado para a turma ${k.esc(convite())}.` : ' Guarde seus estudos e troque baralhos com a turma.'}</span><b>Entrar</b></button>`;
-  return `<button type="button" class="es-faixa" data-a="ir" data-v="turma"><span><strong>${tu ? `Turma ${k.esc(tu.codigo)}` : 'Minha turma'}</strong> ${tu ? 'Baralhos dos colegas e os que você publicou.' : convite() ? `Você foi convidado para a turma ${k.esc(convite())}.` : 'Crie uma turma ou entre com um código.'}</span><b>Abrir</b></button>
-    <p class="es-nuvem"><button type="button" class="es-link" data-a="ir" data-v="nuvem">${erro ? 'Sincronização com erro: ver' : `Conta ${k.esc(sessao().email)}: sincronizado`}</button></p>`;
+  if (!tu && convite()) return `<button type="button" class="es-faixa" data-a="ir" data-v="turma"><span><strong>Convite para a turma ${k.esc(convite())}</strong> Toque para entrar.</span><b>Abrir</b></button>`;
+  return erro ? `<p class="es-nuvem"><button type="button" class="es-link" data-a="ir" data-v="config">Sincronização com erro: ver</button></p>` : '';
 }
 
+// resumo da conta, no alto da tela Conta
+function blocoConta() {
+  if (!servidor()) return '';
+  const ss = sessao(), ultima = LS.ler('sync-ultima', 0);
+  if (!ss) return `<section class="es-bloco"><h2>Minha conta</h2>
+    <p class="es-dica">Com uma conta, seus estudos ficam iguais no celular e no computador, e você troca baralhos com a turma. É grátis e só pede e-mail e senha.</p>
+    <button type="button" class="btn" data-a="ir" data-v="nuvem">Entrar ou criar conta</button></section>`;
+  return `<section class="es-bloco"><h2>Minha conta</h2>
+    <p class="es-dica"><strong>${k.esc(ss.email)}</strong>. ${ultima ? `Última sincronização: ${quandoFoi(ultima)}.` : 'Ainda não sincronizou.'} Ela acontece sozinha; entre com esta mesma conta nos outros aparelhos.</p>
+    ${erro ? `<p class="es-erro" role="alert">${k.esc(erro)}</p>` : ''}${recado()}
+    <div class="qz-acoes"><button type="button" class="btn" data-a="sync-agora" ${ocupado ? 'disabled' : ''}>${ocupado ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn ghost" data-a="ir" data-v="turma">Minha turma</button><button type="button" class="btn ghost" data-a="sync-sair">Sair da conta</button></div></section>`;
+}
 function telaConta() {
   const e = k.esc, s = servidor(), ss = sessao();
   if (!s) return `${k.topo('Conta')}
@@ -136,13 +148,7 @@ function telaConta() {
         <div class="qz-acoes"><button class="btn">Entrar</button><button type="button" class="btn ghost" data-a="sync-criar">Criar conta nova</button></div></form>${recado()}
       ${LS.ler('sync-servidor', null) ? '<p><button type="button" class="es-link" data-a="sync-trocar">Trocar de servidor</button></p>' : ''}
     </section>`;
-  const ultima = LS.ler('sync-ultima', 0);
-  return `${k.topo('Conta')}
-    <section class="es-bloco"><h2>${e(ss.email)}</h2>
-      <p class="es-dica">${ultima ? `Última sincronização: ${quandoFoi(ultima)}.` : 'Ainda não sincronizou.'} Ela acontece sozinha ao abrir o app e depois de estudar. Entre com esta mesma conta nos outros aparelhos. Fotos de flashcards e arquivos enviados ficam só no aparelho onde foram criados.</p>
-      ${erro ? `<p class="es-erro" role="alert">${e(erro)}</p>` : ''}${recado()}
-      <div class="qz-acoes"><button type="button" class="btn" data-a="sync-agora" ${ocupado ? 'disabled' : ''}>${ocupado ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn ghost" data-a="ir" data-v="turma">Minha turma</button><button type="button" class="btn ghost" data-a="sync-sair">Sair da conta</button></div>
-    </section>`;
+  return k.TELAS.config();
 }
 
 function telaTurma() {
@@ -186,7 +192,7 @@ async function entrar(f, criar) {
   try {
     let j = await chamar(criar ? `/auth/v1/signup?redirect_to=${encodeURIComponent(location.origin + location.pathname)}` : '/auth/v1/token?grant_type=password', { metodo: 'POST', corpo });
     if (!j?.access_token) return dizer('Conta criada. Abra o e-mail que chegou, toque no link de confirmação e depois toque em Entrar aqui.');
-    guardarSessao(j); k.ir('turma'); quieto();
+    guardarSessao(j); k.ir(convite() ? 'turma' : 'inicio'); k.app.avisar?.('Você entrou. Seus estudos agora sincronizam sozinhos.'); quieto();
   } catch (e) { dizer(/invalid login/i.test(e.message) ? 'E-mail ou senha incorretos. Se ainda não tem conta, toque em Criar conta nova.' : /already registered/i.test(e.message) ? 'Esse e-mail já tem conta. Toque em Entrar.' : /not confirmed/i.test(e.message) ? 'Falta confirmar o e-mail: abra a mensagem que chegou e toque no link.' : e.message); }
 }
 
@@ -195,7 +201,7 @@ export function instalarSync(kit) {
   const conv = new URLSearchParams(location.search).get('turma');
   if (conv) { const c = conv.trim().toUpperCase().slice(0, 40); if (c.length >= 6 && turma()?.codigo !== c) LS.gravar('sync-convite', c); try { const u = new URL(location.href); u.searchParams.delete('turma'); history.replaceState(null, '', u); } catch { /* sem histórico */ } }
   fetch('sync-config.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.url && j?.chave) { padrao = { url: j.url.replace(/\/+$/, ''), chave: j.chave }; quieto(); if (['nuvem', 'turma', 'inicio'].includes(k.tela.nome)) k.render(true); } }).catch(() => {});
-  k.TELAS.nuvem = telaConta; k.TELAS.turma = telaTurma;
+  k.TELAS.nuvem = telaConta; k.TELAS.turma = telaTurma; k.EXTRA.conta = blocoConta;
   const inicioAntes = k.EXTRA.inicio;
   k.EXTRA.inicio = () => `${blocoInicio()}${inicioAntes?.() || ''}`;
   Object.assign(k.ENVIOS, {

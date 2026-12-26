@@ -80,7 +80,7 @@ const TELAS = {
     const ord = materias.slice().sort((a, b) => (b.usado || b.criado) - (a.usado || a.criado));
     const rev = materias.reduce((n, m) => n + vistosHoje(m).length, 0);
     return `
-      <header class="es-topo"><h1>Estudar</h1><button type="button" class="btn ghost" data-a="ir" data-v="config">Configurar</button></header>
+      <header class="es-topo"><h1>Estudar</h1><span class="es-topo-acoes"><button type="button" class="btn ghost" data-a="ir" data-v="turma">Turma</button><button type="button" class="btn ghost" data-a="ir" data-v="config">Conta</button></span></header>
       ${geracao ? `<button type="button" class="es-faixa" data-a="ir" data-v="gerando"><span>Gerando seu material…</span><b>Ver</b></button>` : ''}
       ${rev ? `<button type="button" class="es-faixa" data-a="revisar-tudo"><span><strong>${rev}</strong> ${rev === 1 ? 'cartão' : 'cartões'} para revisar hoje</span><b>Revisar</b></button>` : ''}
       <div class="es-criar">
@@ -210,16 +210,13 @@ const TELAS = {
 
   config() {
     const m = IA.modeloAtual();
-    return `${topo('Configurar')}
-      <section class="es-bloco"><h2>Gerar direto no app</h2>
+    return `${topo('Conta')}
+      ${EXTRA.conta?.() || ''}
+      <section class="es-bloco"><h2>Gerar com IA direto no app (opcional)</h2>
         <p class="es-dica">Precisa de uma chave da API da Anthropic, paga por uso. Crie em <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> e defina lá um limite de gasto. A chave fica só neste aparelho; quem usar este navegador consegue usá-la. O material que você enviar vai para a Anthropic na hora de gerar.</p>
         ${IA.temChave() ? '<p><strong class="ok">Chave salva neste aparelho.</strong></p><button type="button" class="btn ghost" data-a="tirar-chave">Remover chave</button>'
         : `<form data-f="chave"><label class="es-campo"><span>Chave da API</span><input name="chave" type="password" autocomplete="off" spellcheck="false" required></label><button class="btn">Salvar chave</button></form>`}
         <p class="qz-label">Modelo</p>${chips('modelo', IA.MODELOS.map((x) => [x.id, `${x.nome}: ${x.nota}`]), m.id)}
-      </section>
-      <section class="es-bloco"><h2>Conta e turma</h2>
-        <p class="es-dica">Com uma conta, seus estudos ficam iguais em todos os aparelhos e você troca baralhos com a turma.</p>
-        <div class="qz-acoes"><button type="button" class="btn ghost" data-a="ir" data-v="nuvem">Conta</button><button type="button" class="btn ghost" data-a="ir" data-v="turma">Turma</button></div>
       </section>
       <section class="es-bloco"><h2>Cópia de segurança</h2>
         <p class="es-dica">Seus estudos ficam só neste aparelho. Baixe uma cópia para não perder ou para levar a outro. Os arquivos enviados e a chave não entram na cópia.</p>
