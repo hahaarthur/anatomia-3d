@@ -9,3 +9,5 @@ _dev/netter-*.json
 _dev/netter-index.html
 # fotos originais da Bassett Collection (pesadas; o site usa as versões reduzidas em pecas/)
 _dev/bassett/
+# cortes originais do Visible Human (o site usa as versões reduzidas em exames/)
+_dev/vh/

@@ -558,3 +558,7 @@ body[data-mode=quiz] #btn-derm { display: none; }
 .dm-lista strong + span { grid-column: 3; grid-row: 1; color: var(--text); }
 .dm-clin { color: var(--accent) !important; }
 @media (max-width: 560px) { .dm-corpo { grid-template-columns: 1fr; } .dm-fig { max-width: 190px; margin: 0 auto; display: block; } }
+.corte-exame { margin: 10px 0 0; }
+.corte-exame img { display: block; width: 100%; max-width: 240px; height: auto; border-radius: 8px; background: #000; margin-top: 8px; }
+.corte-exame figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 760px) { .corte-exame img { max-width: 130px; } }

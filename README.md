@@ -37,3 +37,5 @@ Depois abra http://localhost:8080
 - Textos das fichas e dos acidentes ósseos escritos para este projeto.
 
 As ferramentas de conversão ficam em `_dev/` (os arquivos brutos do Z-Anatomy não estão no repositório).
+
+Os exames de TC e RM mostrados no corte axial (`exames/`) são cortes reduzidos do Visible Human Project. Courtesy of the U.S. National Library of Medicine.

@@ -744,7 +744,7 @@ function ligarCorte(eixo) {
   $('#corte-ctl').hidden = !eixo;
   $('#btn-corte').setAttribute('aria-pressed', !!eixo); $('#btn-corte').classList.toggle('ligado', !!eixo);
   for (const b of document.querySelectorAll('[data-eixo]')) { b.classList.toggle('on', b.dataset.eixo === eixo); b.setAttribute('aria-pressed', b.dataset.eixo === eixo); }
-  if (!eixo) { renderer.clippingPlanes = []; return; }
+  if (!eixo) { renderer.clippingPlanes = []; mostrarExame(null); return; }
   if (!corte.lim) { // tamanho do corpo, pelo esqueleto já carregado
     const b = new THREE.Box3(); for (const p of parts) if (p.system === 'esqueleto' && p.real) b.union(boxOf(p));
     if (!b.isEmpty()) corte.lim = b.expandByScalar(0.03);
@@ -757,8 +757,31 @@ function ligarCorte(eixo) {
   const ex = $('#corte-exames'), faixa = eixo === 'axial' && ALTURAS.find(([min]) => k >= min);
   ex.hidden = !faixa;
   if (faixa) { ex.textContent = `Ver TC e RM reais: ${faixa[1]}`; ex.href = `https://radiopaedia.org/search?lang=us&scope=cases&q=${encodeURIComponent(faixa[2])}`; }
+  mostrarExame(eixo === 'axial' ? k : null);
   renderer.clippingPlanes = [corte.plano];
 }
+// Exames reais na altura do corte axial: cortes de TC (corpo) e RM (cabeça) do Visible Human Project, reduzidos em exames/.
+// O número de cada corte é a posição em mm ao longo do corpo (1012 no topo da cabeça, 2893 nos pés).
+const EX = {
+  ct: [1020, 1040, 1060, 1080, 1100, 1120, 1140, 1160, 1180, 1201, 1219, 1240, 1261, 1279, 1300, 1321, 1339, 1360, 1381, 1399, 1420, 1441, 1460, 1481, 1500, 1521, 1539, 1560, 1581, 1599, 1620, 1641, 1659, 1680, 1701, 1719, 1740, 1761, 1779, 1800, 1821, 1839, 1861, 1879, 1900, 1921, 1939, 1958, 1978, 1998, 2018, 2038, 2058, 2078, 2098, 2118, 2138, 2158, 2178, 2198, 2218, 2238, 2258, 2688, 2713, 2738, 2763, 2788, 2813, 2838, 2863, 2888],
+  rm: Array.from({ length: 17 }, (_, i) => 1005 + i * 10),
+};
+let exameTipo = 'ct';
+// altura no modelo (m) -> posição do corte no acervo (mm): topo da cabeça, C7, T4, T12, L4, cabeça do fêmur, joelho, tornozelo, planta do pé
+const MARCOS = [[1.73, 1012], [1.44, 1285], [1.37, 1390], [1.13, 1560], [1.0, 1715], [0.86, 1880], [0.435, 2330], [0.06, 2800], [-0.03, 2893]];
+function mostrarExame(k) {
+  const fig = $('#corte-exame');
+  if (k == null) { fig.hidden = true; return; }
+  // o modelo e o corpo fotografado têm proporções diferentes: a altura é casada por pontos de referência
+  const y = (corte.lim ? corte.lim.min.y + (corte.lim.max.y - corte.lim.min.y) * k : k * 1.7), j = Math.max(1, MARCOS.findIndex(([a]) => y >= a)), [y0, m0] = MARCOS[j - 1], [y1, m1] = MARCOS[j] || MARCOS[j - 1];
+  const mm = y0 === y1 ? m0 : m0 + ((y - y0) / (y1 - y0)) * (m1 - m0), perto = (l) => l.reduce((a, b) => (Math.abs(b - mm) < Math.abs(a - mm) ? b : a));
+  const temRm = Math.abs(perto(EX.rm) - mm) <= 12, tipo = exameTipo === 'rm' && temRm ? 'rm' : 'ct', n = perto(EX[tipo]);
+  fig.hidden = Math.abs(n - mm) > 30; // entre a coxa e o joelho o acervo não tem TC
+  for (const b of fig.querySelectorAll('[data-exame]')) { b.classList.toggle('on', b.dataset.exame === tipo); b.hidden = b.dataset.exame === 'rm' && !temRm; }
+  const src = `exames/${tipo}-${n}.jpg`, img = fig.querySelector('img');
+  if (!fig.hidden && !img.src.endsWith(src)) img.src = src;
+}
+$('#corte-exame').addEventListener('click', (e) => { const b = e.target.closest('[data-exame]'); if (b) { exameTipo = b.dataset.exame; ligarCorte(corte.eixo); } });
 $('#btn-corte').addEventListener('click', () => ligarCorte(corte.eixo ? null : 'axial'));
 $('#btn-derm').addEventListener('click', () => import('./dermatomos.js').then((m) => m.abrirDermatomos()));
 $('#corte-ctl').addEventListener('click', (e) => { const b = e.target.closest('[data-eixo]'); if (b) ligarCorte(b.dataset.eixo); });
