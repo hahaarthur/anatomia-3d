@@ -218,7 +218,7 @@ const TELAS = {
         <p class="qz-label">Modelo</p>${chips('modelo', IA.MODELOS.map((x) => [x.id, `${x.nome}: ${x.nota}`]), m.id)}
       </section>
       <section class="es-bloco"><h2>Sincronizar e turma</h2>
-        <p class="es-dica">Opcional: mantenha os estudos iguais em todos os seus aparelhos e troque baralhos com a turma, usando um servidor seu.</p>
+        <p class="es-dica">Opcional: crie uma conta para manter os estudos iguais em todos os seus aparelhos e trocar baralhos com a turma.</p>
         <button type="button" class="btn ghost" data-a="ir" data-v="nuvem">Abrir</button>
       </section>
       <section class="es-bloco"><h2>Cópia de segurança</h2>

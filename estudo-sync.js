@@ -116,7 +116,7 @@ function telaNuvem() {
     </section>`;
   if (!ss) return `${k.topo('Sincronizar e turma')}
     <section class="es-bloco"><h2>Entrar</h2>
-      <p class="es-dica">Use o mesmo e-mail e senha em todos os seus aparelhos. A senha vai direto para o servidor e não fica guardada no app.</p>
+      <p class="es-dica">Crie uma conta com e-mail e senha e use a mesma em todos os seus aparelhos. Seus estudos passam a ficar guardados também no servidor do app. A senha não fica guardada no aparelho.</p>
       <form data-f="sync-entrar"><label class="es-campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
         <label class="es-campo"><span>Senha</span><input name="senha" type="password" autocomplete="current-password" minlength="6" required></label>
         <div class="qz-acoes"><button class="btn">Entrar</button><button type="button" class="btn ghost" data-a="sync-criar">Criar conta</button></div></form>${msg}
@@ -131,7 +131,7 @@ function telaNuvem() {
       <div class="qz-acoes"><button type="button" class="btn" data-a="sync-agora" ${ocupado ? 'disabled' : ''}>${ocupado ? 'Sincronizando…' : 'Sincronizar agora'}</button><button type="button" class="btn ghost" data-a="sync-sair">Sair da conta</button></div>
     </section>
     <section class="es-bloco"><h2>Turma</h2>
-      ${tu ? `<p class="es-dica">Código da turma: <strong class="es-codigo">${e(tu.codigo)}</strong> <button type="button" class="es-link" data-a="turma-copiar">Copiar</button>. Quem tiver o código e uma conta neste servidor vê os baralhos. Para publicar, abra uma matéria, aba Mais.</p>
+      ${tu ? `<p class="es-dica">Código da turma: <strong class="es-codigo">${e(tu.codigo)}</strong> <button type="button" class="es-link" data-a="turma-copiar">Copiar</button>. Quem tiver o código e uma conta no app vê os baralhos. Para publicar, abra uma matéria, aba Mais.</p>
         ${t.falha ? `<p class="es-erro" role="alert">${e(t.falha)}</p>` : ''}
         ${t.lista === undefined ? '<p class="es-dica">Carregando…</p>' : t.lista.length ? `<ul class="es-turma">${t.lista.map((b) => `<li><div><strong>${e(b.nome)}</strong><small>${e(b.autor || 'Sem nome')}, ${k.pl(b.n_q, 'questão', 'questões')}, ${k.pl(b.n_c, 'cartão', 'cartões')}</small></div>
           <span><button type="button" class="btn ghost" data-a="turma-baixar" data-v="${e(b.id)}">Baixar</button>${b.meu ? `<button type="button" class="es-link" data-a="turma-apagar" data-v="${e(b.id)}">Apagar</button>` : ''}</span></li>`).join('')}</ul>` : '<p class="es-dica">Nenhum baralho publicado ainda.</p>'}
@@ -147,7 +147,7 @@ async function entrar(f, criar) {
   const corpo = { email: f.email.value.trim(), password: f.senha.value };
   if (!f.reportValidity()) return;
   try {
-    const j = await chamar(criar ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', { metodo: 'POST', corpo });
+    const j = await chamar(criar ? `/auth/v1/signup?redirect_to=${encodeURIComponent(location.origin + location.pathname)}` : '/auth/v1/token?grant_type=password', { metodo: 'POST', corpo });
     if (!j?.access_token) return dizer('Conta criada. Confirme pelo link que chegou no seu e-mail e depois toque em Entrar.');
     guardarSessao(j); k.ir('nuvem'); quieto();
   } catch (e) { dizer(/invalid login/i.test(e.message) ? 'E-mail ou senha incorretos.' : /already registered/i.test(e.message) ? 'Esse e-mail já tem conta. Toque em Entrar.' : e.message); }
@@ -155,7 +155,7 @@ async function entrar(f, criar) {
 
 export function instalarSync(kit) {
   k = kit;
-  fetch('sync-config.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.url && j?.chave) { padrao = { url: j.url.replace(/\/+$/, ''), chave: j.chave }; quieto(); } }).catch(() => {});
+  fetch('sync-config.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.url && j?.chave) { padrao = { url: j.url.replace(/\/+$/, ''), chave: j.chave }; quieto(); if (k.tela.nome === 'nuvem') k.render(true); } }).catch(() => {});
   k.TELAS.nuvem = telaNuvem;
   const inicioAntes = k.EXTRA.inicio;
   k.EXTRA.inicio = () => `${inicioAntes?.() || ''}${ligado() ? `<p class="es-nuvem"><button type="button" class="es-link" data-a="ir" data-v="nuvem">${erro ? 'Sincronização com erro' : 'Sincronizado entre aparelhos'}</button></p>` : ''}`;
