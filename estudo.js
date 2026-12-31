@@ -6,6 +6,7 @@ import { lerFonte, ACEITA } from './estudo-arquivos.js';
 import { instalar } from './estudo-mais.js';
 import { instalarSync } from './estudo-sync.js';
 import { instalarCaderno } from './estudo-caderno.js';
+import { instalarAulas } from './estudo-aulas.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const embaralhar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -68,7 +69,7 @@ function render(manterRolagem = false) {
   if (!root) return;
   clearInterval(relogio);
   const y = root.scrollTop;
-  root.innerHTML = `<div class="es-pagina${['inicio', 'caderno', 'turma'].includes(tela.nome) ? ' es-larga' : ''}">${(TELAS[tela.nome] || TELAS.inicio)()}</div>`;
+  root.innerHTML = `<div class="es-pagina${['inicio', 'caderno', 'turma', 'aulas'].includes(tela.nome) ? ' es-larga' : ''}">${(TELAS[tela.nome] || TELAS.inicio)()}</div>`;
   root.scrollTop = manterRolagem ? y : 0;
   EXTRA.aposRender?.();
   if (tela.nome === 'prova' && tela.fim) { tique(); relogio = setInterval(tique, 1000); }
@@ -97,8 +98,8 @@ const TELAS = {
       ${rev ? `<button type="button" class="es-faixa" data-a="revisar-tudo"><span><strong>${rev}</strong> ${rev === 1 ? 'cartão' : 'cartões'} para revisar hoje</span><b>Revisar</b></button>` : ''}
       ${EXTRA.inicio?.() || ''}
       ${sec('Minhas matérias', `<div class="es-grade"><button type="button" class="es-card es-card-novo" data-a="nova"><b>+</b><strong>Nova matéria</strong><span>De um PDF, slides, foto ou tema</span></button>${ord.map(mat).join('')}</div>`)}
-      ${sec('Trilhas prontas', `<div class="es-grade">${app.areas.map(([id, nome]) => trilha(id, nome)).join('')}<button type="button" class="es-card es-card-trilha" style="--h:265" data-a="criar-derm"><i></i><strong>Dermátomos, miótomos e reflexos</strong><span>Matéria pronta, sem IA</span></button></div>`, '<button type="button" class="es-link" data-a="ir" data-v="atlas">Montar a minha</button>')}
-      ${sec('Praticar', `<div class="es-grade es-grade-baixa">${EXTRA.praticar?.(pratica) || ''}${pratica('caso-novo', 'Caso clínico', 'A IA faz o papel do paciente')}${pratica('plano', 'Plano de estudos', 'Organizado até o dia da prova')}${pratica('progresso', 'Progresso', 'Sequência, notas e pontos fracos')}</div>`)}
+      ${EXTRA.aulasInicio ? sec('Aulas', EXTRA.aulasInicio(), '<button type="button" class="es-link" data-a="ir" data-v="aulas">Ver tudo</button>') : ''}
+      ${sec('Praticar', `<div class="es-grade es-grade-baixa">${EXTRA.praticar?.(pratica) || ''}${pratica('atlas', 'Questões do atlas', 'Monte um treino por região e sistema')}${pratica('', 'Dermátomos e reflexos', 'Matéria pronta, sem IA', 'criar-derm')}${pratica('caso-novo', 'Caso clínico', 'A IA faz o papel do paciente')}${pratica('plano', 'Plano de estudos', 'Organizado até o dia da prova')}${pratica('progresso', 'Progresso', 'Sequência, notas e pontos fracos')}</div>`)}
       ${EXTRA.cadernoInicio ? sec('Caderno', EXTRA.cadernoInicio(), '<button type="button" class="es-link" data-a="ir" data-v="caderno">Ver tudo</button>') : ''}`;
   },
 
@@ -533,6 +534,7 @@ const KIT = {
 };
 instalar(KIT);
 instalarCaderno(KIT);
+instalarAulas(KIT);
 instalarSync(KIT);
 
 // Lê matérias vindas de fora (cópia, arquivo da turma, servidor) aceitando só os campos conhecidos.

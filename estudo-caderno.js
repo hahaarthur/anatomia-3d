@@ -83,6 +83,7 @@ export function instalarCaderno(kit) {
     aposRender() { antes?.(); aposRender(); },
     cadernoInicio: () => `<div class="es-grade">${nova}${ordenadas().slice(0, 5).map(cartao).join('')}</div>`,
     notas: () => notas, recarregarNotas: recarregar,
+    async criarNota({ titulo, corpo }) { const n = { id: `n-${k.DB.novoId()}`, titulo, corpo: limpar(corpo), criado: Date.now() }; notas.push(n); await k.DB.salvarNota(n); k.ir('nota', { id: n.id }); },
     async receberNota(dados, quando) { const n = ler(dados); if (!n) return; n.atualizado = quando; await k.DB.salvarNota(n, true); },
   });
   Object.assign(k.ACOES, {

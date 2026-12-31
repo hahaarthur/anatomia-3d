@@ -42,7 +42,10 @@ function juntarEstado(remoto) {
   // plano: se mudou neste aparelho desde a última sincronização, vale o daqui; senão, o do servidor
   const local = LS.ler('estudo-plano', null), mudouAqui = JSON.stringify(local) !== (localStorage.getItem('sync-plano-base') ?? 'null');
   const plano = mudouAqui || !remoto ? local : remoto.plano ?? null;
-  return { dias, casos, plano };
+  // aulas lidas: junta as dos dois lados (a mais recente de cada uma)
+  const la = LS.ler('estudo-aulas-lidas', {}), ra = remoto?.aulas || {}, aulas = {};
+  for (const c of [...new Set([...Object.keys(la), ...Object.keys(ra)])].sort()) aulas[c] = Math.max(+la[c] || 0, +ra[c] || 0);
+  return { dias, casos, plano, aulas };
 }
 
 async function rodar() {
@@ -80,7 +83,7 @@ async function rodar() {
   const [linha] = await chamar('/rest/v1/estado?select=dados', { token: t });
   const junto = juntarEstado(linha?.dados), txt = JSON.stringify(junto);
   if (txt !== JSON.stringify(linha?.dados)) await chamar('/rest/v1/estado?on_conflict=dono', { metodo: 'POST', corpo: [{ dono: uid, atualizado: Date.now(), dados: junto }], token: t, prefer: 'resolution=merge-duplicates,return=minimal' });
-  LS.gravar('estudo-dias', junto.dias); LS.gravar('estudo-casos', junto.casos); LS.gravar('estudo-plano', junto.plano);
+  LS.gravar('estudo-dias', junto.dias); LS.gravar('estudo-casos', junto.casos); LS.gravar('estudo-plano', junto.plano); LS.gravar('estudo-aulas-lidas', junto.aulas);
   try { localStorage.setItem('sync-plano-base', JSON.stringify(junto.plano)); } catch { /* armazenamento bloqueado */ }
   LS.gravar('sync-ultima', Date.now());
   if (mudou) { await k.recarregar(); await k.EXTRA.recarregarNotas?.(); }
@@ -236,9 +239,9 @@ export async function tutor({ mensagens, texto, contexto }, { signal } = {}) {
   mensagens.push(novo, { role: 'assistant', content: j.texto });
   return j.texto;
 }
-function abrirTutor(contexto = '', titulo = 'Tutor') {
+function abrirTutor(contexto = '', titulo = 'Tutor', volta = null) {
   if (!ligado()) { k.aviso('Para falar com o tutor, entre na sua conta. É grátis.').then(() => k.ir('nuvem')); return; }
-  k.abrirTela({ nome: 'chat', tipo: 'tutor', titulo, contexto, mensagens: [], falas: [{ quem: 'ia', texto: 'Oi! Sou o tutor do app. Pergunte sobre anatomia, uma questão que você errou ou o conteúdo das suas matérias.' }] });
+  k.abrirTela({ nome: 'chat', tipo: 'tutor', titulo, contexto, volta, mensagens: [], falas: [{ quem: 'ia', texto: 'Oi! Sou o tutor do app. Pergunte sobre anatomia, uma questão que você errou ou o conteúdo das suas matérias.' }] });
 }
 
 async function entrar(f, criar) {

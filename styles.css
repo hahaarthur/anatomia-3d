@@ -635,3 +635,44 @@ body[data-mode=quiz] #btn-derm { display: none; }
 .nt-corpo ul.todo > li.ok::before { background: var(--accent); border-color: var(--accent); }
 .es-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 32px; margin-top: 28px; }
 .es-membros { margin-top: 12px; }
+
+/* Aulas */
+.au-barra { margin-bottom: 8px; } .au-barra i { display: block; height: 100%; background: var(--accent); }
+.au-modulo { margin-top: 26px; } .au-modulo h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.au-lista { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.au-lista li + li { border-top: 1px solid var(--line); }
+.au-lista button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; background: var(--panel); text-align: left; }
+.au-lista button:hover { background: var(--panel-2); }
+.au-lista span { flex: 1; min-width: 0; display: grid; gap: 1px; } .au-lista strong { font-size: 15px; font-weight: 600; } .au-lista small { color: var(--muted); font-size: 12.5px; } .au-lista b { color: var(--muted); font-weight: 400; font-size: 18px; }
+.au-ok { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); }
+.au-ok.on { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--panel); }
+.au-acoes { margin: 12px 0 8px; }
+.au-texto { font-size: 16px; line-height: 1.65; }
+.au-texto section { padding: 22px 0; border-top: 1px solid var(--line); }
+.au-texto h2 { margin: 0; font-size: 20px; } .au-latim { margin: 2px 0 10px; color: var(--muted); font-style: italic; font-size: 14px; }
+.au-texto p { margin: 0 0 10px; }
+.au-texto dl { margin: 12px 0; display: grid; gap: 8px; } .au-texto dl div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.au-texto dt { color: var(--muted); font-size: 13.5px; } .au-texto dd { margin: 0; }
+.au-clinica { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0; }
+.au-fim { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+@media (max-width: 560px) { .au-texto dl div { grid-template-columns: 1fr; gap: 0; } }
+
+/* ---------- Celular: abas embaixo, tela inteira para o conteúdo ---------- */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; }
+  .tabs { grid-column: 1; grid-row: 3; flex-direction: row; justify-content: space-around; gap: 2px; padding: 4px 6px; padding-bottom: max(4px, env(safe-area-inset-bottom));
+    border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .tab { flex: 1; max-width: 96px; font-size: 10.5px; padding: 6px 2px 5px; gap: 2px; }
+  .tab svg { width: 22px; height: 22px; }
+  .viewport { grid-column: 1; grid-row: 1; }
+  .panel { grid-column: 1; grid-row: 2; padding-bottom: 0; }
+  .pecas, .estudo { grid-column: 1; grid-row: 1 / 3; }
+  body[data-mode=quiz] .panel { display: none; }
+  body[data-mode=estudar] .topbar, body[data-mode=pecas] .topbar { display: none; }
+  body[data-mode=estudar], body[data-mode=pecas] { grid-template-rows: 1fr; padding-top: env(safe-area-inset-top); }
+  .view-tools { right: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .view-tools::-webkit-scrollbar { display: none; }
+  .view-tools .btn { flex: none; white-space: nowrap; padding: 7px 11px; font-size: 13.5px; }
+  .note { top: auto; bottom: 4px; left: 10px; right: 10px; text-align: center; font-size: 10px; opacity: .7; }
+  .corte { top: 58px; }
+}
