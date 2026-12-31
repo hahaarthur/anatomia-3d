@@ -1,17 +1,20 @@
 // Guarda os estudos no próprio aparelho (IndexedDB): matérias, questões, cartões e os arquivos enviados.
 // Nada sai daqui, a não ser quando a pessoa pede para a IA gerar conteúdo.
-const NOME = 'anatomia-estudo', VERSAO = 1;
+const NOME = 'anatomia-estudo', VERSAO = 2;
 let aberto = null;
 
 function abrir() {
   return (aberto ??= new Promise((ok, erro) => {
     const r = indexedDB.open(NOME, VERSAO);
     r.onupgradeneeded = () => {
-      r.result.createObjectStore('materias', { keyPath: 'id' });
-      r.result.createObjectStore('arquivos', { keyPath: 'id' }); // separado: pesado, só é lido na hora de gerar
+      const tem = r.result.objectStoreNames;
+      if (!tem.contains('materias')) r.result.createObjectStore('materias', { keyPath: 'id' });
+      if (!tem.contains('arquivos')) r.result.createObjectStore('arquivos', { keyPath: 'id' }); // separado: pesado, só é lido na hora de gerar
+      if (!tem.contains('notas')) r.result.createObjectStore('notas', { keyPath: 'id' }); // páginas do caderno
     };
     r.onsuccess = () => ok(r.result);
     r.onerror = () => { aberto = null; erro(r.error); };
+    r.onblocked = () => { aberto = null; erro(new Error('Feche as outras abas do app e recarregue.')); };
   }));
 }
 async function tx(lojas, modo, fn) {
@@ -37,6 +40,10 @@ const apagarTudo = (materia) => tx(['materias', 'arquivos'], 'readwrite', (m, a)
   for (const f of materia.fontes || []) if (f.arquivo) a.delete(f.arquivo);
   for (const id of new Set((materia.cartoes || []).map((c) => c.img).filter(Boolean))) a.delete(id);
 });
+// Caderno: páginas de anotação. A exclusão deixa a mesma marca das matérias, para a sincronização apagar nos outros aparelhos.
+export const listarNotas = () => tx('notas', 'readonly', (n) => n.getAll());
+export const salvarNota = (nota, sinc) => { if (!sinc) { nota.atualizado = Date.now(); mudou(); } return tx('notas', 'readwrite', (n) => n.put(nota)); };
+export const apagarNota = (nota, sinc) => { if (!sinc) { try { const a = JSON.parse(localStorage.getItem('sync-apagadas')) || {}; a[nota.id] = Date.now(); localStorage.setItem('sync-apagadas', JSON.stringify(a)); } catch { /* armazenamento bloqueado */ } mudou(); } return tx('notas', 'readwrite', (n) => n.delete(nota.id)); };
 // pede ao navegador para não limpar os dados sozinho quando faltar espaço
 export const persistir = () => navigator.storage?.persist?.().catch(() => false);
 

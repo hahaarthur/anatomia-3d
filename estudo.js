@@ -5,6 +5,7 @@ import * as IA from './estudo-ia.js';
 import { lerFonte, ACEITA } from './estudo-arquivos.js';
 import { instalar } from './estudo-mais.js';
 import { instalarSync } from './estudo-sync.js';
+import { instalarCaderno } from './estudo-caderno.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const embaralhar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -67,7 +68,7 @@ function render(manterRolagem = false) {
   if (!root) return;
   clearInterval(relogio);
   const y = root.scrollTop;
-  root.innerHTML = `<div class="es-pagina">${(TELAS[tela.nome] || TELAS.inicio)()}</div>`;
+  root.innerHTML = `<div class="es-pagina${['inicio', 'caderno', 'turma'].includes(tela.nome) ? ' es-larga' : ''}">${(TELAS[tela.nome] || TELAS.inicio)()}</div>`;
   root.scrollTop = manterRolagem ? y : 0;
   EXTRA.aposRender?.();
   if (tela.nome === 'prova' && tela.fim) { tique(); relogio = setInterval(tique, 1000); }
@@ -79,23 +80,26 @@ const TELAS = {
   inicio() {
     const ord = materias.slice().sort((a, b) => (b.usado || b.criado) - (a.usado || a.criado));
     const rev = materias.reduce((n, m) => n + vistosHoje(m).length, 0);
+    const cor = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+    const sec = (titulo, corpo, extra = '') => `<section class="es-sec"><div class="es-sec-topo"><h2>${titulo}</h2>${extra}</div>${corpo}</section>`;
+    const mat = (m) => {
+      const r = vistosHoje(m).length, h = m.historico?.at(-1), pct = h ? Math.round((h.certas / h.total) * 100) : null;
+      return `<button type="button" class="es-card" style="--h:${cor(m.id)}" data-a="abrir" data-v="${esc(m.id)}"><i></i><strong>${esc(m.nome)}</strong>
+        <span>${pl(m.questoes.length, 'questão', 'questões')} · ${pl(m.cartoes.length, 'cartão', 'cartões')}</span>
+        ${pct == null ? '' : `<span class="es-card-barra" title="Última nota"><u style="width:${pct}%"></u></span>`}
+        <small>${r ? `<em>${r} para revisar</em>` : pct == null ? 'Ainda não treinou' : `Última nota ${pct}%`}</small></button>`;
+    };
+    const trilha = (id, nome) => `<button type="button" class="es-card es-card-trilha" style="--h:${cor(id + nome)}" data-a="area-atlas" data-v="${esc(id)}"><i></i><strong>${esc(nome)}</strong><span>Questões e flashcards do atlas 3D</span></button>`;
+    const pratica = (v, nome, texto, a = 'ir') => `<button type="button" class="es-card es-card-plano" data-a="${a}" data-v="${v}"><strong>${nome}</strong><span>${texto}</span></button>`;
     return `
       <header class="es-topo"><h1>Estudar</h1><span class="es-topo-acoes"><button type="button" class="btn ghost" data-a="ir" data-v="turma">Turma</button><button type="button" class="btn ghost" data-a="ir" data-v="config">Conta</button></span></header>
       ${geracao ? `<button type="button" class="es-faixa" data-a="ir" data-v="gerando"><span>Gerando seu material…</span><b>Ver</b></button>` : ''}
       ${rev ? `<button type="button" class="es-faixa" data-a="revisar-tudo"><span><strong>${rev}</strong> ${rev === 1 ? 'cartão' : 'cartões'} para revisar hoje</span><b>Revisar</b></button>` : ''}
-      <div class="es-criar">
-        <button type="button" class="btn" data-a="nova">Criar do meu material</button>
-        <button type="button" class="btn ghost" data-a="ir" data-v="atlas">Criar do atlas</button>
-      </div>
       ${EXTRA.inicio?.() || ''}
-      ${ord.length ? `<ul class="es-lista">${ord.map((m) => {
-        const r = vistosHoje(m).length, h = m.historico?.at(-1);
-        return `<li><button type="button" class="es-materia" data-a="abrir" data-v="${esc(m.id)}">
-          <strong>${esc(m.nome)}</strong>
-          <span>${pl(m.questoes.length, 'questão', 'questões')}, ${pl(m.cartoes.length, 'cartão', 'cartões')}${h ? `, última nota ${Math.round((h.certas / h.total) * 100)}%` : ''}</span>
-          ${r ? `<em>${r} para revisar</em>` : ''}</button></li>`;
-      }).join('')}</ul>` : `<div class="es-vazio"><p>Mande um PDF, slides, uma foto do caderno ou só escreva o tema. O app monta resumo, questões e flashcards.</p>
-        <p>Quer começar agora, sem configurar nada? Use <strong>Criar do atlas</strong>.</p></div>`}`;
+      ${sec('Minhas matérias', `<div class="es-grade"><button type="button" class="es-card es-card-novo" data-a="nova"><b>+</b><strong>Nova matéria</strong><span>De um PDF, slides, foto ou tema</span></button>${ord.map(mat).join('')}</div>`)}
+      ${sec('Trilhas prontas', `<div class="es-grade">${app.areas.map(([id, nome]) => trilha(id, nome)).join('')}<button type="button" class="es-card es-card-trilha" style="--h:265" data-a="criar-derm"><i></i><strong>Dermátomos, miótomos e reflexos</strong><span>Matéria pronta, sem IA</span></button></div>`, '<button type="button" class="es-link" data-a="ir" data-v="atlas">Montar a minha</button>')}
+      ${sec('Praticar', `<div class="es-grade es-grade-baixa">${EXTRA.praticar?.(pratica) || ''}${pratica('caso-novo', 'Caso clínico', 'A IA faz o papel do paciente')}${pratica('plano', 'Plano de estudos', 'Organizado até o dia da prova')}${pratica('progresso', 'Progresso', 'Sequência, notas e pontos fracos')}</div>`)}
+      ${EXTRA.cadernoInicio ? sec('Caderno', EXTRA.cadernoInicio(), '<button type="button" class="es-link" data-a="ir" data-v="caderno">Ver tudo</button>') : ''}`;
   },
 
   nova() {
@@ -528,6 +532,7 @@ const KIT = {
   get tela() { return tela; }, get materias() { return materias; }, get app() { return app; }, get root() { return root; },
 };
 instalar(KIT);
+instalarCaderno(KIT);
 instalarSync(KIT);
 
 // Lê matérias vindas de fora (cópia, arquivo da turma, servidor) aceitando só os campos conhecidos.

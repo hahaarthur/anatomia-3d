@@ -48,16 +48,20 @@ function juntarEstado(remoto) {
 async function rodar() {
   const t = await token(), uid = sessao().uid, DB = k.DB;
   const remotas = await chamar('/rest/v1/materias?select=id,atualizado,apagado', { token: t });
-  const locais = await DB.listar(), apagadas = LS.ler('sync-apagadas', {});
-  const R = new Map(remotas.map((r) => [r.id, r])), L = new Map(locais.map((m) => [m.id, m]));
+  const apagadas = LS.ler('sync-apagadas', {}), notas = await DB.listarNotas().catch(() => []);
+  // matérias e páginas do caderno vão na mesma tabela; a página leva tipo "nota"
+  const locais = [...(await DB.listar()).map((m) => ({ id: m.id, m, quando: m.atualizado || m.criado || 1, dados: () => paraNuvem(m), apagar: () => DB.apagar(m, true) })),
+    ...notas.map((n) => ({ id: n.id, quando: n.atualizado || n.criado || 1, dados: () => ({ tipo: 'nota', ...n }), apagar: () => DB.apagarNota(n, true) }))];
+  const R = new Map(remotas.map((r) => [r.id, r])), L = new Map(locais.map((x) => [x.id, x.m]));
   const subir = [], baixar = []; let mudou = false;
-  for (const m of locais) {
-    const r = R.get(m.id), quando = m.atualizado || m.criado || 1;
-    if (!r || r.atualizado < quando) subir.push({ dono: uid, id: m.id, atualizado: quando, apagado: false, dados: paraNuvem(m) });
-    else if (r.apagado) { await DB.apagar(m, true); mudou = true; }
-    else if (r.atualizado > quando) baixar.push(m.id);
+  const aqui = new Set(locais.map((x) => x.id));
+  for (const x of locais) {
+    const r = R.get(x.id), quando = x.quando;
+    if (!r || r.atualizado < quando) subir.push({ dono: uid, id: x.id, atualizado: quando, apagado: false, dados: x.dados() });
+    else if (r.apagado) { await x.apagar(); mudou = true; }
+    else if (r.atualizado > quando) baixar.push(x.id);
   }
-  for (const r of remotas) if (!L.has(r.id) && !r.apagado) {
+  for (const r of remotas) if (!aqui.has(r.id) && !r.apagado) {
     if ((apagadas[r.id] || 0) > r.atualizado) subir.push({ dono: uid, id: r.id, atualizado: apagadas[r.id], apagado: true, dados: null });
     else baixar.push(r.id);
   }
@@ -66,6 +70,7 @@ async function rodar() {
   for (const l of lotes(baixar, 20)) {
     const linhas = await chamar(`/rest/v1/materias?select=id,atualizado,dados&id=in.(${l.map((id) => encodeURIComponent(`"${id.replace(/"/g, '')}"`)).join(',')})`, { token: t });
     for (const r of linhas) {
+      if (r.dados?.tipo === 'nota') { await k.EXTRA.receberNota?.(r.dados, r.atualizado); mudou = true; continue; }
       const [m] = k.lerCopia({ materias: [r.dados] }), aqui = L.get(r.id); if (!m) continue;
       m.id = r.id; m.atualizado = r.atualizado; m.fontes = [...(r.dados.fontes || []).filter((f) => f && !f.arquivo), ...(aqui?.fontes || []).filter((f) => f.arquivo)];
       m.cartoes.push(...(aqui?.cartoes || []).filter((c) => c.img));
@@ -78,7 +83,7 @@ async function rodar() {
   LS.gravar('estudo-dias', junto.dias); LS.gravar('estudo-casos', junto.casos); LS.gravar('estudo-plano', junto.plano);
   try { localStorage.setItem('sync-plano-base', JSON.stringify(junto.plano)); } catch { /* armazenamento bloqueado */ }
   LS.gravar('sync-ultima', Date.now());
-  if (mudou) await k.recarregar();
+  if (mudou) { await k.recarregar(); await k.EXTRA.recarregarNotas?.(); }
   return { subiu: subir.length, baixou: baixar.length };
 }
 export function sincronizar() {
@@ -89,18 +94,39 @@ export function sincronizar() {
 const quieto = () => { if (ligado() && navigator.onLine !== false) sincronizar().catch(() => {}).then(() => { if (['nuvem', 'config'].includes(k.tela.nome) && !k.root.querySelector('input:focus')) k.render(true); }); };
 
 // ---------- Turma ----------
+// As turmas ficam no servidor (nome, código, membros). Cada pessoa pode criar várias e participar de várias.
 const paraTurma = (m) => ({ id: `c-${m.id}`, nome: m.nome, criado: Date.now(), fontes: [], resumo: m.resumo, historico: [], mnemonicos: m.mnemonicos || [],
   questoes: m.questoes.map(({ ultima, vezes, acertos, ...q }) => q), cartoes: m.cartoes.filter((c) => !c.img).map(({ srs, ...c }) => c) });
 const novoCodigo = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join('');
 const convite = () => LS.ler('sync-convite', '');
 const linkConvite = (codigo) => `${location.origin}${location.pathname}?turma=${encodeURIComponent(codigo)}`;
-function entrarNaTurma(codigo, nome) {
-  LS.gravar('sync-turma', { codigo, nome }); LS.gravar('sync-nome', nome); LS.gravar('sync-convite', null); k.ir('turma');
+const rpc = async (nome, corpo = {}) => chamar(`/rest/v1/rpc/${nome}`, { metodo: 'POST', corpo, token: await token() });
+const semFuncao = (e) => e.status === 404 || /could not find the function|PGRST202/i.test(e.message); // servidor ainda sem a versão 2 do sync.sql
+const abrirTurma = (codigo, titulo, nome) => { LS.gravar('sync-turma', { codigo, titulo, nome }); LS.gravar('sync-nome', nome); LS.gravar('sync-convite', null); k.ir('turma'); };
+async function entrarNaTurma(codigo, nome) {
+  try { abrirTurma(codigo, await rpc('entrar_turma', { codigo_turma: codigo, meu_nome: nome }), nome); }
+  catch (e) { if (semFuncao(e)) abrirTurma(codigo, `Turma ${codigo}`, nome); else dizer(e.message); }
+}
+async function criarTurma(titulo, nome) {
+  try { abrirTurma(await rpc('criar_turma', { nome_turma: titulo, meu_nome: nome }), titulo, nome); }
+  catch (e) { if (semFuncao(e)) abrirTurma(novoCodigo(), titulo, nome); else dizer(e.message); }
+}
+async function carregarTurmas() {
+  const t = k.tela, tu = turma();
+  try {
+    t.turmas = await rpc('minhas_turmas') || [];
+    // turma de antes da versão 2: existe só neste aparelho; entra nela no servidor uma vez
+    if (tu && !t.turmas.some((x) => x.codigo === tu.codigo)) {
+      try { await rpc('entrar_turma', { codigo_turma: tu.codigo, meu_nome: tu.nome || 'Sem nome' }); t.turmas = await rpc('minhas_turmas') || []; } catch { LS.gravar('sync-turma', null); }
+    }
+  } catch (e) { t.turmas = tu ? [{ codigo: tu.codigo, nome: tu.titulo || `Turma ${tu.codigo}`, membros: null, baralhos: null }] : []; if (!semFuncao(e)) t.falha = e.message; }
+  if (k.tela === t) k.render(true);
 }
 async function carregarTurma() {
   const t = k.tela, tu = turma(); if (!tu || !ligado()) return;
-  try { t.lista = await chamar('/rest/v1/rpc/baralhos_da_turma', { metodo: 'POST', corpo: { codigo: tu.codigo }, token: await token() }) || []; t.falha = ''; }
+  try { t.lista = await rpc('baralhos_da_turma', { codigo: tu.codigo }) || []; t.falha = ''; }
   catch (e) { t.lista = []; t.falha = e.message; }
+  try { t.membros = await rpc('membros_da_turma', { codigo_turma: tu.codigo }) || []; } catch { t.membros = null; }
   if (k.tela === t) k.render(true);
 }
 
@@ -152,27 +178,39 @@ function telaConta() {
 }
 
 function telaTurma() {
-  const e = k.esc, t = k.tela, tu = turma();
-  if (!ligado()) return `${k.topo('Turma')}<section class="es-bloco"><p class="es-dica">Para usar a turma, entre na sua conta primeiro.</p><button type="button" class="btn" data-a="ir" data-v="nuvem">Entrar ou criar conta</button></section>`;
+  const e = k.esc, t = k.tela, tu = t.todas ? null : turma();
+  if (!ligado()) return `${k.topo('Turma')}<section class="es-bloco"><p class="es-dica">Na turma você troca baralhos com os colegas. Para usar, entre na sua conta primeiro.</p><button type="button" class="btn" data-a="ir" data-v="nuvem">Entrar ou criar conta</button></section>`;
   const nome = e(LS.ler('sync-nome', ''));
-  if (!tu) return `${k.topo('Turma')}
-    ${convite() ? `<section class="es-bloco"><h2>Entrar na turma ${e(convite())}</h2>
-      <form data-f="turma"><input type="hidden" name="codigo" value="${e(convite())}"><label class="es-campo"><span>Seu nome (aparece nos baralhos que você publicar)</span><input name="nome" maxlength="80" value="${nome}" required></label>
-        <div class="qz-acoes"><button class="btn">Entrar na turma</button><button type="button" class="btn ghost" data-a="convite-recusar">Agora não</button></div></form></section>`
-    : `<section class="es-bloco"><h2>Tenho um código</h2>
-      <p class="es-dica">Peça o código ou o link de convite a quem criou a turma.</p>
-      <form data-f="turma"><label class="es-campo"><span>Código da turma</span><input name="codigo" minlength="6" maxlength="40" autocomplete="off" required></label>
-        <label class="es-campo"><span>Seu nome</span><input name="nome" maxlength="80" value="${nome}" required></label>
-        <button class="btn">Entrar na turma</button></form></section>
-    <section class="es-bloco"><h2>Criar uma turma</h2>
-      <p class="es-dica">O app gera o código e um link de convite para você mandar no grupo.</p>
-      <form data-f="turma-criar"><label class="es-campo"><span>Seu nome</span><input name="nome" maxlength="80" value="${nome}" required></label>
-        <button class="btn ghost">Criar turma</button></form></section>`}${recado()}`;
+  if (!tu) {
+    if (t.turmas === undefined && !t.carregando) { t.carregando = true; carregarTurmas(); }
+    const cv = convite();
+    return `${k.topo('Turmas')}
+      ${cv ? `<section class="es-bloco es-convite"><h2>Convite para a turma ${e(cv)}</h2>
+        <form data-f="turma"><input type="hidden" name="codigo" value="${e(cv)}"><label class="es-campo"><span>Seu nome (aparece para a turma)</span><input name="nome" maxlength="80" value="${nome}" required></label>
+          <div class="qz-acoes"><button class="btn">Entrar na turma</button><button type="button" class="btn ghost" data-a="convite-recusar">Agora não</button></div></form></section>` : ''}
+      ${recado()}${t.falha ? `<p class="es-erro" role="alert">${e(t.falha)}</p>` : ''}
+      <section class="es-sec"><div class="es-sec-topo"><h2>Minhas turmas</h2></div>
+        ${t.turmas === undefined ? '<p class="es-dica">Carregando…</p>' : t.turmas.length ? `<div class="es-grade">${t.turmas.map((x) => `<button type="button" class="es-card es-card-plano" data-a="turma-abrir" data-v="${e(x.codigo)}" data-n="${e(x.nome)}"><strong>${e(x.nome)}</strong><span>${x.membros == null ? e(x.codigo) : `${k.pl(+x.membros, 'pessoa', 'pessoas')} · ${k.pl(+x.baralhos, 'baralho', 'baralhos')}`}</span>${x.minha ? '<small>Você criou</small>' : ''}</button>`).join('')}</div>` : '<p class="es-dica">Você ainda não está em nenhuma turma. Crie uma ou entre com um código.</p>'}
+      </section>
+      <div class="es-duas">
+        <section class="es-bloco"><h2>Criar uma turma</h2>
+          <p class="es-dica">Dê um nome, e o app gera o link de convite para você mandar no grupo.</p>
+          <form data-f="turma-criar"><label class="es-campo"><span>Nome da turma</span><input name="titulo" maxlength="80" placeholder="Ex.: Medicina 2028, Anatomia" required></label>
+            <label class="es-campo"><span>Seu nome</span><input name="nome" maxlength="80" value="${nome}" required></label>
+            <button class="btn">Criar turma</button></form></section>
+        <section class="es-bloco"><h2>Tenho um código</h2>
+          <p class="es-dica">Peça o código ou o link de convite a quem criou a turma.</p>
+          <form data-f="turma"><label class="es-campo"><span>Código da turma</span><input name="codigo" minlength="6" maxlength="40" autocomplete="off" required></label>
+            <label class="es-campo"><span>Seu nome</span><input name="nome" maxlength="80" value="${nome}" required></label>
+            <button class="btn ghost">Entrar na turma</button></form></section>
+      </div>`;
+  }
   if (t.lista === undefined && !t.carregando) { t.carregando = true; carregarTurma(); }
   const tenho = (b) => t.baixados?.has(b.id), minhas = k.materias.filter((m) => !m.id.startsWith('c-'));
-  return `${k.topo('Turma')}
-    <section class="es-bloco es-turma-topo"><p class="es-dica">Código da turma</p><p class="es-codigo">${e(tu.codigo)}</p>
+  return `${k.topo(tu.titulo || `Turma ${tu.codigo}`, 'inicio', '<button type="button" class="btn ghost" data-a="turma-todas">Todas as turmas</button>')}
+    <section class="es-bloco es-turma-topo"><p class="es-dica">Código para entrar</p><p class="es-codigo">${e(tu.codigo)}</p>
       <div class="qz-acoes"><button type="button" class="btn" data-a="turma-convidar">Convidar colegas</button><button type="button" class="btn ghost" data-a="turma-recarregar">Atualizar</button></div>${recado()}
+      ${t.membros?.length ? `<p class="es-dica es-membros">${k.pl(t.membros.length, 'pessoa', 'pessoas')}: ${t.membros.map((m) => `${e(m.nome)}${m.eu ? ' (você)' : ''}`).join(', ')}</p>` : ''}
     </section>
     <section class="es-bloco"><h2>Baralhos da turma</h2>
       ${t.falha ? `<p class="es-erro" role="alert">${e(t.falha)}</p>` : ''}
@@ -184,6 +222,23 @@ function telaTurma() {
         <span><button type="button" class="btn ghost" data-a="turma-publicar" data-v="${e(m.id)}">Publicar</button></span></li>`).join('')}</ul>` : '<p class="es-dica">Você ainda não criou nenhuma matéria. Crie uma na primeira tela do Estudar.</p>'}
     </section>
     <p><button type="button" class="es-link" data-a="turma-sair">Sair desta turma</button></p>`;
+}
+
+// ---------- IA do app (tutor): roda no servidor, com a conta da pessoa ----------
+export async function tutor({ mensagens, texto, contexto }, { signal } = {}) {
+  const s = servidor(), t = await token(), novo = { role: 'user', content: texto };
+  let r;
+  try { r = await fetch(`${s.url}/functions/v1/tutor`, { method: 'POST', signal, headers: { apikey: s.chave, Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ mensagens: [...mensagens, novo], contexto }) }); }
+  catch (e) { if (e.name === 'AbortError') throw e; throw new Error('Sem conexão com a IA do app.'); }
+  const j = await r.json().catch(() => null);
+  if (r.status === 404) throw new Error('A IA do app ainda não foi ligada no servidor.');
+  if (!r.ok || !j?.texto) throw new Error(j?.erro || j?.message || 'A IA não respondeu. Tente de novo.');
+  mensagens.push(novo, { role: 'assistant', content: j.texto });
+  return j.texto;
+}
+function abrirTutor(contexto = '', titulo = 'Tutor') {
+  if (!ligado()) { k.aviso('Para falar com o tutor, entre na sua conta. É grátis.').then(() => k.ir('nuvem')); return; }
+  k.abrirTela({ nome: 'chat', tipo: 'tutor', titulo, contexto, mensagens: [], falas: [{ quem: 'ia', texto: 'Oi! Sou o tutor do app. Pergunte sobre anatomia, uma questão que você errou ou o conteúdo das suas matérias.' }] });
 }
 
 async function entrar(f, criar) {
@@ -202,6 +257,7 @@ export function instalarSync(kit) {
   if (conv) { const c = conv.trim().toUpperCase().slice(0, 40); if (c.length >= 6 && turma()?.codigo !== c) LS.gravar('sync-convite', c); try { const u = new URL(location.href); u.searchParams.delete('turma'); history.replaceState(null, '', u); } catch { /* sem histórico */ } }
   fetch('sync-config.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.url && j?.chave) { padrao = { url: j.url.replace(/\/+$/, ''), chave: j.chave }; quieto(); if (['nuvem', 'turma', 'inicio'].includes(k.tela.nome)) k.render(true); } }).catch(() => {});
   k.TELAS.nuvem = telaConta; k.TELAS.turma = telaTurma; k.EXTRA.conta = blocoConta;
+  Object.assign(k.EXTRA, { tutor, tutorLigado: () => !!servidor(), contaLigada: ligado, abrirTutor, praticar: (cartao) => (servidor() ? cartao('', 'Tutor IA', 'Tire dúvidas sobre o conteúdo', 'tutor') : '') });
   const inicioAntes = k.EXTRA.inicio;
   k.EXTRA.inicio = () => `${blocoInicio()}${inicioAntes?.() || ''}`;
   Object.assign(k.ENVIOS, {
@@ -215,9 +271,9 @@ export function instalarSync(kit) {
     turma(f) {
       const codigo = f.codigo.value.trim().toUpperCase(), nome = f.nome.value.trim();
       if (codigo.length < 6 || !nome) return dizer('O código tem pelo menos 6 caracteres, e falta o seu nome.');
-      entrarNaTurma(codigo, nome);
+      return entrarNaTurma(codigo, nome);
     },
-    'turma-criar'(f) { const nome = f.nome.value.trim(); if (nome) entrarNaTurma(novoCodigo(), nome); },
+    'turma-criar'(f) { const titulo = f.titulo.value.trim(), nome = f.nome.value.trim(); if (titulo && nome) return criarTurma(titulo, nome); },
   });
   Object.assign(k.ACOES, {
     'sync-criar'() { entrar(k.root.querySelector('[data-f=sync-entrar]'), true); },
@@ -234,8 +290,11 @@ export function instalarSync(kit) {
     'convite-recusar'() { LS.gravar('sync-convite', null); k.ir('turma'); },
     async 'turma-sair'() {
       if (await k.dialogo('<p>Sair desta turma neste aparelho? O que você baixou e publicou continua.</p>', [['nao', 'Cancelar', 'ghost'], ['sim', 'Sair']]) !== 'sim') return;
-      LS.gravar('sync-turma', null); k.ir('turma');
+      const c = turma().codigo; LS.gravar('sync-turma', null); try { await rpc('sair_turma', { codigo_turma: c }); } catch { /* servidor sem a versão 2 */ } k.ir('turma');
     },
+    'turma-abrir'(v, b) { abrirTurma(v, b?.dataset.n || `Turma ${v}`, turma()?.codigo === v ? turma().nome : LS.ler('sync-nome', '') || 'Sem nome'); },
+    'turma-todas'() { k.ir('turma', { todas: true }); },
+    tutor() { abrirTutor(); },
     'turma-recarregar'() { k.ir('turma'); },
     async 'turma-convidar'() {
       const tu = turma(), texto = `Entre na nossa turma no Anatomia 3D: ${linkConvite(tu.codigo)}\nCódigo: ${tu.codigo}`;

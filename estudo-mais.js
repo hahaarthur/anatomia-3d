@@ -162,7 +162,7 @@ async function falar(texto, mostrar = texto) {
   t.falas.push({ quem: 'eu', texto: mostrar }); t.ocupado = true; t.erro = ''; t.ctl = new AbortController();
   k.render(); rolarChat();
   try {
-    const r = await k.IA.conversar({ tipo: t.tipo, sistema: t.sistema, fontes: t.fontes, mensagens: t.mensagens, texto }, {
+    const r = t.tipo === 'tutor' ? await k.EXTRA.tutor({ mensagens: t.mensagens, texto, contexto: t.contexto }, { signal: t.ctl.signal }) : await k.IA.conversar({ tipo: t.tipo, sistema: t.sistema, fontes: t.fontes, mensagens: t.mensagens, texto }, {
       signal: t.ctl.signal,
       aoEscrever(parcial) { const e = k.tela === t && k.root.querySelector('.es-escrevendo'); if (e) { e.innerHTML = k.markdown(parcial); rolarChat(); } },
     });
@@ -312,11 +312,7 @@ async function compartilhar(m) {
 // ---------- Ligação com o estudo.js ----------
 export function inicio() {
   const seq = sequencia();
-  return `${planoHoje()}<div class="es-atalhos">
-    <button type="button" data-a="ir" data-v="caso-novo"><b>Caso clínico</b><span>A IA é o paciente</span></button>
-    <button type="button" data-a="ir" data-v="plano"><b>Plano de estudos</b><span>${lerPlano() ? 'Ver o plano' : 'Até o dia da prova'}</span></button>
-    <button type="button" data-a="ir" data-v="progresso"><b>Progresso</b><span>${seq ? k.pl(seq, 'dia seguido', 'dias seguidos') : 'Seus números'}</span></button>
-  </div>`;
+  return planoHoje();
 }
 export function aposRender() {
   const t = k.tela;
@@ -352,6 +348,10 @@ export function instalar(kit) {
     'chat-fechar'() { k.tela.fechando = !k.tela.fechando; k.render(); k.root.querySelector('[name=dx]')?.focus(); },
     async duvida(v) {
       const t = k.tela, q = t.itens[+v], marcada = q.alts[t.respostas[+v]], m = k.materiaAtual();
+      if (!k.IA.temChave() && k.EXTRA.tutorLigado?.() && k.EXTRA.contaLigada?.()) {
+        k.abrirTela({ nome: 'chat', tipo: 'tutor', titulo: 'Tirar dúvida', id: t.id, volta: t, contexto: m ? `Matéria: ${m.nome}` : '', mensagens: [], falas: [{ quem: 'ia', texto: `**Questão:** ${q.enunciado}\n\n**Certa:** ${q.certa}${marcada && marcada !== q.certa ? `\n\n**Você marcou:** ${marcada}` : ''}` }] });
+        return falar(k.IA.pedidoDuvida(q, marcada), 'Não entendi. Me explica?');
+      }
       if (!k.IA.temChave()) {
         const r = await k.dialogo('<h2>Tirar dúvida</h2><p>Sem chave de IA configurada, copie a pergunta pronta e cole no chat de IA que você já usa.</p><p class="es-ok" role="status"></p>', [['', 'Fechar', 'ghost'], ['copiar', 'Copiar pergunta']]);
         if (r === 'copiar') { let ok = true; try { await navigator.clipboard.writeText(k.IA.duvidaParaCopiar(q, marcada)); } catch { ok = false; } k.app.avisar?.(ok ? 'Pergunta copiada. Cole no seu chat de IA.' : 'O navegador não deixou copiar.'); }
