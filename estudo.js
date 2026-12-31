@@ -7,6 +7,7 @@ import { instalar } from './estudo-mais.js';
 import { instalarSync } from './estudo-sync.js';
 import { instalarCaderno } from './estudo-caderno.js';
 import { instalarAulas } from './estudo-aulas.js';
+import { instalarTutor } from './estudo-tutor.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const embaralhar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -535,6 +536,7 @@ const KIT = {
 instalar(KIT);
 instalarCaderno(KIT);
 instalarAulas(KIT);
+instalarTutor(KIT);
 instalarSync(KIT);
 
 // Lê matérias vindas de fora (cópia, arquivo da turma, servidor) aceitando só os campos conhecidos.

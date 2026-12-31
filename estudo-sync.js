@@ -260,7 +260,6 @@ export function instalarSync(kit) {
   if (conv) { const c = conv.trim().toUpperCase().slice(0, 40); if (c.length >= 6 && turma()?.codigo !== c) LS.gravar('sync-convite', c); try { const u = new URL(location.href); u.searchParams.delete('turma'); history.replaceState(null, '', u); } catch { /* sem histórico */ } }
   fetch('sync-config.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.url && j?.chave) { padrao = { url: j.url.replace(/\/+$/, ''), chave: j.chave }; quieto(); if (['nuvem', 'turma', 'inicio'].includes(k.tela.nome)) k.render(true); } }).catch(() => {});
   k.TELAS.nuvem = telaConta; k.TELAS.turma = telaTurma; k.EXTRA.conta = blocoConta;
-  Object.assign(k.EXTRA, { tutor, tutorLigado: () => !!servidor(), contaLigada: ligado, abrirTutor, praticar: (cartao) => (servidor() ? cartao('', 'Tutor IA', 'Tire dúvidas sobre o conteúdo', 'tutor') : '') });
   const inicioAntes = k.EXTRA.inicio;
   k.EXTRA.inicio = () => `${blocoInicio()}${inicioAntes?.() || ''}`;
   Object.assign(k.ENVIOS, {
@@ -297,7 +296,6 @@ export function instalarSync(kit) {
     },
     'turma-abrir'(v, b) { abrirTurma(v, b?.dataset.n || `Turma ${v}`, turma()?.codigo === v ? turma().nome : LS.ler('sync-nome', '') || 'Sem nome'); },
     'turma-todas'() { k.ir('turma', { todas: true }); },
-    tutor() { abrirTutor(); },
     'turma-recarregar'() { k.ir('turma'); },
     async 'turma-convidar'() {
       const tu = turma(), texto = `Entre na nossa turma no Anatomia 3D: ${linkConvite(tu.codigo)}\nCódigo: ${tu.codigo}`;

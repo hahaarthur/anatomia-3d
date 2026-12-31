@@ -42,4 +42,4 @@ Os exames de TC e RM mostrados no corte axial (`exames/`) são cortes reduzidos 
 
 A sincronização entre aparelhos e os baralhos da turma são opcionais e usam um projeto Supabase de quem configura (Estudar, Conta). As tabelas estão em `sync.sql`. Para o site inteiro já abrir ligado a um servidor, preencha `sync-config.json` com a Project URL e a chave pública (nunca a secreta).
 
-A IA do app (tutor) roda numa função do servidor, em `supabase/functions/tutor/index.ts`, com a chave da Anthropic guardada como segredo no Supabase. As turmas com nome e membros e a contagem de uso da IA estão na segunda parte do `sync.sql`.
+O tutor do Estudar roda no próprio aparelho (`estudo-tutor.js`): entende a pergunta e responde com as fichas do atlas e as matérias da pessoa, sem serviço pago. A função `supabase/functions/tutor/index.ts` (Claude no servidor) ficou no repositório como opção, mas o app não a usa. As turmas com nome e membros estão na segunda parte do `sync.sql`.
