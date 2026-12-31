@@ -676,3 +676,25 @@ body[data-mode=quiz] #btn-derm { display: none; }
   .note { top: auto; bottom: 4px; left: 10px; right: 10px; text-align: center; font-size: 10px; opacity: .7; }
   .corte { top: 58px; }
 }
+
+/* ---------- Limpeza do 3D e do Quiz ---------- */
+/* camadas: linhas leves; o controle de transparência só aparece na camada ligada */
+.layer { background: none; padding: 5px 4px; grid-template-columns: 1fr 84px; }
+.layer:hover { background: var(--panel-2); }
+.layer:has(.layer-toggle input:not(:checked)) input[type=range] { visibility: hidden; }
+.layer:has(.layer-toggle input:not(:checked)) .layer-toggle { color: var(--muted); }
+.layer:has(.layer-toggle input:not(:checked)) + .layer-sub { display: none; }
+.layer input[type=range] { height: 4px; opacity: .75; } .layer input[type=range]:hover { opacity: 1; }
+/* créditos não passam por cima dos botões */
+.note { left: 360px; text-align: right; font-size: 11px; opacity: .75; }
+/* montando o quiz ou vendo o resultado: sem o painel de camadas ao lado */
+.layout:has(#quiz-setup:not([hidden])) .panel, .layout:has(#quiz-result:not([hidden])) .panel { display: none; }
+.layout:has(#quiz-setup:not([hidden])) .viewport, .layout:has(#quiz-result:not([hidden])) .viewport { grid-column: 2 / -1; }
+@media (max-width: 760px) {
+  .note { left: 10px; text-align: center; font-size: 10px; }
+  .layout:has(#quiz-setup:not([hidden])) .viewport, .layout:has(#quiz-result:not([hidden])) .viewport { grid-column: 1; }
+}
+/* no quiz o próprio app escolhe o que mostrar: a tela fica toda para a pergunta */
+body[data-mode=quiz] .panel, body[data-mode=quiz] #btn-traj { display: none; }
+body[data-mode=quiz] .viewport { grid-column: 2 / -1; }
+@media (max-width: 760px) { body[data-mode=quiz] .viewport { grid-column: 1; } }
